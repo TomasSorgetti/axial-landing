@@ -48,6 +48,19 @@ export interface Messages {
   hero: {
     title: string;
     subtitle: string;
+    browse: string;
+    linuxSoon: string;
+    requirements: string;
+    mac: string;
+    mobile: string;
+    alt: string;
+    stages: {
+      plan: string;
+      code: string;
+      tests: string;
+      review: string;
+      commit: string;
+    };
   };
   language: {
     picker: string;

@@ -47,7 +47,20 @@
   },
   "hero": {
     "title": "Del pedido al commit, en línea recta.",
-    "subtitle": "Axial lleva a los agentes de IA por un flujo de tests, controles y revisión, con tus reglas. Vos ves lo importante y el commit sale a tu nombre."
+    "subtitle": "Axial lleva a los agentes de IA por un flujo de tests, controles y revisión, con tus reglas. Vos ves lo importante y el commit sale a tu nombre.",
+    "browse": "Ver descargas",
+    "linuxSoon": "Linux: próximamente.",
+    "requirements": "Necesitás git y Claude Code.",
+    "mac": "Todavía no hay una versión para macOS.",
+    "mobile": "Axial es para computadora. Abrí esta página en tu PC para descargarla.",
+    "alt": "Hilos dispersos que se alinean al cruzar cinco etapas y salen como uno solo",
+    "stages": {
+      "plan": "plan",
+      "code": "código",
+      "tests": "tests",
+      "review": "revisión",
+      "commit": "commit"
+    }
   },
   "language": {
     "picker": "Cambiar idioma"

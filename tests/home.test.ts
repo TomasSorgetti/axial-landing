@@ -1,6 +1,8 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { downloads, releasesUrl } from "../src/config/downloads";
+import { ui } from "../src/i18n/ui";
+import { parse } from "./dom";
 import Home from "../src/pages/[lang]/index.astro";
 import LocalizedNotFound from "../src/pages/[lang]/[notFound].astro";
 import {
@@ -192,6 +194,177 @@ async function renderWithDownload(
     downloads[system] = original;
   }
 }
+
+const heroPages = [
+  {
+    lang: "es",
+    windowsButton: "Descargar para Windows",
+    linuxButton: "Descargar para Linux",
+    browse: "Ver descargas",
+    linuxSoon: "Linux: próximamente.",
+    requirements: "Necesitás git y Claude Code.",
+    mac: "Todavía no hay una versión para macOS.",
+    mobile:
+      "Axial es para computadora. Abrí esta página en tu PC para descargarla.",
+    alt: "Hilos dispersos que se alinean al cruzar cinco etapas y salen como uno solo",
+  },
+  {
+    lang: "en",
+    windowsButton: "Download for Windows",
+    linuxButton: "Download for Linux",
+    browse: "See downloads",
+    linuxSoon: "Linux: coming soon.",
+    requirements: "You need git and Claude Code.",
+    mac: "There is no macOS version yet.",
+    mobile:
+      "Axial runs on a computer. Open this page on yours to download it.",
+    alt: "Scattered threads that line up across five stages and come out as one",
+  },
+] as const;
+
+function heroSection(html: string) {
+  const found = (
+    element(html, "main").match(/<section[\s>][\s\S]*?<\/section>/g) ?? []
+  ).find((section) => /<h1[\s>]/.test(section));
+  expect(found, "the hero section is missing").toBeDefined();
+  return found!;
+}
+
+const heroLinks = (html: string) =>
+  anchors(heroSection(html)).map((link) => ({
+    ...link,
+    kind: attr(link.tag, "data-download"),
+    hidden: parse(link.tag).children[0].hidden,
+  }));
+
+const heroLink = (html: string, kind: string) => {
+  const link = heroLinks(html).find((found) => found.kind === kind);
+  expect(link, `the ${kind} button is missing`).toBeDefined();
+  return link!;
+};
+
+const heroNotes = (html: string) =>
+  parse(heroSection(html))
+    .querySelectorAll("[data-note]")
+    .map((note) => ({
+      kind: note.getAttribute("data-note"),
+      shown: note.isShown,
+      content: note.textContent.replace(/\s+/g, " ").trim(),
+    }));
+
+describe.each(heroPages)("hero in $lang", (page) => {
+  const home = () => renderHome(page.lang);
+
+  it("shows the Windows button with the installer link", async () => {
+    const link = heroLink(await home(), "windows");
+
+    expect(link.label).toBe(page.windowsButton);
+    expect(link.href).toBe(windowsUrl);
+    expect(link.hidden).toBe(false);
+  });
+
+  it("takes the Windows link from the config", async () => {
+    const url = "https://example.test/other-installer.exe";
+    const html = await renderWithDownload(
+      "windows",
+      { available: true, url },
+      page.lang,
+    );
+
+    expect(heroLink(html, "windows").href).toBe(url);
+  });
+
+  it("hides the browse button, which goes to the download section", async () => {
+    const link = heroLink(await home(), "browse");
+
+    expect(link.label).toBe(page.browse);
+    expect(link.href).toMatch(/#download$/);
+    expect(link.hidden).toBe(true);
+  });
+
+  it("has no other button while Linux is unavailable", async () => {
+    expect(heroLinks(await home()).map(({ kind }) => kind)).toEqual([
+      "windows",
+      "browse",
+    ]);
+  });
+
+  it("renders a hidden Linux button once the config enables it", async () => {
+    const url = "https://example.test/axial.AppImage";
+    const html = await renderWithDownload(
+      "linux",
+      { available: true, url },
+      page.lang,
+    );
+    const link = heroLink(html, "linux");
+
+    expect(link.label).toBe(page.linuxButton);
+    expect(link.href).toBe(url);
+    expect(link.hidden).toBe(true);
+  });
+
+  it("shows only the default note", async () => {
+    const notes = heroNotes(await home());
+
+    expect(
+      notes
+        .map(({ kind, shown }) => ({ kind, shown }))
+        .sort((a, b) => a.kind!.localeCompare(b.kind!)),
+    ).toEqual([
+      { kind: "default", shown: true },
+      { kind: "mac", shown: false },
+      { kind: "mobile", shown: false },
+    ]);
+
+    const content = Object.fromEntries(
+      notes.map((note) => [note.kind, note.content]),
+    );
+    expect(content.default).toContain(page.linuxSoon);
+    expect(content.default).toContain(page.requirements);
+    expect(content.mac).toBe(page.mac);
+    expect(content.mobile).toBe(page.mobile);
+  });
+
+  it("drops the Linux sentence once Linux is available", async () => {
+    const html = await renderWithDownload(
+      "linux",
+      { available: true, url: "https://example.test/axial.AppImage" },
+      page.lang,
+    );
+    const note = heroNotes(html).find(({ kind }) => kind === "default");
+
+    expect(note?.content).toBe(page.requirements);
+    expect(plain(heroSection(html))).not.toContain(page.linuxSoon);
+  });
+
+  it("keeps the two sentences of the default note in separate messages", () => {
+    const messages = (value: object): string[] =>
+      Object.values(value).flatMap((item) =>
+        typeof item === "string" ? [item] : messages(item),
+      );
+
+    expect(messages(ui[page.lang])).toEqual(
+      expect.arrayContaining([page.linuxSoon, page.requirements]),
+    );
+  });
+
+  it("loads the illustration as an image with an alternative text", async () => {
+    const section = heroSection(await home());
+    const img = parse(section)
+      .querySelectorAll("img")
+      .find((found) =>
+        /hero-threads[^/]*\.svg/.test(found.getAttribute("src") ?? ""),
+      );
+
+    expect(img, "the illustration is missing").toBeDefined();
+    expect(img!.getAttribute("alt")).toBe(page.alt);
+    expect(img!.getAttribute("width")).toBe("1000");
+    expect(img!.getAttribute("height")).toBe("820");
+    expect(section).not.toMatch(/\sstyle=|define:vars/);
+    // The 40 KB drawing must not be inline
+    expect(section.length).toBeLessThan(25_000);
+  });
+});
 
 describe("downloads config", () => {
   it("points to the releases page", () => {

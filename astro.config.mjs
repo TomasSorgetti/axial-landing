@@ -7,8 +7,8 @@ import { faviconIco } from "./src/favicon.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  // Optional: without SITE_URL there are no absolute URLs or sitemap. .env files are not read here.
-  site: process.env.SITE_URL || undefined,
+  // SITE_URL is optional and replaces the public address. .env files are not read here.
+  site: process.env.SITE_URL || "https://axial.tomassorgetti.com.ar",
   // With "always", dev and preview answer URLs without a final slash with Astro's own 404, not src/pages/404.astro
   trailingSlash: "ignore",
   compressHTML: true,

@@ -47,7 +47,20 @@
   },
   "hero": {
     "title": "From request to commit, in a straight line.",
-    "subtitle": "Axial takes AI agents through tests, checks and review, following your rules. You see what matters, and the commit goes out under your name."
+    "subtitle": "Axial takes AI agents through tests, checks and review, following your rules. You see what matters, and the commit goes out under your name.",
+    "browse": "See downloads",
+    "linuxSoon": "Linux: coming soon.",
+    "requirements": "You need git and Claude Code.",
+    "mac": "There is no macOS version yet.",
+    "mobile": "Axial runs on a computer. Open this page on yours to download it.",
+    "alt": "Scattered threads that line up across five stages and come out as one",
+    "stages": {
+      "plan": "plan",
+      "code": "code",
+      "tests": "tests",
+      "review": "review",
+      "commit": "commit"
+    }
   },
   "language": {
     "picker": "Switch language"

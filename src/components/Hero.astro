@@ -1,0 +1,228 @@
+---
+import threads from "../assets/hero-threads.svg";
+import Button from "./Button.astro";
+import { downloads } from "../config/downloads";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const { windows, linux } = downloads;
+
+const defaultNote = [
+  !linux.available && t("hero.linuxSoon"),
+  t("hero.requirements"),
+]
+  .filter(Boolean)
+  .join(" ");
+
+// d and stroke-dashoffset of the six animated threads of the drawing
+const hilos: { d: string; offset: number }[] = [
+  {
+    d: "M-10 610C50 610 104 345 168 327S232 382 296 364 360 370 424 352 488 355 552 337 616 334 680 316 744 305 808 287L1010 232",
+    offset: -80,
+  },
+  {
+    d: "M-10 330C50 330 104 585 168 567S232 540 296 522 360 469 424 451 488 406 552 388 616 349 680 331 744 305 808 287L1010 232",
+    offset: -260,
+  },
+  {
+    d: "M-10 760C50 760 104 450 168 432S232 350 296 332 360 351 424 333 488 344 552 326 616 331 680 313 744 305 808 287L1010 232",
+    offset: -430,
+  },
+  {
+    d: "M-10 420C50 420 104 525 168 507S232 456 296 438 360 417 424 399 488 378 552 360 616 341 680 323 744 305 808 287L1010 232",
+    offset: -590,
+  },
+  {
+    d: "M-10 690C50 690 104 390 168 372S232 498 296 480 360 443 424 425 488 392 552 374 616 345 680 327 744 305 808 287L1010 232",
+    offset: -740,
+  },
+  {
+    d: "M-10 250C50 250 104 623 168 605S232 419 296 401 360 394 424 376 488 366 552 348 616 337 680 319 744 305 808 287L1010 232",
+    offset: -900,
+  },
+];
+
+const stages = [
+  { label: t("hero.stages.plan"), x: 150, y: 268 },
+  { label: t("hero.stages.code"), x: 278, y: 233 },
+  { label: t("hero.stages.tests"), x: 406, y: 198 },
+  { label: t("hero.stages.review"), x: 534, y: 163 },
+  { label: t("hero.stages.commit"), x: 662, y: 128 },
+];
+---
+
+<section
+  class="hero relative overflow-hidden pt-22 min-[1181px]:min-h-208 min-[1181px]:pt-42"
+>
+  <div class="mx-auto w-full max-w-324 px-6 min-[641px]:px-18">
+    <div class="relative z-10 flex max-w-135 flex-col items-start gap-7">
+      <h1
+        class="text-[44px] leading-[1.03] font-light tracking-[-0.045em] text-balance min-[641px]:text-[76px]"
+      >
+        {t("hero.title")}
+      </h1>
+      <p class="max-w-110 text-[19px] leading-[1.55] text-muted">
+        {t("hero.subtitle")}
+      </p>
+
+      {
+        windows.available && (
+          <Button href={windows.url} data-download="windows">
+            {t("download.windows.button")}
+          </Button>
+        )
+      }
+      {
+        linux.available && (
+          <Button href={linux.url} data-download="linux" hidden>
+            {t("download.linux.button")}
+          </Button>
+        )
+      }
+      <Button href="#download" data-download="browse" hidden>
+        {t("hero.browse")}
+      </Button>
+
+      <div class="text-[15px] text-subtle">
+        <p data-note="default">{defaultNote}</p>
+        <p data-note="mac" hidden>{t("hero.mac")}</p>
+        <p data-note="mobile" hidden>{t("hero.mobile")}</p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="relative mt-2 -mb-6 -ml-57.5 w-155 min-[641px]:mt-0 min-[641px]:-mb-10 min-[641px]:ml-[-12%] min-[641px]:w-[112%] min-[1181px]:absolute min-[1181px]:-top-3 min-[1181px]:-right-7.5 min-[1181px]:m-0 min-[1181px]:w-250"
+  >
+    <div class="hero-mask relative aspect-[1000/820]">
+      <img
+        src={threads.src}
+        width="1000"
+        height="820"
+        alt={t("hero.alt")}
+        class="block h-auto w-full"
+      />
+      <svg
+        viewBox="0 0 1000 820"
+        aria-hidden="true"
+        class="absolute inset-0 size-full"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2.4"
+        stroke-dasharray="46 1400"
+      >
+        {
+          hilos.map(({ d, offset }, index) => (
+            <path
+              class={`hilo hilo-${index + 1}`}
+              d={d}
+              pathLength="1000"
+              stroke-dashoffset={offset}
+            />
+          ))
+        }
+      </svg>
+    </div>
+    <svg
+      viewBox="0 0 1000 820"
+      aria-hidden="true"
+      class="absolute inset-0 size-full font-mono text-[22px] min-[641px]:text-[13px]"
+      fill="#C9CCE0"
+    >
+      {
+        stages.map(({ label, x, y }) => (
+          <text x={x} y={y}>
+            {label}
+          </text>
+        ))
+      }
+    </svg>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(
+        760px 520px at 62% 62%,
+        rgba(155, 107, 255, 0.17),
+        transparent 70%
+      ),
+      radial-gradient(
+        620px 460px at 96% 24%,
+        rgba(79, 227, 208, 0.13),
+        transparent 70%
+      ),
+      var(--color-night);
+  }
+
+  .hero-mask {
+    mask-image:
+      linear-gradient(90deg, transparent 3%, black 30%),
+      linear-gradient(0deg, transparent 0%, black 22%);
+    mask-composite: intersect;
+  }
+
+  .hilo {
+    animation: hilo 5.8s linear infinite;
+  }
+
+  /* After .hilo: its shorthand resets the delay */
+  .hilo-2 {
+    animation-delay: -0.95s;
+  }
+  .hilo-3 {
+    animation-delay: -1.9s;
+  }
+  .hilo-4 {
+    animation-delay: -2.85s;
+  }
+  .hilo-5 {
+    animation-delay: -3.8s;
+  }
+  .hilo-6 {
+    animation-delay: -4.75s;
+  }
+
+  @keyframes hilo {
+    from {
+      stroke-dashoffset: 46;
+    }
+    to {
+      stroke-dashoffset: -1000;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hilo {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { getPlatform } from "../utils/platform";
+
+  const platform = getPlatform(navigator.userAgent, navigator.maxTouchPoints);
+
+  if (platform) {
+    const find = (selector: string) =>
+      document.querySelector<HTMLElement>(selector);
+    const button =
+      find(`[data-download="${platform}"]`) ??
+      find('[data-download="browse"]');
+
+    document
+      .querySelectorAll<HTMLElement>("[data-download]")
+      .forEach((link) => (link.hidden = link !== button));
+
+    // Only some platforms have their own note
+    const note = find(`[data-note="${platform}"]`);
+    if (note) {
+      note.hidden = false;
+      find('[data-note="default"]')!.hidden = true;
+    }
+  }
+</script>
