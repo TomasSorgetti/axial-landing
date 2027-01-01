@@ -1,7 +1,41 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
 
 @theme {
-  --font-system:
-    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Geist Variable", Inter, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-night: #07080d;
+  --color-panel: #0d0f17;
+  --color-raised: #151826;
+  --color-line: #1e2130;
+  --color-line-strong: #33364a;
+  --color-light: #f3f4fb;
+  --color-muted: #b4b8cf;
+  --color-subtle: #9a9fb8;
+  --color-ink: #0b0c14;
+  --color-progress: #9b6bff;
+  --color-verified: #4fe3d0;
+  --color-caution: #f5c04a;
+  --color-danger: #ff7f70;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-night);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-progress);
+    outline-offset: 2px;
+  }
 }

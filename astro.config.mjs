@@ -3,10 +3,11 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import { cspHashes } from "./src/csp.mjs";
+import { faviconIco } from "./src/favicon.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  // Without SITE_URL, absolute URLs and the sitemap are omitted. .env files are not read here.
+  // Optional: without SITE_URL there are no absolute URLs or sitemap. .env files are not read here.
   site: process.env.SITE_URL || undefined,
   // With "always", dev and preview answer URLs without a final slash with Astro's own 404, not src/pages/404.astro
   trailingSlash: "ignore",
@@ -34,6 +35,7 @@ export default defineConfig({
       },
     }),
     cspHashes,
+    faviconIco,
   ],
   vite: {
     plugins: [tailwindcss()],

@@ -1,43 +1,24 @@
 ---
 import LanguagePicker from "../components/LanguagePicker.astro";
+import Logo from "../components/Logo.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<header class="bg-white border-b border-gray-100 sticky top-0 z-40">
-  <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+<header class="sticky top-0 z-40 border-b border-line bg-night">
+  <nav
+    class="mx-auto flex min-h-17 w-full max-w-324 items-center justify-between gap-4 px-6 min-[641px]:px-18"
+  >
     <a
       href={`/${lang}/`}
-      class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent"
+      aria-label={`Axial, ${t("nav.home").toLowerCase()}`}
+      class="inline-flex min-h-11 items-center"
     >
-      AstroLang
+      <Logo />
     </a>
 
-    <ul class="hidden md:flex items-center space-x-8">
-      <li>
-        <a href="#" class="hover:text-indigo-600 transition-colors font-medium"
-          >{t("nav.services")}</a
-        >
-      </li>
-      <li>
-        <a href="#" class="hover:text-indigo-600 transition-colors font-medium"
-          >{t("nav.about")}</a
-        >
-      </li>
-      <li>
-        <a href="#" class="hover:text-indigo-600 transition-colors font-medium"
-          >{t("nav.blog")}</a
-        >
-      </li>
-      <li>
-        <LanguagePicker />
-      </li>
-    </ul>
-
-    <div class="md:hidden">
-      <LanguagePicker />
-    </div>
+    <LanguagePicker />
   </nav>
 </header>

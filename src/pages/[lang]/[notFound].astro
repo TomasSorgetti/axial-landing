@@ -14,7 +14,7 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout
-  title={`AstroLang | ${t("notFound.title")}`}
+  title={`Axial | ${t("notFound.title")}`}
   description={t("notFound.message")}
   noindex
 >
@@ -22,10 +22,10 @@ const t = useTranslations(lang);
     <h1 class="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
       {t("notFound.title")}
     </h1>
-    <p class="mt-4">{t("notFound.message")}</p>
+    <p class="mt-4 text-muted">{t("notFound.message")}</p>
     <a
       href={`/${lang}/`}
-      class="mt-8 inline-block font-medium text-indigo-600 underline"
+      class="mt-8 inline-flex min-h-11 items-center font-medium text-light underline"
     >
       {t("notFound.home")}
     </a>

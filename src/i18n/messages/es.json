@@ -1,32 +1,29 @@
 {
   "site": {
-    "name": "Astro Lang",
-    "description": "Internacionalización de sitios web con Astro."
+    "name": "Axial",
+    "description": "App de escritorio que guía a agentes de IA por un flujo de tests, controles y revisión. Vos aprobás; el commit sale a tu nombre."
   },
   "organization": {
-    "name": "Astro Lang"
+    "name": "Axial"
   },
   "llms": {
     "languages": "Idiomas disponibles",
     "pages": "Páginas principales"
   },
   "nav": {
-    "home": "Inicio",
-    "about": "Acerca de",
-    "blog": "Blog",
-    "services": "Servicios",
-    "contact": "Contacto"
+    "home": "Inicio"
   },
   "footer": {
+    "disclaimer": "Axial es un proyecto independiente. No está afiliado a Anthropic ni cuenta con su respaldo.",
     "rights": "Todos los derechos reservados."
   },
   "home": {
-    "title": "Sitios web multilingües con Astro",
-    "description": "Ejemplo de sitio web internacionalizado con Astro: páginas en inglés y español, cada una con su URL, y un selector de idioma."
+    "title": "Axial: del pedido al commit, con tests y revisión",
+    "description": "App de escritorio que guía a agentes de IA por un flujo de tests, controles y revisión. Vos aprobás; el commit sale a tu nombre."
   },
   "hero": {
-    "title": "Internacionalización de sitios web con Astro",
-    "subtitle": "Internacionalización de sitios web con Astro."
+    "title": "Del pedido al commit, en línea recta.",
+    "subtitle": "Axial lleva a los agentes de IA por un flujo de tests, controles y revisión, con tus reglas. Vos ves lo importante y el commit sale a tu nombre."
   },
   "language": {
     "picker": "Cambiar idioma"

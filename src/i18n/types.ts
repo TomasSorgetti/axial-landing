@@ -12,12 +12,9 @@ export interface Messages {
   };
   nav: {
     home: string;
-    about: string;
-    blog: string;
-    services: string;
-    contact: string;
   };
   footer: {
+    disclaimer: string;
     rights: string;
   };
   home: {
