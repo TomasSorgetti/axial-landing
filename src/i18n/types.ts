@@ -4,6 +4,11 @@ interface Stage {
   text: string;
 }
 
+interface Card {
+  title: string;
+  text: string;
+}
+
 export interface Messages {
   site: {
     name: string;
@@ -19,6 +24,7 @@ export interface Messages {
   nav: {
     home: string;
     flow: string;
+    quality: string;
     download: string;
     menu: string;
     label: string;
@@ -43,6 +49,48 @@ export interface Messages {
     backOnRed: string;
     backOnChanges: string;
     closing: string;
+  };
+  quality: {
+    title: string;
+    tests: Card;
+    checks: Card;
+    agent: Card;
+    commit: Card;
+    before: string;
+    after: string;
+    testName: string;
+    fails: string;
+    passes: string;
+    types: string;
+    backToAgent: string;
+    waiting: string;
+    risk: string;
+    finding: string;
+    reviewed: string;
+    committed: string;
+    same: string;
+  };
+  review: {
+    title: string;
+    screen: string;
+    doneTitle: string;
+    done: string;
+    changesTitle: string;
+    changes: string;
+    breaksTitle: string;
+    breaks: string;
+    rest: string;
+    show: string;
+    commit: string;
+    message: string;
+    create: string;
+    request: string;
+    caption: string;
+    notes: {
+      order: string;
+      files: string;
+      folded: string;
+    };
   };
   download: {
     title: string;

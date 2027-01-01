@@ -13,6 +13,7 @@
   "nav": {
     "home": "Home",
     "flow": "How it works",
+    "quality": "Quality",
     "download": "Download",
     "menu": "Menu",
     "label": "Main"
@@ -65,6 +66,60 @@
     "backOnRed": "On red, it goes back to Code.",
     "backOnChanges": "If you ask for changes, it goes back to Code.",
     "closing": "The program decides the step. The model does the work."
+  },
+  "quality": {
+    "title": "Quality doesn't depend on the agent remembering.",
+    "tests": {
+      "title": "Tests first.",
+      "text": "When a change touches logic and your project has tests, they are written before the code. They must fail first, then pass."
+    },
+    "checks": {
+      "title": "Nothing moves on red.",
+      "text": "Axial runs the checks and hands back only what failed. If the agent can't fix it, Axial stops and tells you."
+    },
+    "agent": {
+      "title": "A second agent reviews.",
+      "text": "For medium or high risk, a fresh session reads the change against a security list based on OWASP."
+    },
+    "commit": {
+      "title": "What you reviewed is what gets committed.",
+      "text": "If a single byte changes after the review, it is reviewed again."
+    },
+    "before": "Before the code",
+    "after": "After the code",
+    "testName": "rejects an expired coupon",
+    "fails": "Fails",
+    "passes": "Passes",
+    "types": "Types",
+    "backToAgent": "Fails, back to the agent",
+    "waiting": "Waiting",
+    "risk": "Medium risk",
+    "finding": "A coupon can expire while the purchase is being paid.",
+    "reviewed": "Reviewed",
+    "committed": "In the commit",
+    "same": "Same content"
+  },
+  "review": {
+    "title": "Start with what could break something.",
+    "screen": "Coupons with an expiry date",
+    "doneTitle": "What was done",
+    "done": "The API now rejects expired coupons. They still work on the expiry date itself. One test was added for each rule.",
+    "changesTitle": "What changes",
+    "changes": "A domain rule: an expired coupon no longer applies.",
+    "breaksTitle": "What it could break",
+    "breaks": "Purchases with a coupon that expires during payment.",
+    "rest": "The rest: 1 test file",
+    "show": "Show",
+    "commit": "Commit 1 of 2",
+    "message": "Message, in your conventions",
+    "create": "Create commit",
+    "request": "Request changes",
+    "caption": "Translated recreation of the review screen with a sample project. The app itself is in Spanish for now.",
+    "notes": {
+      "order": "Files are sorted by risk: high, medium and low.",
+      "files": "Each one says what changes and what it could break.",
+      "folded": "The rest is folded, never hidden."
+    }
   },
   "download": {
     "title": "Download Axial",

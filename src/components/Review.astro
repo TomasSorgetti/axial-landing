@@ -1,0 +1,147 @@
+---
+import RiskBadge from "./RiskBadge.astro";
+import Section from "./Section.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Strings, so that Astro does not read the braces as expressions
+const code = [
+  "  export const assertUsable = (coupon: Coupon, today: string): void => {",
+  "    if (!coupon.active) throw new CouponInactiveError();",
+  "+   if (coupon.expiresOn && coupon.expiresOn < today) throw new CouponExpiredError();",
+  "  };",
+];
+
+const effects = [
+  { title: t("review.changesTitle"), text: t("review.changes") },
+  { title: t("review.breaksTitle"), text: t("review.breaks") },
+];
+
+const notes = [
+  t("review.notes.order"),
+  t("review.notes.files"),
+  t("review.notes.folded"),
+];
+
+const panel = "rounded-[18px] border border-line bg-panel";
+const button =
+  "flex min-h-11 items-center justify-center rounded-full text-[15px] font-medium";
+---
+
+<Section id="review" title={t("review.title")}>
+  <figure class="flex flex-col gap-3.5">
+    <div
+      class="flex flex-col gap-[26px] rounded-[18px] border border-line-strong bg-[#090A11] p-[clamp(16px,2.6vw,36px)]"
+    >
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h3 class="text-[26px] leading-[1.2] font-normal tracking-[-0.02em]">
+          {t("review.screen")}
+        </h3>
+        <span class="font-mono text-[13px] wrap-anywhere text-subtle">
+          feat/cupones-con-vencimiento
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-start gap-5">
+        <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-[18px]">
+          <div class="flex flex-col gap-1.5">
+            <h4 class="text-[17px] font-medium">{t("review.doneTitle")}</h4>
+            <p class="leading-[1.6] text-pretty text-muted">
+              {t("review.done")}
+            </p>
+          </div>
+
+          <div class:list={[panel, "overflow-hidden"]}>
+            <div class="flex flex-col gap-[18px] px-[22px] py-5">
+              <div class="flex flex-wrap items-center gap-3">
+                <RiskBadge>{t("quality.risk")}</RiskBadge>
+                <span class="font-mono text-sm wrap-anywhere">
+                  api/src/domain/coupon/coupon.rules.ts
+                </span>
+              </div>
+              <div
+                class="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-x-7 gap-y-4"
+              >
+                {
+                  effects.map(({ title, text }) => (
+                    <div class="flex flex-col gap-1">
+                      <strong class="text-[15px] font-medium">{title}</strong>
+                      <p class="text-[15px] leading-[1.6] text-pretty text-muted">
+                        {text}
+                      </p>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+            <div
+              tabindex="0"
+              role="region"
+              aria-label="coupon.rules.ts"
+              class="overflow-x-auto border-t border-line bg-night py-4 font-mono text-[13px] leading-[1.6] focus-visible:-outline-offset-2"
+            >
+              <div class="min-w-max">
+                {
+                  code.map((line) => (
+                    <div
+                      class:list={[
+                        "px-[22px] py-[3px] whitespace-pre",
+                        line.startsWith("+")
+                          ? "bg-verified/13 text-[#BFF6EC]"
+                          : "text-muted",
+                      ]}
+                    >{line}</div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+
+          <div
+            class:list={[
+              panel,
+              "flex justify-between gap-4 px-[22px] py-4 text-[15px]",
+            ]}
+          >
+            <span>{t("review.rest")}</span>
+            <span class="text-muted">{t("review.show")}</span>
+          </div>
+        </div>
+
+        <div
+          class:list={[
+            panel,
+            "flex min-w-0 flex-[1_1_280px] flex-col gap-3.5 p-[22px]",
+          ]}
+        >
+          <h4 class="text-[17px] font-medium">{t("review.commit")}</h4>
+          <span class="text-sm text-muted">{t("review.message")}</span>
+          <div
+            class="min-h-16 rounded-xl border border-line-strong bg-night p-3.5 font-mono text-sm leading-normal wrap-break-word"
+          >
+            feat(api): reject expired coupons
+          </div>
+          <span class:list={[button, "bg-light text-ink"]}>
+            {t("review.create")}
+          </span>
+          <span class:list={[button, "border border-line-strong"]}>
+            {t("review.request")}
+          </span>
+        </div>
+      </div>
+    </div>
+    <figcaption class="text-sm text-subtle">{t("review.caption")}</figcaption>
+  </figure>
+
+  <div
+    class="grid grid-cols-1 gap-6 min-[641px]:grid-cols-3 min-[861px]:gap-x-14"
+  >
+    {
+      notes.map((note) => (
+        <p class="text-[17px] leading-[1.6] text-pretty">{note}</p>
+      ))
+    }
+  </div>
+</Section>

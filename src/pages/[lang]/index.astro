@@ -3,6 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Download from "../../components/Download.astro";
 import Flow from "../../components/Flow.astro";
 import Hero from "../../components/Hero.astro";
+import Quality from "../../components/Quality.astro";
+import Review from "../../components/Review.astro";
 import Video from "../../components/Video.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { languages } from "../../i18n/ui";
@@ -19,5 +21,7 @@ const t = useTranslations(lang);
   <Hero />
   <Video />
   <Flow />
+  <Quality />
+  <Review />
   <Download />
 </BaseLayout>

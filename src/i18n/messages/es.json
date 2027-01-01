@@ -13,6 +13,7 @@
   "nav": {
     "home": "Inicio",
     "flow": "Cómo funciona",
+    "quality": "Calidad",
     "download": "Descargar",
     "menu": "Menú",
     "label": "Principal"
@@ -65,6 +66,60 @@
     "backOnRed": "En rojo, vuelve a Código.",
     "backOnChanges": "Si pedís cambios, vuelve a Código.",
     "closing": "El programa decide el paso. El modelo hace el trabajo."
+  },
+  "quality": {
+    "title": "La calidad no depende de que el agente se acuerde.",
+    "tests": {
+      "title": "Tests primero.",
+      "text": "Si el cambio toca lógica y tu proyecto tiene tests, se escriben antes que el código. Primero tienen que fallar y después, pasar."
+    },
+    "checks": {
+      "title": "En rojo no se avanza.",
+      "text": "Axial corre los controles y le devuelve al agente solo lo que falló. Si no lo resuelve, frena y te avisa."
+    },
+    "agent": {
+      "title": "Otro agente revisa.",
+      "text": "Con riesgo medio o alto, una sesión nueva lee el cambio con una lista de seguridad basada en OWASP."
+    },
+    "commit": {
+      "title": "Lo revisado es lo que se commitea.",
+      "text": "Si cambia un solo byte después de la revisión, se revisa de nuevo."
+    },
+    "before": "Antes del código",
+    "after": "Después del código",
+    "testName": "rechaza un cupón vencido",
+    "fails": "Falla",
+    "passes": "Pasa",
+    "types": "Tipos",
+    "backToAgent": "Falla, vuelve al agente",
+    "waiting": "En espera",
+    "risk": "Riesgo medio",
+    "finding": "Un cupón puede vencer mientras se paga la compra.",
+    "reviewed": "Revisado",
+    "committed": "En el commit",
+    "same": "Mismo contenido"
+  },
+  "review": {
+    "title": "Empezá por lo que puede romper algo.",
+    "screen": "Cupones con fecha de vencimiento",
+    "doneTitle": "Qué se hizo",
+    "done": "La API ya rechaza los cupones vencidos. El día del vencimiento todavía se pueden usar. Se sumó un test por cada regla.",
+    "changesTitle": "Qué cambia",
+    "changes": "Una regla de dominio: un cupón vencido ya no descuenta.",
+    "breaksTitle": "Qué podría romper",
+    "breaks": "Compras con un cupón que vence mientras se paga.",
+    "rest": "Lo demás: 1 archivo de tests",
+    "show": "Ver",
+    "commit": "Commit 1 de 2",
+    "message": "Mensaje, con tus convenciones",
+    "create": "Crear commit",
+    "request": "Pedir cambios",
+    "caption": "Recreación de la pantalla de revisión con un proyecto de ejemplo.",
+    "notes": {
+      "order": "Los archivos van ordenados por riesgo: alto, medio y bajo.",
+      "files": "Cada uno dice qué cambia y qué podría romper.",
+      "folded": "Lo menos importante va plegado, nunca escondido."
+    }
   },
   "download": {
     "title": "Descargá Axial",

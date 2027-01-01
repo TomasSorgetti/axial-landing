@@ -132,6 +132,7 @@ const downloadPages = [
     lang: "es",
     nav: "Descargar",
     flow: "Cómo funciona",
+    quality: "Calidad",
     menu: "Menú",
     navLabel: "Principal",
     title: "Descargá Axial",
@@ -154,6 +155,7 @@ const downloadPages = [
     lang: "en",
     nav: "Download",
     flow: "How it works",
+    quality: "Quality",
     menu: "Menu",
     navLabel: "Main",
     title: "Download Axial",
@@ -558,6 +560,7 @@ describe.each(downloadPages)("download section in $lang", (page) => {
 describe.each(downloadPages)("menu in $lang", (page) => {
   const links = [
     { href: `/${page.lang}/#flow`, label: page.flow },
+    { href: `/${page.lang}/#quality`, label: page.quality },
     { href: `/${page.lang}/#download`, label: page.nav },
   ];
   const header = async () => element(await renderHome(page.lang), "header");
@@ -642,7 +645,7 @@ const posterFile = (url: string) => {
 describe.each(videoPages)("demo video in $lang", (page) => {
   const section = async () => videoSection(await renderHome(page.lang));
 
-  it("comes right below the hero, followed by the flow", async () => {
+  it("comes right below the hero, followed by the other sections", async () => {
     const main = element(await renderHome(page.lang), "main");
     const sections = parse(main).querySelectorAll("section");
 
@@ -650,6 +653,8 @@ describe.each(videoPages)("demo video in $lang", (page) => {
     expect(sections.slice(1).map((found) => found.getAttribute("id"))).toEqual([
       "video",
       "flow",
+      "quality",
+      "review",
       "download",
     ]);
   });
@@ -1641,5 +1646,698 @@ describe("demo video posters", () => {
     if (es !== null && en !== null) {
       expect(posterFile(es)).not.toBe(posterFile(en));
     }
+  });
+});
+
+const couponPath = "api/src/domain/coupon/coupon.rules.ts";
+
+const qualityPages = [
+  {
+    lang: "es",
+    title: "La calidad no depende de que el agente se acuerde.",
+    cards: [
+      [
+        "Tests primero.",
+        "Si el cambio toca lógica y tu proyecto tiene tests, se escriben antes que el código. Primero tienen que fallar y después, pasar.",
+      ],
+      [
+        "En rojo no se avanza.",
+        "Axial corre los controles y le devuelve al agente solo lo que falló. Si no lo resuelve, frena y te avisa.",
+      ],
+      [
+        "Otro agente revisa.",
+        "Con riesgo medio o alto, una sesión nueva lee el cambio con una lista de seguridad basada en OWASP.",
+      ],
+      [
+        "Lo revisado es lo que se commitea.",
+        "Si cambia un solo byte después de la revisión, se revisa de nuevo.",
+      ],
+    ],
+    before: "Antes del código",
+    after: "Después del código",
+    test: "rechaza un cupón vencido",
+    fails: "Falla",
+    passes: "Pasa",
+    types: "Tipos",
+    backToAgent: "Falla, vuelve al agente",
+    waiting: "En espera",
+    risk: "Riesgo medio",
+    finding: "Un cupón puede vencer mientras se paga la compra.",
+    reviewed: "Revisado",
+    committed: "En el commit",
+    same: "Mismo contenido",
+  },
+  {
+    lang: "en",
+    title: "Quality doesn't depend on the agent remembering.",
+    cards: [
+      [
+        "Tests first.",
+        "When a change touches logic and your project has tests, they are written before the code. They must fail first, then pass.",
+      ],
+      [
+        "Nothing moves on red.",
+        "Axial runs the checks and hands back only what failed. If the agent can't fix it, Axial stops and tells you.",
+      ],
+      [
+        "A second agent reviews.",
+        "For medium or high risk, a fresh session reads the change against a security list based on OWASP.",
+      ],
+      [
+        "What you reviewed is what gets committed.",
+        "If a single byte changes after the review, it is reviewed again.",
+      ],
+    ],
+    before: "Before the code",
+    after: "After the code",
+    test: "rejects an expired coupon",
+    fails: "Fails",
+    passes: "Passes",
+    types: "Types",
+    backToAgent: "Fails, back to the agent",
+    waiting: "Waiting",
+    risk: "Medium risk",
+    finding: "A coupon can expire while the purchase is being paid.",
+    reviewed: "Reviewed",
+    committed: "In the commit",
+    same: "Same content",
+  },
+];
+
+const reviewPages = [
+  {
+    lang: "es",
+    title: "Empezá por lo que puede romper algo.",
+    screen: "Cupones con fecha de vencimiento",
+    doneTitle: "Qué se hizo",
+    done: "La API ya rechaza los cupones vencidos. El día del vencimiento todavía se pueden usar. Se sumó un test por cada regla.",
+    risk: "Riesgo medio",
+    changesTitle: "Qué cambia",
+    changes: "Una regla de dominio: un cupón vencido ya no descuenta.",
+    breaksTitle: "Qué podría romper",
+    breaks: "Compras con un cupón que vence mientras se paga.",
+    rest: "Lo demás: 1 archivo de tests",
+    show: "Ver",
+    commit: "Commit 1 de 2",
+    message: "Mensaje, con tus convenciones",
+    create: "Crear commit",
+    request: "Pedir cambios",
+    caption:
+      "Recreación de la pantalla de revisión con un proyecto de ejemplo.",
+    notes: [
+      "Los archivos van ordenados por riesgo: alto, medio y bajo.",
+      "Cada uno dice qué cambia y qué podría romper.",
+      "Lo menos importante va plegado, nunca escondido.",
+    ],
+  },
+  {
+    lang: "en",
+    title: "Start with what could break something.",
+    screen: "Coupons with an expiry date",
+    doneTitle: "What was done",
+    done: "The API now rejects expired coupons. They still work on the expiry date itself. One test was added for each rule.",
+    risk: "Medium risk",
+    changesTitle: "What changes",
+    changes: "A domain rule: an expired coupon no longer applies.",
+    breaksTitle: "What it could break",
+    breaks: "Purchases with a coupon that expires during payment.",
+    rest: "The rest: 1 test file",
+    show: "Show",
+    commit: "Commit 1 of 2",
+    message: "Message, in your conventions",
+    create: "Create commit",
+    request: "Request changes",
+    caption:
+      "Translated recreation of the review screen with a sample project. The app itself is in Spanish for now.",
+    notes: [
+      "Files are sorted by risk: high, medium and low.",
+      "Each one says what changes and what it could break.",
+      "The rest is folded, never hidden.",
+    ],
+  },
+];
+
+const messagesOf = (value: object): string[] =>
+  Object.values(value).flatMap((item) => {
+    expect(Array.isArray(item), "messages cannot be arrays").toBe(false);
+    return typeof item === "string" ? [item] : messagesOf(item);
+  });
+
+async function mainSection(lang: string, id: string) {
+  const main = element(await renderHome(lang), "main");
+  const section = parse(main).querySelector(`section#${id}`);
+  expect(section, `the ${id} section is missing`).not.toBeNull();
+  return section!;
+}
+
+// Every text node, in document order
+const leaves = (node: FakeElement): string[] =>
+  node.nodes.flatMap((child) => {
+    if (typeof child !== "string") return leaves(child);
+    return oneLine(child) ? [oneLine(child)] : [];
+  });
+
+const chainClasses = (node: FakeElement, root: FakeElement) =>
+  upTo(node, root).flatMap(classNames);
+
+const expectClasses = (names: string[], patterns: RegExp[]) => {
+  for (const pattern of patterns) {
+    expect(
+      names.some((name) => pattern.test(name)),
+      `${pattern} is missing in "${names.join(" ")}"`,
+    ).toBe(true);
+  }
+};
+
+const textSizes = (names: string[]) =>
+  names.filter((name) =>
+    /^text-(xs|sm|base|lg|\d?xl|\[[\d.]+(px|rem)\])(\/.+)?$/.test(name),
+  );
+
+const commonParent = (found: FakeElement[]) =>
+  found[0].ancestors.find((parent) =>
+    found.every((node) => node.ancestors.includes(parent)),
+  )!;
+
+// `range` bounds the column width of an auto-fit grid that gives `count` columns
+function expectColumns(
+  node: FakeElement,
+  count: 2 | 3,
+  [min, max]: [number, number],
+) {
+  const names = classNames(node);
+  const has = (pattern: RegExp) => names.some((name) => pattern.test(name));
+  const base = names.filter((name) => name.startsWith("grid-cols-"));
+  const above = "(sm|md|lg|xl|min-\\[\\d+px\\]):";
+  const below = "max-(sm|md|lg|xl|\\[\\d+px\\]):";
+  const auto = base
+    .join(" ")
+    .match(
+      /^grid-cols-\[repeat\(auto-fit,minmax\(min\((\d+)px,100%\),1fr\)\)\]$/,
+    );
+  const grid =
+    has(/^grid$/) &&
+    ((has(new RegExp(`^${above}grid-cols-${count}$`)) &&
+      base.every((name) => name === "grid-cols-1")) ||
+      (base.join(" ") === `grid-cols-${count}` &&
+        has(new RegExp(`^${below}grid-cols-1$`))) ||
+      (auto !== null && Number(auto[1]) >= min && Number(auto[1]) <= max));
+  const row =
+    count === 3 &&
+    has(/^flex$/) &&
+    has(/^flex-col$/) &&
+    has(new RegExp(`^${above}flex-row$`));
+
+  expect(
+    grid || row,
+    `${count} columns on desktop and one on mobile: "${names.join(" ")}"`,
+  ).toBe(true);
+}
+
+const statuses = {
+  pass: { d: "M4 10.5l4 4 8-9", color: ["verified", "#4fe3d0"] },
+  fail: { d: "M5 5l10 10M15 5L5 15", color: ["danger", "#ff7f70"] },
+  waiting: { d: "M5 10h10", color: ["subtle", "#9a9fb8"] },
+};
+
+function strokeColor(path: FakeElement, root: FakeElement) {
+  const attribute = inherited(path, "stroke").toLowerCase();
+  if (attribute.startsWith("#")) return attribute;
+  const variable = attribute.match(/^var\(--color-([\w-]+)\)$/)?.[1];
+  if (variable) return variable;
+  const name = chainClasses(path, root).find((found) =>
+    /^(stroke|text)-(verified|danger|subtle|muted|light|caution|\[#[\da-f]+\])$/i.test(
+      found,
+    ),
+  );
+  return (name ?? "")
+    .replace(/^(stroke|text)-/, "")
+    .replace(/[[\]]/g, "")
+    .toLowerCase();
+}
+
+function expectStatusIcons(
+  root: FakeElement,
+  expected: (keyof typeof statuses)[],
+) {
+  const icons = root.querySelectorAll("svg");
+  expect(icons).toHaveLength(expected.length);
+
+  expected.forEach((state, index) => {
+    const svg = icons[index];
+    const paths = svg.querySelectorAll("path");
+    const size = `${svg.getAttribute("width")}x${svg.getAttribute("height")}`;
+
+    expect(svg.getAttribute("viewBox")).toBe("0 0 20 20");
+    expect(svg.getAttribute("aria-hidden")).toBe("true");
+    if (size !== "18x18") {
+      const names = classNames(svg);
+      const sized = (axis: string) =>
+        names.some((name) =>
+          new RegExp(`^(size|${axis})-(4\\.5|\\[18px\\])$`).test(name),
+        );
+      expect(sized("w") && sized("h"), "the icon is not 18px").toBe(true);
+    }
+    expect(paths).toHaveLength(1);
+    expect(paths[0].getAttribute("d")).toBe(statuses[state].d);
+    expect(
+      `${inherited(paths[0], "stroke-width")} ${chainClasses(paths[0], root).join(" ")}`,
+    ).toMatch(/^1\.5 |(?<![\w-])stroke-\[1\.5(px)?\]/);
+    expect(
+      `${inherited(paths[0], "fill")} ${chainClasses(paths[0], root).join(" ")}`,
+    ).toMatch(/^none |(?<![\w-])fill-none(?![\w-])/);
+    expect(statuses[state].color).toContain(strokeColor(paths[0], root));
+  });
+}
+
+function expectRiskBadge(badge: FakeElement) {
+  expectClasses(classNames(badge), [
+    /^rounded-full$/,
+    /^text-caution$/,
+    /^bg-(caution\/(16|\[16%\]|\[0?\.16\])|\[rgba\(245,192,74,0?\.16\)\])$/,
+    /^text-(sm|\[14px\]|\[0\.875rem\])(\/.+)?$/,
+  ]);
+}
+
+const wrapsAnywhere =
+  /^(wrap-anywhere|break-all|\[overflow-wrap:anywhere\])$/;
+
+async function qualityCards(lang: string) {
+  const section = await mainSection(lang, "quality");
+  const titles = section.querySelectorAll("h3");
+  expect(titles).toHaveLength(4);
+
+  const cards = titles.map((title) => {
+    const card = title.ancestors.find((node) =>
+      classNames(node).includes("bg-panel"),
+    );
+    expect(card, "the card is missing").toBeDefined();
+    const sample = card!.descendants.find((node) =>
+      classNames(node).some((name) =>
+        /^min-h-(44|\[(176px|11rem)\])$/.test(name),
+      ),
+    );
+    expect(sample, "the sample area is missing").toBeDefined();
+    return { card: card!, title, sample: sample! };
+  });
+  expect(new Set(cards.map(({ card }) => card)).size).toBe(4);
+
+  return { section, cards };
+}
+
+describe.each(qualityPages)("quality section in $lang", (page) => {
+  const cards = async () => (await qualityCards(page.lang)).cards;
+
+  it("has its title and four cards, without style attributes", async () => {
+    const { section, cards: found } = await qualityCards(page.lang);
+
+    expect(
+      section.querySelectorAll("h2").map((node) => oneLine(node.textContent)),
+    ).toEqual([page.title]);
+    found.forEach(({ card, title }, index) => {
+      const [heading, content] = page.cards[index];
+      expect(oneLine(title.textContent)).toBe(heading);
+      expect(byText(card, content).name).toBe("p");
+    });
+    expect(
+      [section, ...section.descendants].filter((node) =>
+        node.hasAttribute("style"),
+      ),
+    ).toEqual([]);
+  });
+
+  it("lays the cards out in two columns, one on mobile", async () => {
+    const grid = commonParent((await cards()).map(({ card }) => card));
+
+    expectColumns(grid, 2, [371, 566]);
+    expectClasses(classNames(grid), [/^gap-(5|\[(20px|1\.25rem)\])$/]);
+  });
+
+  it("draws flat panels with a centered sample above the title", async () => {
+    for (const { card, title, sample } of await cards()) {
+      const order = card.descendants;
+
+      expectClasses(classNames(card), [
+        /^border(-\[1px\])?$/,
+        /^border-line$/,
+        /^rounded-\[(18px|1\.125rem)\]$/,
+        /^p-(7|\[(28px|1\.75rem)\])$/,
+      ]);
+      expect(classNames(card).filter((name) => /shadow/.test(name))).toEqual([]);
+      expectClasses(classNames(sample), [
+        /^(justify|items|content|place-content|place-items)-center$/,
+      ]);
+      expect(order.indexOf(sample)).toBeLessThan(order.indexOf(title));
+      expect(sample.descendants).not.toContain(title);
+    }
+  });
+
+  it("sets the title in 20px medium and the text in muted 16px", async () => {
+    const found = await cards();
+
+    found.forEach(({ card, title }, index) => {
+      const content = chainClasses(byText(card, page.cards[index][1]), card);
+
+      expectClasses(classNames(title), [
+        /^text-(xl|\[20px\]|\[1\.25rem\])(\/.+)?$/,
+        /^font-(medium|\[500\])$/,
+      ]);
+      expectClasses(content, [/^text-muted$/]);
+      for (const size of textSizes(content)) {
+        expect(size).toMatch(/^text-(base|\[16px\]|\[1rem\])/);
+      }
+    });
+  });
+
+  it("shows the same test failing before the code and passing after", async () => {
+    const [{ sample }] = await cards();
+
+    expect(leaves(sample)).toEqual([
+      page.before,
+      page.test,
+      page.fails,
+      page.after,
+      page.test,
+      page.passes,
+    ]);
+    expectStatusIcons(sample, ["fail", "pass"]);
+  });
+
+  it("lists the checks with a written state each", async () => {
+    const [, { sample }] = await cards();
+
+    expect(leaves(sample)).toEqual([
+      page.types,
+      page.passes,
+      "Lint",
+      page.passes,
+      "Tests",
+      page.backToAgent,
+      "Build",
+      page.waiting,
+    ]);
+    expectStatusIcons(sample, ["pass", "pass", "fail", "waiting"]);
+  });
+
+  it("shows a medium risk finding on a file", async () => {
+    const [, , { card, sample }] = await cards();
+
+    expect(leaves(sample)).toEqual([page.risk, couponPath, page.finding]);
+    expectRiskBadge(byText(sample, page.risk));
+    expectClasses(chainClasses(byText(sample, couponPath), card), [
+      wrapsAnywhere,
+    ]);
+  });
+
+  it("shows the same hash reviewed and committed", async () => {
+    const [, , , { sample }] = await cards();
+
+    expect(leaves(sample)).toEqual([
+      page.reviewed,
+      "9f2c41e",
+      page.committed,
+      "9f2c41e",
+      page.same,
+    ]);
+    expectStatusIcons(sample, ["pass"]);
+  });
+
+  it("keeps every text in its own message", () => {
+    expect(messagesOf(ui[page.lang])).toEqual(
+      expect.arrayContaining([
+        page.title,
+        ...page.cards.flat(),
+        page.before,
+        page.after,
+        page.test,
+        page.fails,
+        page.passes,
+        page.types,
+        page.backToAgent,
+        page.waiting,
+        page.risk,
+        page.finding,
+        page.reviewed,
+        page.committed,
+        page.same,
+      ]),
+    );
+  });
+});
+
+const codeLines = [
+  "  export const assertUsable = (coupon: Coupon, today: string): void => {",
+  "    if (!coupon.active) throw new CouponInactiveError();",
+  "+   if (coupon.expiresOn && coupon.expiresOn < today) throw new CouponExpiredError();",
+  "  };",
+];
+const branch = "feat/cupones-con-vencimiento";
+const commitMessage = "feat(api): reject expired coupons";
+
+async function reviewFigure(lang: string) {
+  const section = await mainSection(lang, "review");
+  const figures = section.querySelectorAll("figure");
+  expect(figures, "the section needs exactly one figure").toHaveLength(1);
+  return { section, figure: figures[0] };
+}
+
+async function codeBlock(lang: string) {
+  const { figure } = await reviewFigure(lang);
+  const region = figure.querySelector('[role="region"]');
+  expect(region, "the code block is missing").not.toBeNull();
+  const lines = codeLines.map((line) => {
+    const found = region!.descendants
+      .filter((node) => node.textContent.replace(/\n$/, "") === line)
+      .at(-1);
+    expect(found, `the line "${line}" is missing`).toBeDefined();
+    return found!;
+  });
+  return { region: region!, lines };
+}
+
+describe.each(reviewPages)("review section in $lang", (page) => {
+  const review = () => reviewFigure(page.lang);
+
+  it("has its title, without style attributes", async () => {
+    const { section } = await review();
+
+    expect(
+      section.querySelectorAll("h2").map((node) => oneLine(node.textContent)),
+    ).toEqual([page.title]);
+    expect(
+      [section, ...section.descendants].filter((node) =>
+        node.hasAttribute("style"),
+      ),
+    ).toEqual([]);
+  });
+
+  it("recreates the review screen in order", async () => {
+    const { figure } = await review();
+    const found = leaves(figure);
+    const positions = [
+      page.screen,
+      branch,
+      page.doneTitle,
+      page.done,
+      page.risk,
+      couponPath,
+      page.changesTitle,
+      page.changes,
+      page.breaksTitle,
+      page.breaks,
+      oneLine(codeLines[0]),
+      oneLine(codeLines[3]),
+      page.rest,
+      page.show,
+      page.commit,
+      page.message,
+      commitMessage,
+      page.create,
+      page.request,
+      page.caption,
+    ].map((content) => {
+      expect(found).toContain(content);
+      return found.indexOf(content);
+    });
+
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(byText(figure, page.screen).name).toBe("h3");
+    expectRiskBadge(byText(figure, page.risk));
+  });
+
+  it("frames the screen in the figure, above its caption", async () => {
+    const { figure } = await review();
+    const token = readText("src/styles/global.css").match(
+      /--color-([\w-]+):\s*#090a11\b/i,
+    )?.[1];
+    const background = new RegExp(
+      `^bg-(\\[#090a11\\]${token ? `|${token}` : ""})$`,
+      "i",
+    );
+    const frame = [figure, ...figure.descendants].find((node) =>
+      classNames(node).some((name) => background.test(name)),
+    );
+    expect(frame, "the screen frame is missing").toBeDefined();
+    const caption = byText(figure, page.caption);
+
+    expectClasses(classNames(frame!), [
+      /^border(-\[1px\])?$/,
+      /^border-line-strong$/,
+      /^rounded-\[(18px|1\.125rem)\]$/,
+    ]);
+    expect(caption.name).toBe("figcaption");
+    expect(frame!.descendants).not.toContain(caption);
+    expectClasses(classNames(caption), [
+      /^text-(sm|\[14px\]|\[0\.875rem\])(\/.+)?$/,
+      /^text-subtle$/,
+    ]);
+  });
+
+  it("puts the commit in a 280px column that wraps below", async () => {
+    const { figure } = await review();
+    const done = byText(figure, page.doneTitle);
+    const chain = upTo(byText(figure, page.commit), figure);
+    const at = chain.findIndex((node) =>
+      node.parentElement!.descendants.includes(done),
+    );
+    const column = chain[at];
+    const layout = column.parentElement!;
+    const main = layout.children.find((node) =>
+      node.descendants.includes(done),
+    )!;
+    const outer = classNames(layout);
+    const inner = classNames(column);
+    const width = "(280px|17\\.5rem)";
+    const above = "(sm|md|lg|xl|min-\\[\\d+px\\]):";
+
+    const wrapping =
+      outer.includes("flex-wrap") &&
+      inner.some((name) =>
+        new RegExp(
+          `^(basis-(70|\\[${width}\\])|flex-\\[\\d+_\\d+_${width}\\])$`,
+        ).test(name),
+      );
+    const gridded =
+      outer.some((name) =>
+        new RegExp(`^${above}grid-cols-\\[[^\\]]*${width}\\]$`).test(name),
+      ) &&
+      outer
+        .filter((name) => name.startsWith("grid-cols-"))
+        .every((name) => name === "grid-cols-1");
+    const stacked =
+      outer.includes("flex-col") &&
+      outer.some((name) => new RegExp(`^${above}flex-row$`).test(name)) &&
+      inner.some((name) =>
+        new RegExp(`^${above}(w|basis)-(70|\\[${width}\\])$`).test(name),
+      );
+
+    expect(
+      wrapping || gridded || stacked,
+      `the columns do not wrap: "${outer.join(" ")}" / "${inner.join(" ")}"`,
+    ).toBe(true);
+    // Without it the code would stretch the page on narrow screens
+    expect(classNames(main)).toContain("min-w-0");
+  });
+
+  it("wraps the long branch and path", async () => {
+    const { figure } = await review();
+
+    for (const content of [branch, couponPath]) {
+      expectClasses(chainClasses(byText(figure, content), figure), [
+        wrapsAnywhere,
+      ]);
+    }
+  });
+
+  it("draws the buttons as plain, unfocusable spans", async () => {
+    const { section, figure } = await review();
+    const { region } = await codeBlock(page.lang);
+
+    for (const content of [page.create, page.request, page.show]) {
+      expect(byText(figure, content).name).toBe("span");
+    }
+    expect(
+      section.querySelectorAll(
+        'a,button,input,select,textarea,details,summary,[role="button"]',
+      ),
+    ).toEqual([]);
+    expect(section.querySelectorAll("[tabindex]")).toHaveLength(1);
+    expect(region.hasAttribute("tabindex")).toBe(true);
+  });
+
+  it("shows the code in a focusable region that scrolls sideways", async () => {
+    const { region, lines } = await codeBlock(page.lang);
+
+    expect(region.getAttribute("tabindex")).toBe("0");
+    expect(region.getAttribute("aria-label")).toBe("coupon.rules.ts");
+    expectClasses(classNames(region), [/^overflow(-x)?-auto$/]);
+    for (const line of lines) {
+      const kept = [...upTo(line, region), region];
+      expect(
+        kept.some(
+          (node) =>
+            node.name === "pre" ||
+            classNames(node).some((name) =>
+              /^whitespace-pre$/.test(name),
+            ),
+        ),
+        "the code loses its spaces or wraps",
+      ).toBe(true);
+    }
+  });
+
+  it("highlights only the added line", async () => {
+    const { region, lines } = await codeBlock(page.lang);
+    const added = /^bg-(verified\/(13|\[13%\]|\[0?\.13\])|\[rgba\(79,227,208,0?\.13\)\])$/;
+
+    lines.forEach((line, index) => {
+      if (index === 2) {
+        expectClasses(classNames(line), [added, /^text-\[#bff6ec\]$/i]);
+        return;
+      }
+      const names = [...upTo(line, region), region].flatMap(classNames);
+      expectClasses(names, [/^text-muted$/]);
+      expect(
+        names.filter((name) => added.test(name) || /#bff6ec/i.test(name)),
+      ).toEqual([]);
+    });
+  });
+
+  it("adds three 17px notes below, one column on mobile", async () => {
+    const { section, figure } = await review();
+    const notes = page.notes.map((content) => byText(section, content));
+    const order = section.descendants;
+
+    for (const note of notes) {
+      expect(figure.descendants).not.toContain(note);
+      expect(order.indexOf(note)).toBeGreaterThan(order.indexOf(figure));
+      expectClasses(chainClasses(note, section), [
+        /^text-\[(17px|1\.0625rem)\](\/.+)?$/,
+      ]);
+    }
+    expectColumns(commonParent(notes), 3, [247, 346]);
+  });
+
+  it("keeps every text in its own message", () => {
+    expect(messagesOf(ui[page.lang])).toEqual(
+      expect.arrayContaining([
+        page.title,
+        page.screen,
+        page.doneTitle,
+        page.done,
+        page.changesTitle,
+        page.changes,
+        page.breaksTitle,
+        page.breaks,
+        page.rest,
+        page.show,
+        page.commit,
+        page.message,
+        page.create,
+        page.request,
+        page.caption,
+        ...page.notes,
+      ]),
+    );
   });
 });
