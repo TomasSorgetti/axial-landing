@@ -50,6 +50,24 @@ describe("icons", () => {
     expect(favicon).not.toContain(templateIcon);
   });
 
+  it("draws the three lines of the brand in both", () => {
+    const mark = "M13 20C42 20 38 48 60 48M13 48H84M13 76C42 76 38 48 60 48";
+
+    expect(readText("src/assets/logo.svg")).toContain(mark);
+    expect(readText("public/favicon.svg")).toContain(mark);
+  });
+
+  it("has a 180px opaque icon for iOS, linked from the layout", async () => {
+    const icon = sharp(readFileSync(filePath("public/apple-touch-icon.png")));
+    const { width, height } = await icon.metadata();
+
+    expect([width, height]).toEqual([180, 180]);
+    expect((await icon.stats()).isOpaque).toBe(true);
+    expect(readText("src/layouts/BaseLayout.astro")).toContain(
+      '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
+    );
+  });
+
   it("has a 32px favicon.ico made from the SVG favicon", async () => {
     expect(readText("public/favicon.svg")).not.toContain(templateIcon);
 

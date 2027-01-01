@@ -2,7 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import NotFound from "../src/pages/404.astro";
 import LocalizedNotFound from "../src/pages/[lang]/[notFound].astro";
-import { classes, element, render, tags, text } from "./helpers";
+import { asComponent, classes, element, render, tags, text } from "./helpers";
 
 describe("404 page", () => {
   it("only shows the notice for visitors without JavaScript", async () => {
@@ -43,7 +43,7 @@ describe("localized not-found page", () => {
   ])("renders %s", async (path, lang, title, message, home) => {
     const container = await AstroContainer.create();
     const notFound = path.split("/")[2];
-    const html = await container.renderToString(LocalizedNotFound, {
+    const html = await container.renderToString(asComponent(LocalizedNotFound), {
       request: new Request(`http://localhost${path}`),
       params: { lang, notFound },
     });
@@ -64,7 +64,7 @@ describe("localized not-found page", () => {
   ])("links %s to %s", async (path, other) => {
     const container = await AstroContainer.create();
     const [, lang, notFound] = path.split("/");
-    const html = await container.renderToString(LocalizedNotFound, {
+    const html = await container.renderToString(asComponent(LocalizedNotFound), {
       request: new Request(`http://localhost${path}`),
       params: { lang, notFound },
     });

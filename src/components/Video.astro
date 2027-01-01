@@ -12,18 +12,58 @@ const videos = import.meta.glob<string>("../assets/axial-demo-*.mp4", {
   import: "default",
 });
 const video = videos[`../assets/axial-demo-${lang}.mp4`];
+const posters = import.meta.glob<string>("../assets/axial-demo-*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const poster = posters[`../assets/axial-demo-${lang}.webp`];
 ---
 
 <Section id="video" title={t("video.title")} compact>
-  <video
-    controls
-    playsinline
-    preload="metadata"
-    width="1920"
-    height="1080"
-    aria-label={t("video.label")}
-    class="aspect-video w-full overflow-hidden rounded-[18px] border border-line-strong bg-[#090A11]"
-  >
-    {video && <source src={video} type="video/mp4" />}
-  </video>
+  <div class="group relative">
+    <video
+      id="demo-video"
+      controls
+      playsinline
+      preload={poster ? "none" : "metadata"}
+      poster={poster}
+      width="1920"
+      height="1080"
+      aria-label={t("video.label")}
+      class="aspect-video w-full overflow-hidden rounded-[18px] border border-line-strong bg-[#090A11]"
+    >
+      {video && <source src={video} type="video/mp4" />}
+    </video>
+    {
+      /* A bigger target for the mouse, over the picture and not over the controls:
+         browsers ignore clicks on a video that has not loaded anything yet.
+         Keyboards use the native button and touch browsers draw their own */
+    }
+    <div
+      id="demo-play"
+      hidden
+      aria-hidden="true"
+      class="absolute inset-x-0 top-0 bottom-20 flex cursor-pointer items-center justify-center pt-20 pointer-coarse:hidden [&[hidden]]:hidden"
+    >
+      <span
+        class="flex size-16 items-center justify-center rounded-full border border-line-strong bg-night/85 transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none min-[641px]:size-22"
+      >
+        <svg viewBox="0 0 24 24" class="ml-1 size-7 min-[641px]:size-9" fill="#F3F4FB">
+          <path d="M7 4.800v14.400a.8.8 0 0 0 1.200.7l12-7.200a.8.8 0 0 0 0-1.400l-12-7.200a.8.8 0 0 0-1.200.7z"></path>
+        </svg>
+      </span>
+    </div>
+  </div>
 </Section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>("#demo-video");
+  const cover = document.querySelector<HTMLElement>("#demo-play");
+
+  if (video && cover && video.paused) {
+    cover.hidden = false;
+    cover.addEventListener("click", () => video.play());
+    video.addEventListener("play", () => (cover.hidden = true), { once: true });
+  }
+</script>

@@ -4,15 +4,19 @@ import { resolve } from "node:path";
 import { expect } from "vitest";
 
 type Component = Parameters<AstroContainer["renderToString"]>[0];
+// Pages with getStaticPaths are typed as if they took no props
+type Page = (props: never) => unknown;
+
+export const asComponent = (page: Component | Page) => page as Component;
 
 export async function render(
-  component: Component,
+  component: Component | Page,
   path?: string,
   params?: Record<string, string>,
 ) {
   const container = await AstroContainer.create();
   const html = await container.renderToString(
-    component,
+    asComponent(component),
     path
       ? { request: new Request(`http://localhost${path}`), params }
       : undefined,
@@ -34,7 +38,7 @@ export const text = (html: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-export const tags = (html: string, name: string) =>
+export const tags = (html: string, name: string): string[] =>
   html.match(new RegExp(`<${name}(?=[\\s/>])[^>]*>`, "g")) ?? [];
 
 export const attr = (tag: string, name: string) =>

@@ -79,6 +79,7 @@ No todo va en tarjetas: Preguntas y Tu PC son texto sobre el fondo. Así Calidad
 | Lista de controles | En verde y en rojo, con palabra |
 | Fragmento de código | Líneas agregadas y quitadas, con `+` y `-` |
 | Tarjeta de descarga | Disponible y próximamente |
+| Selector de idioma | Botón redondo con ícono. El menú comparte forma con el del celular; la opción elegida lleva tilde aqua |
 | Tabla de modos | La misma en todos los tamaños, más compacta en celular |
 
 Íconos de trazo simple, de 1,5 px. Sin emojis.
@@ -86,15 +87,16 @@ No todo va en tarjetas: Preguntas y Tu PC son texto sobre el fondo. Así Calidad
 ## Logo
 
 - Tres líneas que convergen en una. No se gira, no se deforma y no cambia de colores.
-- En 48 px o menos va `app-icon-small.svg`, de trazo más grueso.
+- En el sitio, `src/assets/logo.svg` es el símbolo a 32 px, con el trazo engrosado para que se lea.
+- El ícono de la pestaña es `public/favicon.svg`. Para regenerar `favicon.ico`, borralo y compilá. `apple-touch-icon.png` es
+  el de iOS, sin esquinas redondeadas porque las pone el sistema.
 - No va junto a los logos de Claude o Anthropic como si fuera una alianza.
 
 ## Imágenes
 
 - **Portada:** el SVG de `design/prototipo/fuente/v3/Marca3.dc.html`, con su diseño original. Es la versión elegida: al
   implementarla se puede aligerar el archivo, sin cambiar cómo se ve.
-- **Revisión:** recreada en HTML con el proyecto ficticio `mi-tienda`. En inglés está traducida, y un pie aclara que la
-  app todavía está en español.
+- **Revisión:** recreada en HTML con el proyecto ficticio `mi-tienda`. En inglés está traducida.
 - **Redes:** una imagen de 1200 × 630 por idioma, con el logo, el lema y los hilos.
 
 ## Video
@@ -105,8 +107,8 @@ No todo va en tarjetas: Preguntas y Tu PC son texto sobre el fondo. Así Calidad
 | Duración sugerida | 45 a 90 segundos |
 | Contenido | Una tarea completa con el proyecto ficticio `mi-tienda`, sin datos reales |
 | Sonido | Tiene que entenderse sin audio |
-| Textos | Subtítulos en español e inglés (`.vtt`), porque la app está en español |
-| Portada | Una imagen del propio video, en AVIF o WebP |
+| Textos | Subtítulos en español e inglés (`.vtt`), que todavía faltan |
+| Portada | `axial-demo-es.webp` y `axial-demo-en.webp`, de 1280 × 720 y menos de 100 KB, hechas con cuadros del video |
 | Carga | Con `preload="none"`: se baja recién al reproducir |
 | Reproducción | La inicia la persona. No arranca sola |
 

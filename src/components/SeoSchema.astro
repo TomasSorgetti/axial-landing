@@ -38,7 +38,11 @@ const app = {
   description: t("site.description"),
   url: homeUrl,
   applicationCategory: "DeveloperApplication",
-  operatingSystem: "Windows 10, Windows 11",
+  operatingSystem: [
+    "Windows 10",
+    "Windows 11",
+    ...(downloads.linux.available ? ["Linux"] : []),
+  ].join(", "),
   downloadUrl: downloads.windows.available ? downloads.windows.url : undefined,
   publisher: { "@id": organizationId },
 };

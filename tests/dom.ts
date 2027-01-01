@@ -60,7 +60,7 @@ export class FakeElement {
     return parent ? [parent, ...parent.ancestors] : [];
   }
 
-  get isShown() {
+  get isShown(): boolean {
     return [this, ...this.ancestors].every((node) => !node.hidden);
   }
 

@@ -3,6 +3,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { downloads, releasesUrl } from "../src/config/downloads";
 import { ui } from "../src/i18n/ui";
+import type { Lang } from "../src/i18n/utils";
 import {
   classNames,
   display,
@@ -126,6 +127,8 @@ describe.each(pages)("home page in $lang", (page) => {
 
 const releases = "https://github.com/TomasSorgetti/axial-releases/releases";
 const windowsUrl = `${releases}/latest/download/Axial-Setup.exe`;
+const debUrl = `${releases}/latest/download/Axial-Setup.deb`;
+const appImageUrl = `${releases}/latest/download/Axial-Setup.AppImage`;
 
 const downloadPages = [
   {
@@ -143,7 +146,10 @@ const downloadPages = [
     windowsNote:
       "Se instala solo para tu usuario, sin permisos de administrador. Todavía no está firmado: Windows va a avisar que el editor es desconocido. Bajalo solo de acá.",
     comingSoon: "Próximamente",
-    linuxNote: "Todavía no hay una versión para Linux.",
+    linuxVersion: "Ubuntu, Debian y derivadas",
+    linuxNote: "Para equipos de 64 bits. Es una versión nueva y todavía tiene pocas pruebas.",
+    linuxAlternative: "AppImage para otras distribuciones",
+    linuxUnavailable: "Todavía no hay una versión para Linux.",
     linuxButton: "Descargar para Linux",
     requirementsTitle: "Qué necesitás",
     requirements: [
@@ -168,7 +174,10 @@ const downloadPages = [
     windowsNote:
       "Installs for your user only, no administrator rights needed. It isn't signed yet, so Windows will warn about an unknown publisher. Only download it from here.",
     comingSoon: "Coming soon",
-    linuxNote: "There is no Linux version yet.",
+    linuxVersion: "Ubuntu, Debian and derivatives",
+    linuxNote: "For 64-bit computers. This version is new and has had little testing so far.",
+    linuxAlternative: "AppImage for other distributions",
+    linuxUnavailable: "There is no Linux version yet.",
     linuxButton: "Download for Linux",
     requirementsTitle: "What you need",
     requirements: [
@@ -179,8 +188,6 @@ const downloadPages = [
     releasesLink: "See versions and notes",
   },
 ];
-
-const appLanguageNote = "The app is in Spanish for now.";
 
 // Astro escapes apostrophes in text
 const plain = (html: string) => text(html).replace(/&#39;/g, "'");
@@ -219,6 +226,7 @@ const heroPages = [
     windowsButton: "Descargar para Windows",
     linuxButton: "Descargar para Linux",
     browse: "Ver descargas",
+    systems: "Para Windows y Linux.",
     linuxSoon: "Linux: próximamente.",
     requirements: "Necesitás git y Claude Code.",
     mac: "Todavía no hay una versión para macOS.",
@@ -231,6 +239,7 @@ const heroPages = [
     windowsButton: "Download for Windows",
     linuxButton: "Download for Linux",
     browse: "See downloads",
+    systems: "For Windows and Linux.",
     linuxSoon: "Linux: coming soon.",
     requirements: "You need git and Claude Code.",
     mac: "There is no macOS version yet.",
@@ -300,25 +309,25 @@ describe.each(heroPages)("hero in $lang", (page) => {
     expect(link.hidden).toBe(true);
   });
 
-  it("has no other download button while Linux is unavailable", async () => {
+  it("has no Linux button while Linux is unavailable", async () => {
+    const html = await renderWithDownload(
+      "linux",
+      { available: false },
+      page.lang,
+    );
+
     expect(
-      heroLinks(await home())
+      heroLinks(html)
         .map(({ kind }) => kind)
         .filter(Boolean),
     ).toEqual(["windows", "browse"]);
   });
 
-  it("renders a hidden Linux button once the config enables it", async () => {
-    const url = "https://example.test/axial.AppImage";
-    const html = await renderWithDownload(
-      "linux",
-      { available: true, url },
-      page.lang,
-    );
-    const link = heroLink(html, "linux");
+  it("has a hidden Linux button that goes to its two formats", async () => {
+    const link = heroLink(await home(), "linux");
 
     expect(link.label).toBe(page.linuxButton);
-    expect(link.href).toBe(url);
+    expect(link.href).toBe("#download");
     expect(link.hidden).toBe(true);
   });
 
@@ -338,32 +347,34 @@ describe.each(heroPages)("hero in $lang", (page) => {
     const content = Object.fromEntries(
       notes.map((note) => [note.kind, note.content]),
     );
-    expect(content.default).toContain(page.linuxSoon);
-    expect(content.default).toContain(page.requirements);
+    expect(content.default).toBe(`${page.systems} ${page.requirements}`);
     expect(content.mac).toBe(page.mac);
     expect(content.mobile).toBe(page.mobile);
   });
 
-  it("drops the Linux sentence once Linux is available", async () => {
+  it("announces Linux while it is unavailable", async () => {
     const html = await renderWithDownload(
       "linux",
-      { available: true, url: "https://example.test/axial.AppImage" },
+      { available: false },
       page.lang,
     );
     const note = heroNotes(html).find(({ kind }) => kind === "default");
 
-    expect(note?.content).toBe(page.requirements);
-    expect(plain(heroSection(html))).not.toContain(page.linuxSoon);
+    expect(note?.content).toBe(`${page.linuxSoon} ${page.requirements}`);
   });
 
-  it("keeps the two sentences of the default note in separate messages", () => {
+  it("keeps the sentences of the default note in separate messages", () => {
     const messages = (value: object): string[] =>
       Object.values(value).flatMap((item) =>
         typeof item === "string" ? [item] : messages(item),
       );
 
-    expect(messages(ui[page.lang])).toEqual(
-      expect.arrayContaining([page.linuxSoon, page.requirements]),
+    expect(messages(ui[page.lang as Lang])).toEqual(
+      expect.arrayContaining([
+        page.systems,
+        page.linuxSoon,
+        page.requirements,
+      ]),
     );
   });
 
@@ -390,14 +401,20 @@ describe("downloads config", () => {
     expect(releasesUrl).toBe(releases);
   });
 
-  it("offers Windows with its size and not Linux yet", () => {
+  it("offers Windows, and Linux in two formats, with their sizes", () => {
     expect(downloads).toStrictEqual({
       windows: { available: true, url: windowsUrl, size: "123 MB" },
-      linux: { available: false },
+      linux: {
+        available: true,
+        url: debUrl,
+        size: "104 MB",
+        command: "sudo apt install ./Axial-Setup.deb",
+        alternative: { url: appImageUrl, size: "121 MB" },
+      },
     });
   });
 
-  it("types both systems explicitly, so Linux can be enabled in one line", () => {
+  it("types both systems explicitly, so either can be turned off in one line", () => {
     const source = readText("src/config/downloads.ts");
 
     expect(source).toMatch(
@@ -489,7 +506,7 @@ describe.each(downloadPages)("download section in $lang", (page) => {
     const content = plain(downloadSection(html));
 
     expect(content).toContain(page.windowsVersion);
-    expect(content).not.toContain("·");
+    expect(content).not.toContain(`${page.windowsVersion} ·`);
     expect(content).not.toContain("undefined");
   });
 
@@ -497,35 +514,39 @@ describe.each(downloadPages)("download section in $lang", (page) => {
     expect(plain(await section())).toContain(page.windowsNote);
   });
 
-  it("announces Linux as coming soon, without a link or a button", async () => {
+  it("offers both Linux formats, with how to install the package", async () => {
     const html = await section();
+    const links = anchors(html);
+
+    expect(links.find(({ label }) => label === page.linuxButton)?.href).toBe(
+      debUrl,
+    );
+    expect(links.find(({ href }) => href === appImageUrl)?.label).toBe(
+      `${page.linuxAlternative} · 121 MB`,
+    );
+    for (const expected of [
+      `${page.linuxVersion} · 104 MB`,
+      page.linuxNote,
+      "sudo apt install ./Axial-Setup.deb",
+    ]) {
+      expect(plain(html)).toContain(expected);
+    }
+    expect(plain(html)).not.toContain(page.comingSoon);
+    expect(plain(html)).not.toContain(page.linuxUnavailable);
+  });
+
+  it("announces Linux as coming soon once the config turns it off", async () => {
+    const html = downloadSection(
+      await renderWithDownload("linux", { available: false }, page.lang),
+    );
 
     expect(plain(html)).toContain(page.comingSoon);
-    expect(plain(html)).toContain(page.linuxNote);
-    expect(anchors(html).map(({ label }) => label)).not.toContain(
-      page.linuxButton,
-    );
+    expect(plain(html)).toContain(page.linuxUnavailable);
+    expect(plain(html)).not.toContain(page.linuxNote);
     expect(
       anchors(html).filter(({ href }) => /linux|appimage|\.deb/i.test(href!)),
     ).toEqual([]);
     expect(html).not.toMatch(/<button[\s>]|\s(aria-)?disabled[\s=>]/);
-  });
-
-  it("shows the Linux button once the config enables it", async () => {
-    const url = "https://example.test/axial.AppImage";
-    const html = await renderWithDownload(
-      "linux",
-      { available: true, url },
-      page.lang,
-    );
-    const found = downloadSection(html);
-    const link = anchors(found).find(
-      ({ label }) => label === page.linuxButton,
-    );
-
-    expect(link?.href).toBe(url);
-    expect(plain(found)).not.toContain(page.comingSoon);
-    expect(plain(found)).not.toContain(page.linuxNote);
   });
 
   it("lists the requirements, without empty items", async () => {
@@ -537,12 +558,6 @@ describe.each(downloadPages)("download section in $lang", (page) => {
       expect(content).toContain(expected);
     }
     expect(items.map(plain)).not.toContain("");
-  });
-
-  it("says the app is in Spanish only in English", async () => {
-    const content = plain(await section());
-
-    expect(content.includes(appLanguageNote)).toBe(page.lang === "en");
   });
 
   it("links to the releases below the requirements", async () => {
@@ -825,7 +840,7 @@ const flowPages = [
       [
         "Código",
         "El agente",
-        "El agente escribe en una copia aparte. Tu carpeta queda libre para seguir trabajando.",
+        "El agente escribe primero los tests y después el código, en una copia aparte. Tu carpeta queda libre.",
       ],
       [
         "Controles",
@@ -870,7 +885,7 @@ const flowPages = [
       [
         "Code",
         "The agent",
-        "The agent writes in a separate copy, so your folder stays free for your own work.",
+        "The agent writes the tests first and then the code, in a separate copy. Your folder stays free.",
       ],
       [
         "Checks",
@@ -1045,7 +1060,7 @@ describe.each(flowPages)("flow in $lang", (page) => {
         return typeof item === "string" ? [item] : messages(item);
       });
 
-    expect(messages(ui[page.lang])).toEqual(
+    expect(messages(ui[page.lang as Lang])).toEqual(
       expect.arrayContaining([
         page.title,
         page.menu,
@@ -1671,8 +1686,8 @@ const qualityPages = [
         "Si el cambio toca lógica y tu proyecto tiene tests, se escriben antes que el código. Primero tienen que fallar y después, pasar.",
       ],
       [
-        "En rojo no se avanza.",
-        "Axial corre los controles y le devuelve al agente solo lo que falló. Si no lo resuelve, frena y te avisa.",
+        "En rojo, se corrige.",
+        "Axial corre los controles y le devuelve al agente solo lo que falló. Si no lo resuelve, te deja un pull request en borrador que dice qué falla.",
       ],
       [
         "Otro agente revisa.",
@@ -1706,8 +1721,8 @@ const qualityPages = [
         "When a change touches logic and your project has tests, they are written before the code. They must fail first, then pass.",
       ],
       [
-        "Nothing moves on red.",
-        "Axial runs the checks and hands back only what failed. If the agent can't fix it, Axial stops and tells you.",
+        "Red gets fixed.",
+        "Axial runs the checks and hands back only what failed. If the agent can't fix it, you get a draft pull request that says what fails.",
       ],
       [
         "A second agent reviews.",
@@ -1778,7 +1793,7 @@ const reviewPages = [
     create: "Create commit",
     request: "Request changes",
     caption:
-      "Translated recreation of the review screen with a sample project. The app itself is in Spanish for now.",
+      "Translated recreation of the review screen with a sample project.",
     notes: [
       "Files are sorted by risk: high, medium and low.",
       "Each one says what changes and what it could break.",
@@ -2073,7 +2088,7 @@ describe.each(qualityPages)("quality section in $lang", (page) => {
   });
 
   it("keeps every text in its own message", () => {
-    expect(messagesOf(ui[page.lang])).toEqual(
+    expect(messagesOf(ui[page.lang as Lang])).toEqual(
       expect.arrayContaining([
         page.title,
         ...page.cards.flat(),
@@ -2329,7 +2344,7 @@ describe.each(reviewPages)("review section in $lang", (page) => {
   });
 
   it("keeps every text in its own message", () => {
-    expect(messagesOf(ui[page.lang])).toEqual(
+    expect(messagesOf(ui[page.lang as Lang])).toEqual(
       expect.arrayContaining([
         page.title,
         page.screen,
@@ -2364,7 +2379,7 @@ const modesPages = [
       ["Pull request", "Lo abrís con un botón", "Queda abierto"],
       ["Merge", "Tuyo", "Tuyo"],
     ],
-    note: "El automático frena si los controles siguen en rojo, falta una decisión tuya o aparece un problema grave. También frena ante migraciones, permisos o borrado de datos, salvo que lo desactives en el proyecto.",
+    note: "El automático frena si falta una decisión tuya, hay un conflicto de git o se llega a un límite de uso. También frena ante migraciones, permisos o borrado de datos, salvo que lo desactives en el proyecto. Si un control sigue en rojo, el pull request queda en borrador.",
   },
   {
     lang: "en",
@@ -2381,7 +2396,7 @@ const modesPages = [
       ["Pull request", "You open it with one click", "Left open"],
       ["Merge", "Yours", "Yours"],
     ],
-    note: "Automatic mode stops if checks stay red, a decision is yours to make or a serious problem turns up. It also stops for migrations, permissions or data deletion, unless you turn that off for the project.",
+    note: "Automatic mode stops if a decision is yours to make, there is a git conflict or a usage limit is reached. It also stops for migrations, permissions or data deletion, unless you turn that off for the project. If a check stays red, the pull request is left as a draft.",
   },
 ];
 
@@ -2705,7 +2720,7 @@ describe.each(modesPages)("modes section in $lang", (page) => {
   });
 
   it("keeps every text in its own message", () => {
-    expect(messagesOf(ui[page.lang])).toEqual(
+    expect(messagesOf(ui[page.lang as Lang])).toEqual(
       expect.arrayContaining([
         page.title,
         ...page.headers,
@@ -2794,7 +2809,7 @@ describe.each(privacyPages)("privacy section in $lang", (page) => {
   });
 
   it("keeps every text in its own message", () => {
-    expect(messagesOf(ui[page.lang])).toEqual(
+    expect(messagesOf(ui[page.lang as Lang])).toEqual(
       expect.arrayContaining([page.title, ...page.items.flat()]),
     );
   });
@@ -2844,7 +2859,7 @@ describe.each(faqPages)("FAQ section in $lang", (page) => {
   });
 
   it("keeps every text in its own message", () => {
-    expect(messagesOf(ui[page.lang])).toEqual(
+    expect(messagesOf(ui[page.lang as Lang])).toEqual(
       expect.arrayContaining([page.title, ...page.items.flat()]),
     );
   });

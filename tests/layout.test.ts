@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import Button from "../src/components/Button.astro";
 import LanguagePicker from "../src/components/LanguagePicker.astro";
 import Section from "../src/components/Section.astro";
+import { downloads, releasesUrl } from "../src/config/downloads";
 import Home from "../src/pages/[lang]/index.astro";
 import LocalizedNotFound from "../src/pages/[lang]/[notFound].astro";
 import {
@@ -425,6 +426,34 @@ describe("footer", () => {
     const links = tags(element(html, "footer"), "a");
 
     expect(links.map((tag) => attr(tag, "href"))).toContain("/en/not-found/");
+  });
+
+  it("links to the sections, every installer and the releases", async () => {
+    const footer = element(await renderHome("es"), "footer");
+    const hrefs = tags(footer, "a").map((tag) => attr(tag, "href"));
+
+    for (const id of ["video", "flow", "quality", "modes", "privacy", "faq"]) {
+      expect(hrefs).toContain(`/es/#${id}`);
+    }
+    const { windows, linux } = downloads;
+    if (!windows.available || !linux.available) throw new Error("unavailable");
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        windows.url,
+        linux.url,
+        linux.alternative!.url,
+        releasesUrl,
+      ]),
+    );
+  });
+
+  it("names its groups of links", async () => {
+    const footer = element(await renderHome("es"), "footer");
+    const ids = tags(footer, "p").map((tag) => attr(tag, "id"));
+
+    for (const nav of tags(footer, "nav")) {
+      expect(ids).toContain(attr(nav, "aria-labelledby"));
+    }
   });
 
   it("has a top line and 48px of vertical padding", async () => {

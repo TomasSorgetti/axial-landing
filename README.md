@@ -15,6 +15,12 @@ Run them from the root of the project.
 | `npm run check`   | Checks types with `astro check`             |
 | `npm test`        | Runs the tests with Vitest                  |
 
+## Dependencies
+
+Astro 7 needs Node 22.23.4 or later.
+
+`overrides` in `package.json` gives SVGO, which comes with Astro, patched versions of three of its packages. Without them `npm audit` reports five problems, and `npm audit fix --force` "fixes" them by going back to Astro 5, which has worse ones. Remove the overrides once `npm audit` stays clean without them.
+
 ## SITE_URL
 
 `SITE_URL` is an optional environment variable, read at build time, with the public address of the site. It is used for the absolute URLs (canonical, hreflang, Open Graph, structured data) and the sitemap. Without it the build uses `https://axial.tomassorgetti.com.ar`. `.env` files are not read for it.

@@ -33,13 +33,12 @@ No es para quien busca un editor de código, trabajo en equipo o una herramienta
 
 | # | Decisión | Mientras tanto | Bloquea |
 |---|---|---|---|
-| 1 | **Linux:** la app todavía no genera una versión | Se muestra como «Próximamente» | Habilitar ese botón |
+| 1 | **Linux:** la versión es nueva y no se probó en una PC real | Se ofrece con ese aviso | Nada |
 | 2 | **Precio:** ningún documento dice si es gratis | La landing no lo menciona | Nada |
 | 3 | **Condiciones de Claude Code:** la app dejó anotado releerlas antes de publicar | No se usan logos ni nombres de Anthropic como marca propia | Publicar |
 | 4 | **Nombre y logo:** no se verificó si ya están registrados | Se usan igual en desarrollo | Publicar |
-| 5 | **Video de la app:** se está realizando | El prototipo muestra la pantalla de inicio de la app | Publicar |
-| 6 | **Dominio y hosting** | Sin `SITE_URL` no hay sitemap ni direcciones absolutas | Publicar |
-| 7 | **Contacto o soporte:** no hay un canal definido | El pie no lleva contacto | Nada |
+| 5 | **Hosting** | El dominio por defecto es `axial.tomassorgetti.com.ar` | Publicar |
+| 6 | **Contacto o soporte:** no hay un canal definido | El pie no lleva contacto | Nada |
 
 ## De dónde salen los datos
 

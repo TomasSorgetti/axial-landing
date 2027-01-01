@@ -58,18 +58,18 @@ const links: { label: UIKeys; anchor: string }[] = [
 
       <details id="nav-menu" class="relative min-[861px]:hidden">
         <summary
-          class="flex min-h-11 cursor-pointer list-none items-center rounded-xl border border-line-strong px-2.5 text-sm font-semibold text-light hover:bg-raised [&::-webkit-details-marker]:hidden"
+          class="flex min-h-11 cursor-pointer list-none items-center rounded-full border border-line-strong bg-panel px-4 text-[15px] text-light transition-colors hover:bg-raised motion-reduce:transition-none [&::-webkit-details-marker]:hidden"
         >
           {t("nav.menu")}
         </summary>
         <div
-          class="absolute top-full right-0 z-50 mt-2 flex w-55 flex-col rounded-[18px] border border-line bg-panel p-2"
+          class="absolute top-full right-0 z-50 mt-2 flex w-55 flex-col rounded-[18px] border border-line-strong bg-panel p-2"
         >
           {
             links.map(({ label, anchor }) => (
               <a
                 href={`/${lang}/#${anchor}`}
-                class="flex min-h-11 items-center rounded-lg px-3 text-[15px] text-muted hover:bg-raised hover:text-light"
+                class="flex min-h-11 items-center rounded-[10px] px-3 text-[15px] text-muted hover:bg-raised hover:text-light"
               >
                 {t(label)}
               </a>

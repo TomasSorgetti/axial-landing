@@ -1,6 +1,7 @@
 ---
+import Button from "../components/Button.astro";
 import Logo from "../components/Logo.astro";
-import { releasesUrl } from "../config/downloads";
+import { downloads, releasesUrl } from "../config/downloads";
 import { languages, locales } from "../i18n/ui";
 import {
   getLangFromUrl,
@@ -11,30 +12,134 @@ import {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const otherLang = locales.find((code) => code !== lang)!;
+const { windows, linux } = downloads;
+
+const columns = [
+  {
+    id: "footer-product",
+    title: t("footer.product"),
+    links: [
+      { label: t("footer.video"), href: `/${lang}/#video` },
+      { label: t("nav.flow"), href: `/${lang}/#flow` },
+      { label: t("nav.quality"), href: `/${lang}/#quality` },
+      { label: t("nav.modes"), href: `/${lang}/#modes` },
+      { label: t("footer.privacy"), href: `/${lang}/#privacy` },
+      { label: t("nav.faq"), href: `/${lang}/#faq` },
+    ],
+  },
+  {
+    id: "footer-downloads",
+    title: t("footer.downloads"),
+    links: [
+      ...(windows.available ? [{ label: "Windows", href: windows.url }] : []),
+      ...(linux.available
+        ? [{ label: t("footer.deb"), href: linux.url }]
+        : []),
+      ...(linux.available && linux.alternative
+        ? [{ label: t("footer.appImage"), href: linux.alternative.url }]
+        : []),
+      { label: t("footer.releases"), href: releasesUrl },
+    ],
+  },
+];
+
+const linkClass =
+  "inline-flex min-h-11 items-center text-[15px] text-muted transition-colors hover:text-light motion-reduce:transition-none";
+const titleClass = "text-sm text-subtle";
 ---
 
-<footer class="border-t border-line py-12">
-  <div
-    class="mx-auto flex w-full max-w-324 flex-col items-start gap-4 px-6 min-[641px]:px-18"
+<footer
+  class="relative mt-22 overflow-hidden border-t border-line py-12 min-[641px]:mt-36"
+>
+  <svg
+    viewBox="0 0 1440 200"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    class="absolute top-0 left-0 h-50 w-full max-[1181px]:hidden"
+    fill="none"
+    stroke="url(#footer-line)"
+    stroke-width="2"
   >
-    <Logo />
-    <p class="text-muted">{t("footer.disclaimer")}</p>
-    <p class="text-sm text-subtle">
+    <defs>
+      <linearGradient
+        id="footer-line"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="0"
+        x2="1440"
+        y2="0"
+      >
+        <stop offset="0.35" stop-color="#9B6BFF" stop-opacity="0"></stop>
+        <stop offset="0.62" stop-color="#9B6BFF"></stop>
+        <stop offset="0.95" stop-color="#4FE3D0"></stop>
+      </linearGradient>
+    </defs>
+    <path
+      d="M400 30C900 30 940 100 1160 100M400 100H1440M400 170C900 170 940 100 1160 100"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  <div class="relative mx-auto w-full max-w-324 px-6 min-[641px]:px-18">
+    <div class="flex flex-col items-start gap-7">
+      <p
+        class="max-w-130 text-[32px] leading-[1.1] font-light tracking-[-0.035em] text-balance min-[641px]:text-[40px]"
+      >
+        {t("footer.tagline")}
+      </p>
+      <Button href={`/${lang}/#download`} variant="outline">
+        {t("nav.download")}
+      </Button>
+    </div>
+
+    <div
+      class="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-line pt-12 min-[641px]:grid-cols-3 min-[961px]:grid-cols-[1.6fr_1fr_1fr_auto]"
+    >
+      <div
+        class="col-span-full flex flex-col items-start gap-4 min-[961px]:col-span-1"
+      >
+        <Logo />
+        <p class="max-w-80 text-[15px] leading-[1.55] text-muted">
+          {t("footer.disclaimer")}
+        </p>
+      </div>
+
+      {
+        columns.map(({ id, title, links }) => (
+          <nav aria-labelledby={id}>
+            <p id={id} class={titleClass}>
+              {title}
+            </p>
+            <ul class="mt-2 flex flex-col">
+              {links.map(({ label, href }) => (
+                <li>
+                  <a href={href} class={linkClass}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+
+      <div>
+        <p class={titleClass}>{t("footer.language")}</p>
+        <p class="mt-2 flex min-h-11 items-center text-[15px] text-light">
+          {languages[lang]}
+        </p>
+        <a
+          href={getPathInLang(Astro.url, otherLang)}
+          hreflang={otherLang}
+          lang={otherLang}
+          class={linkClass}
+        >
+          {languages[otherLang]}
+        </a>
+      </div>
+    </div>
+
+    <p class="mt-12 border-t border-line pt-6 text-sm text-subtle">
       © {new Date().getFullYear()} Axial. {t("footer.rights")}
     </p>
-    <a
-      href={releasesUrl}
-      class="inline-flex min-h-11 items-center text-muted underline hover:text-light"
-    >
-      {t("download.releases")}
-    </a>
-    <a
-      href={getPathInLang(Astro.url, otherLang)}
-      hreflang={otherLang}
-      lang={otherLang}
-      class="inline-flex min-h-11 items-center text-muted underline hover:text-light"
-    >
-      {languages[otherLang]}
-    </a>
   </div>
 </footer>

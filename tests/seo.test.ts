@@ -74,7 +74,7 @@ describe.each(languages)("app data in %s", (lang) => {
         description: ui[lang].site.description,
         url: `https://example.com/${lang}/`,
         applicationCategory: "DeveloperApplication",
-        operatingSystem: "Windows 10, Windows 11",
+        operatingSystem: "Windows 10, Windows 11, Linux",
         downloadUrl: windowsUrl,
         publisher: { "@id": "https://example.com/#organization" },
       },

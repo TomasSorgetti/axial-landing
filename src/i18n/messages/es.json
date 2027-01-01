@@ -40,7 +40,7 @@
     "code": {
       "name": "Código",
       "who": "El agente",
-      "text": "El agente escribe en una copia aparte. Tu carpeta queda libre para seguir trabajando."
+      "text": "El agente escribe primero los tests y después el código, en una copia aparte. Tu carpeta queda libre."
     },
     "checks": {
       "name": "Controles",
@@ -76,8 +76,8 @@
       "text": "Si el cambio toca lógica y tu proyecto tiene tests, se escriben antes que el código. Primero tienen que fallar y después, pasar."
     },
     "checks": {
-      "title": "En rojo no se avanza.",
-      "text": "Axial corre los controles y le devuelve al agente solo lo que falló. Si no lo resuelve, frena y te avisa."
+      "title": "En rojo, se corrige.",
+      "text": "Axial corre los controles y le devuelve al agente solo lo que falló. Si no lo resuelve, te deja un pull request en borrador que dice qué falla."
     },
     "agent": {
       "title": "Otro agente revisa.",
@@ -153,7 +153,7 @@
       "approval": "Tuyo",
       "automatic": "Tuyo"
     },
-    "note": "El automático frena si los controles siguen en rojo, falta una decisión tuya o aparece un problema grave. También frena ante migraciones, permisos o borrado de datos, salvo que lo desactives en el proyecto."
+    "note": "El automático frena si falta una decisión tuya, hay un conflicto de git o se llega a un límite de uso. También frena ante migraciones, permisos o borrado de datos, salvo que lo desactives en el proyecto. Si un control sigue en rojo, el pull request queda en borrador."
   },
   "privacy": {
     "title": "Tu máquina, tu cuenta, tus reglas.",
@@ -211,18 +211,29 @@
       "note": "Se instala solo para tu usuario, sin permisos de administrador. Todavía no está firmado: Windows va a avisar que el editor es desconocido. Bajalo solo de acá."
     },
     "linux": {
+      "version": "Ubuntu, Debian y derivadas",
       "button": "Descargar para Linux",
-      "note": "Todavía no hay una versión para Linux."
+      "note": "Para equipos de 64 bits. Es una versión nueva y todavía tiene pocas pruebas.",
+      "alternative": "AppImage para otras distribuciones",
+      "unavailable": "Todavía no hay una versión para Linux."
     },
     "requirements": {
       "title": "Qué necesitás",
       "git": "git 2.40 o posterior",
       "claude": "Claude Code 2.1.241 o posterior, con tu sesión iniciada",
-      "gh": "Opcional: la herramienta de GitHub (gh), para crear el pull request y limpiar las ramas mergeadas",
-      "appLanguage": ""
+      "gh": "Opcional: la herramienta de GitHub (gh), para crear el pull request y limpiar las ramas mergeadas"
     }
   },
   "footer": {
+    "tagline": "Del pedido al commit, en línea recta.",
+    "product": "Producto",
+    "video": "Video",
+    "privacy": "Privacidad",
+    "downloads": "Descargas",
+    "deb": "Linux (.deb)",
+    "appImage": "Linux (AppImage)",
+    "releases": "Versiones y notas",
+    "language": "Idioma",
     "disclaimer": "Axial es un proyecto independiente. No está afiliado a Anthropic ni cuenta con su respaldo.",
     "rights": "Todos los derechos reservados."
   },
@@ -235,6 +246,7 @@
     "subtitle": "Axial lleva a los agentes de IA por un flujo de tests, controles y revisión, con tus reglas. Vos ves lo importante y el commit sale a tu nombre.",
     "browse": "Ver descargas",
     "flow": "Ver el recorrido",
+    "systems": "Para Windows y Linux.",
     "linuxSoon": "Linux: próximamente.",
     "requirements": "Necesitás git y Claude Code.",
     "mac": "Todavía no hay una versión para macOS.",
@@ -242,8 +254,8 @@
     "alt": "Hilos dispersos que se alinean al cruzar cinco etapas y salen como uno solo",
     "stages": {
       "plan": "plan",
-      "code": "código",
       "tests": "tests",
+      "code": "código",
       "review": "revisión",
       "commit": "commit"
     }

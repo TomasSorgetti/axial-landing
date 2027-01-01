@@ -40,7 +40,7 @@
     "code": {
       "name": "Code",
       "who": "The agent",
-      "text": "The agent writes in a separate copy, so your folder stays free for your own work."
+      "text": "The agent writes the tests first and then the code, in a separate copy. Your folder stays free."
     },
     "checks": {
       "name": "Checks",
@@ -76,8 +76,8 @@
       "text": "When a change touches logic and your project has tests, they are written before the code. They must fail first, then pass."
     },
     "checks": {
-      "title": "Nothing moves on red.",
-      "text": "Axial runs the checks and hands back only what failed. If the agent can't fix it, Axial stops and tells you."
+      "title": "Red gets fixed.",
+      "text": "Axial runs the checks and hands back only what failed. If the agent can't fix it, you get a draft pull request that says what fails."
     },
     "agent": {
       "title": "A second agent reviews.",
@@ -116,7 +116,7 @@
     "message": "Message, in your conventions",
     "create": "Create commit",
     "request": "Request changes",
-    "caption": "Translated recreation of the review screen with a sample project. The app itself is in Spanish for now.",
+    "caption": "Translated recreation of the review screen with a sample project.",
     "notes": {
       "order": "Files are sorted by risk: high, medium and low.",
       "files": "Each one says what changes and what it could break.",
@@ -153,7 +153,7 @@
       "approval": "Yours",
       "automatic": "Yours"
     },
-    "note": "Automatic mode stops if checks stay red, a decision is yours to make or a serious problem turns up. It also stops for migrations, permissions or data deletion, unless you turn that off for the project."
+    "note": "Automatic mode stops if a decision is yours to make, there is a git conflict or a usage limit is reached. It also stops for migrations, permissions or data deletion, unless you turn that off for the project. If a check stays red, the pull request is left as a draft."
   },
   "privacy": {
     "title": "Your machine, your account, your rules.",
@@ -211,18 +211,29 @@
       "note": "Installs for your user only, no administrator rights needed. It isn't signed yet, so Windows will warn about an unknown publisher. Only download it from here."
     },
     "linux": {
+      "version": "Ubuntu, Debian and derivatives",
       "button": "Download for Linux",
-      "note": "There is no Linux version yet."
+      "note": "For 64-bit computers. This version is new and has had little testing so far.",
+      "alternative": "AppImage for other distributions",
+      "unavailable": "There is no Linux version yet."
     },
     "requirements": {
       "title": "What you need",
       "git": "git 2.40 or later",
       "claude": "Claude Code 2.1.241 or later, signed in",
-      "gh": "Optional: the GitHub CLI (gh), to create the pull request and clean up merged branches",
-      "appLanguage": "The app is in Spanish for now."
+      "gh": "Optional: the GitHub CLI (gh), to create the pull request and clean up merged branches"
     }
   },
   "footer": {
+    "tagline": "From request to commit, in a straight line.",
+    "product": "Product",
+    "video": "Video",
+    "privacy": "Privacy",
+    "downloads": "Downloads",
+    "deb": "Linux (.deb)",
+    "appImage": "Linux (AppImage)",
+    "releases": "Versions and notes",
+    "language": "Language",
     "disclaimer": "Axial is an independent project. It is not affiliated with or endorsed by Anthropic.",
     "rights": "All rights reserved."
   },
@@ -235,6 +246,7 @@
     "subtitle": "Axial takes AI agents through tests, checks and review, following your rules. You see what matters, and the commit goes out under your name.",
     "browse": "See downloads",
     "flow": "See how it works",
+    "systems": "For Windows and Linux.",
     "linuxSoon": "Linux: coming soon.",
     "requirements": "You need git and Claude Code.",
     "mac": "There is no macOS version yet.",
@@ -242,8 +254,8 @@
     "alt": "Scattered threads that line up across five stages and come out as one",
     "stages": {
       "plan": "plan",
-      "code": "code",
       "tests": "tests",
+      "code": "code",
       "review": "review",
       "commit": "commit"
     }

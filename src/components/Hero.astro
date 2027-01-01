@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 const { windows, linux } = downloads;
 
 const defaultNote = [
-  !linux.available && t("hero.linuxSoon"),
+  linux.available ? t("hero.systems") : t("hero.linuxSoon"),
   t("hero.requirements"),
 ]
   .filter(Boolean)
@@ -46,8 +46,9 @@ const hilos: { d: string; offset: number }[] = [
 
 const stages = [
   { label: t("hero.stages.plan"), x: 150, y: 268 },
-  { label: t("hero.stages.code"), x: 278, y: 233 },
-  { label: t("hero.stages.tests"), x: 406, y: 198 },
+  // Axial writes the tests before the code
+  { label: t("hero.stages.tests"), x: 278, y: 233 },
+  { label: t("hero.stages.code"), x: 406, y: 198 },
   { label: t("hero.stages.review"), x: 534, y: 163 },
   { label: t("hero.stages.commit"), x: 662, y: 128 },
 ];
@@ -76,8 +77,9 @@ const stages = [
           )
         }
         {
+          // Linux has more than one format, so the choice is made in the section
           linux.available && (
-            <Button href={linux.url} data-download="linux" hidden>
+            <Button href="#download" data-download="linux" hidden>
               {t("download.linux.button")}
             </Button>
           )

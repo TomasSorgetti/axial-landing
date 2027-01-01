@@ -245,8 +245,8 @@ describe("hero illustration", () => {
   });
 
   it.each([
-    ["es", ["plan", "código", "tests", "revisión", "commit"]],
-    ["en", ["plan", "code", "tests", "review", "commit"]],
+    ["es", ["plan", "tests", "código", "revisión", "commit"]],
+    ["en", ["plan", "tests", "code", "review", "commit"]],
   ])("places the stage labels in %s", async (lang, names) => {
     const { root } = await renderHero(lang);
     const labels = labelsSvg(root)

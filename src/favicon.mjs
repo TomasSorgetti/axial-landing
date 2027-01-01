@@ -2,20 +2,26 @@ import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const size = 32;
+const sizes = [16, 32, 48];
 
-// An ICO can hold a PNG as is, after a 6 byte header and a 16 byte entry
-function pngToIco(png) {
-  const header = Buffer.alloc(22);
+// An ICO can hold PNGs as they are, after a 6 byte header and a 16 byte entry each
+function pngsToIco(images) {
+  const header = Buffer.alloc(6 + 16 * images.length);
   header.writeUInt16LE(1, 2); // type: icon
-  header.writeUInt16LE(1, 4); // number of images
-  header.writeUInt8(size, 6);
-  header.writeUInt8(size, 7);
-  header.writeUInt16LE(1, 10); // color planes
-  header.writeUInt16LE(32, 12); // bits per pixel
-  header.writeUInt32LE(png.length, 14);
-  header.writeUInt32LE(header.length, 18);
-  return Buffer.concat([header, png]);
+  header.writeUInt16LE(images.length, 4);
+
+  let offset = header.length;
+  images.forEach(({ size, png }, index) => {
+    const at = 6 + 16 * index;
+    header.writeUInt8(size, at);
+    header.writeUInt8(size, at + 1);
+    header.writeUInt16LE(1, at + 4); // color planes
+    header.writeUInt16LE(32, at + 6); // bits per pixel
+    header.writeUInt32LE(png.length, at + 8);
+    header.writeUInt32LE(offset, at + 12);
+    offset += png.length;
+  });
+  return Buffer.concat([header, ...images.map(({ png }) => png)]);
 }
 
 // Only when missing: after changing favicon.svg, delete favicon.ico to get a new one
@@ -28,8 +34,17 @@ export const faviconIco = {
 
       const { default: sharp } = await import("sharp");
       const svgPath = fileURLToPath(new URL("favicon.svg", config.publicDir));
-      const png = await sharp(svgPath).resize(size, size).png().toBuffer();
-      await writeFile(icoUrl, pngToIco(png));
+      const images = await Promise.all(
+        sizes.map(async (size) => ({
+          size,
+          // The density renders the vector at its final size
+          png: await sharp(svgPath, { density: (72 * size) / 32 })
+            .resize(size, size)
+            .png()
+            .toBuffer(),
+        })),
+      );
+      await writeFile(icoUrl, pngsToIco(images));
     },
   },
 };

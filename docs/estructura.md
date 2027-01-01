@@ -33,14 +33,17 @@ idioma y un botón que abre los enlaces.
 ┌──────────────────────────────────────────────────────────┐
 │ axial        Cómo funciona  Calidad  Modos   ES  [Bajar] │
 │                                                          │
-│ Del pedido al            plan código tests revisión commit
+│ Del pedido al            plan tests código revisión commit
 │ commit, en               ╲╲╲  │   │    │     │     │     │
 │ línea recta.             ═══──┼───┼────┼─────┼─────┼════▶ │
 │ Una oración.             ╱╱╱  │   │    │     │     │     │
 │ [Descargar] [Recorrido]                                  │
-│ Linux: próximamente · Qué necesitás                      │
+│ Para Windows y Linux · Qué necesitás                     │
 └──────────────────────────────────────────────────────────┘
 ```
+
+Los tests van antes que el código porque así trabaja la app: los escribe primero, comprueba que fallen y después escribe el
+código que los hace pasar.
 
 La ilustración cuenta la idea sin texto: los hilos entran dispersos en
 violeta, cruzan las etapas y salen alineados en aqua. En el celular va debajo del texto, recortada a las tres últimas etapas.
@@ -48,8 +51,7 @@ violeta, cruzan las etapas y salen alineados en aqua. En el celular va debajo de
 ## 2. Video
 
 La app en uso, a todo el ancho y en 16:9, justo debajo de la portada. Muestra una tarea de principio a fin: se entiende más
-rápido que con texto. **El video se está realizando:** en el prototipo su lugar lo ocupa la pantalla de inicio de la app.
-Los requisitos están en [estilo](estilo.md#video).
+rápido que con texto. Antes de reproducirlo se ve una composición con dos pantallas reales de la app y un botón grande. Los requisitos están en [estilo](estilo.md#video).
 
 ## 3. Recorrido
 
@@ -79,7 +81,7 @@ Es el centro de la página. Cuatro bloques en dos columnas, cada uno con una mue
 | Bloque | Muestra |
 |---|---|
 | Tests primero | Un test que falla y después pasa |
-| En rojo no se avanza | Lista de controles: tipos, lint, tests y build |
+| En rojo, se corrige | Lista de controles: tipos, lint, tests y build |
 | Otro agente revisa | Un hallazgo con su archivo |
 | Lo revisado es lo que se commitea | La misma huella en Revisión y en Commit |
 
@@ -109,7 +111,8 @@ vacía y sumaba un clic. En celular, una columna.
 
 ## 10. Pie
 
-Logo, enlace a las versiones, idioma, derechos y el aviso de que es un proyecto independiente de Anthropic.
+Arriba, el lema con las tres líneas de la marca y un botón a las descargas. Debajo, el logo con el aviso de que es un
+proyecto independiente de Anthropic, y tres grupos de enlaces: producto, descargas e idioma. Al final, los derechos.
 
 ## Qué no lleva
 

@@ -138,18 +138,29 @@ export interface Messages {
       note: string;
     };
     linux: {
+      version: string;
       button: string;
       note: string;
+      alternative: string;
+      unavailable: string;
     };
     requirements: {
       title: string;
       git: string;
       claude: string;
       gh: string;
-      appLanguage: string;
     };
   };
   footer: {
+    tagline: string;
+    product: string;
+    video: string;
+    privacy: string;
+    downloads: string;
+    deb: string;
+    appImage: string;
+    releases: string;
+    language: string;
     disclaimer: string;
     rights: string;
   };
@@ -162,6 +173,7 @@ export interface Messages {
     subtitle: string;
     browse: string;
     flow: string;
+    systems: string;
     linuxSoon: string;
     requirements: string;
     mac: string;
@@ -169,8 +181,8 @@ export interface Messages {
     alt: string;
     stages: {
       plan: string;
-      code: string;
       tests: string;
+      code: string;
       review: string;
       commit: string;
     };
