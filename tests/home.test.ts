@@ -133,6 +133,8 @@ const downloadPages = [
     nav: "Descargar",
     flow: "Cómo funciona",
     quality: "Calidad",
+    modes: "Modos",
+    faq: "Preguntas",
     menu: "Menú",
     navLabel: "Principal",
     title: "Descargá Axial",
@@ -156,6 +158,8 @@ const downloadPages = [
     nav: "Download",
     flow: "How it works",
     quality: "Quality",
+    modes: "Modes",
+    faq: "FAQ",
     menu: "Menu",
     navLabel: "Main",
     title: "Download Axial",
@@ -420,10 +424,11 @@ describe("downloads config", () => {
 describe.each(downloadPages)("download section in $lang", (page) => {
   const section = async () => downloadSection(await renderHome(page.lang));
 
-  it("is the last section of the home page", async () => {
+  it("comes between privacy and the FAQ, which closes the page", async () => {
     const main = element(await renderHome(page.lang), "main");
+    const ids = tags(main, "section").map((tag) => attr(tag, "id"));
 
-    expect(attr(tags(main, "section").at(-1) ?? "", "id")).toBe("download");
+    expect(ids.slice(-3)).toEqual(["privacy", "download", "faq"]);
   });
 
   it("has its title and both systems, without style attributes", async () => {
@@ -561,6 +566,8 @@ describe.each(downloadPages)("menu in $lang", (page) => {
   const links = [
     { href: `/${page.lang}/#flow`, label: page.flow },
     { href: `/${page.lang}/#quality`, label: page.quality },
+    { href: `/${page.lang}/#modes`, label: page.modes },
+    { href: `/${page.lang}/#faq`, label: page.faq },
     { href: `/${page.lang}/#download`, label: page.nav },
   ];
   const header = async () => element(await renderHome(page.lang), "header");
@@ -655,7 +662,10 @@ describe.each(videoPages)("demo video in $lang", (page) => {
       "flow",
       "quality",
       "review",
+      "modes",
+      "privacy",
       "download",
+      "faq",
     ]);
   });
 
@@ -2339,5 +2349,554 @@ describe.each(reviewPages)("review section in $lang", (page) => {
         ...page.notes,
       ]),
     );
+  });
+});
+
+const modesPages = [
+  {
+    lang: "es",
+    title: "Elegís cuánto aprobar.",
+    headers: ["Paso", "Con aprobación", "Automático"],
+    rows: [
+      ["Plan", "Lo aprobás si el cambio es mediano o grande", "Sigue solo"],
+      ["Controles", "Obligatorios", "Obligatorios"],
+      ["Commit", "Revisás y confirmás cada uno", "Lo crea solo"],
+      ["Pull request", "Lo abrís con un botón", "Queda abierto"],
+      ["Merge", "Tuyo", "Tuyo"],
+    ],
+    note: "El automático frena si los controles siguen en rojo, falta una decisión tuya o aparece un problema grave. También frena ante migraciones, permisos o borrado de datos, salvo que lo desactives en el proyecto.",
+  },
+  {
+    lang: "en",
+    title: "Choose how much you approve.",
+    headers: ["Step", "With approval", "Automatic"],
+    rows: [
+      [
+        "Plan",
+        "You approve it for medium and large changes",
+        "Continues on its own",
+      ],
+      ["Checks", "Required", "Required"],
+      ["Commit", "You review and confirm each one", "Created for you"],
+      ["Pull request", "You open it with one click", "Left open"],
+      ["Merge", "Yours", "Yours"],
+    ],
+    note: "Automatic mode stops if checks stay red, a decision is yours to make or a serious problem turns up. It also stops for migrations, permissions or data deletion, unless you turn that off for the project.",
+  },
+];
+
+const privacyPages = [
+  {
+    lang: "es",
+    title: "Tu máquina, tu cuenta, tus reglas.",
+    items: [
+      [
+        "Sin servidor propio ni telemetría.",
+        "El historial y la memoria del proyecto se guardan en tu PC.",
+      ],
+      [
+        "Tu sesión de Claude Code.",
+        "Axial usa la que ya tenés instalada. No ve ni guarda tus credenciales.",
+      ],
+      [
+        "Tus reglas, como están.",
+        "Lee las instrucciones y convenciones que ya escribiste en el repo.",
+      ],
+      [
+        "Tu nombre en cada commit.",
+        "Con tu usuario de git y sin mencionar a ninguna IA.",
+      ],
+    ],
+  },
+  {
+    lang: "en",
+    title: "Your machine, your account, your rules.",
+    items: [
+      [
+        "No Axial server, no telemetry.",
+        "Project history and memory are stored on your PC.",
+      ],
+      [
+        "Your Claude Code session.",
+        "Axial uses the one you already have. It never sees or stores your credentials.",
+      ],
+      [
+        "Your rules, as they are.",
+        "It reads the instructions and conventions already in your repo.",
+      ],
+      [
+        "Your name on every commit.",
+        "With your git user and no mention of AI.",
+      ],
+    ],
+  },
+];
+
+const faqPages = [
+  {
+    lang: "es",
+    title: "Preguntas",
+    items: [
+      [
+        "¿Necesito una cuenta de Axial?",
+        "No. Usás tu propia sesión de Claude Code.",
+      ],
+      [
+        "¿Mi código sale de mi PC?",
+        "Axial no tiene servidor. Claude Code envía a Anthropic lo que necesita para trabajar, igual que cuando lo usás solo. Además, el agente puede consultar documentación de librerías en Context7; lo podés apagar en cada proyecto.",
+      ],
+      [
+        "¿Consume mi plan de Claude?",
+        "Sí. Cada etapa usa un modelo acorde a la tarea y podés fijar una reserva que Axial no gasta. Los controles y git no usan IA.",
+      ],
+      [
+        "¿Puede tocar mi rama principal?",
+        "No hace merge. Trabaja en una rama por tarea y nunca fuerza un push.",
+      ],
+      [
+        "¿Sirve si mi proyecto no tiene tests?",
+        "Sí, con los controles que tengas. Queda escrito por qué no se hicieron tests.",
+      ],
+      [
+        "¿Reemplaza mi editor?",
+        "No. Podés seguir usando tu carpeta y tu editor mientras Axial trabaja en su copia.",
+      ],
+    ],
+  },
+  {
+    lang: "en",
+    title: "Questions",
+    items: [
+      [
+        "Do I need an Axial account?",
+        "No. You use your own Claude Code session.",
+      ],
+      [
+        "Does my code leave my PC?",
+        "Axial has no server. Claude Code sends Anthropic what it needs to work, just as it does on its own. The agent can also look up library docs in Context7, which you can turn off per project.",
+      ],
+      [
+        "Does it use my Claude plan?",
+        "Yes. Each stage uses a model suited to the task, and you can set a reserve Axial won't spend. Checks and git use no AI.",
+      ],
+      [
+        "Can it touch my main branch?",
+        "It never merges. It works on one branch per task and never force-pushes.",
+      ],
+      [
+        "Does it work if my project has no tests?",
+        "Yes, with whatever checks you have. It notes why no tests were written.",
+      ],
+      [
+        "Does it replace my editor?",
+        "No. Keep using your folder and editor while Axial works in its own copy.",
+      ],
+    ],
+  },
+];
+
+const textOf = (node: FakeElement) => oneLine(node.textContent);
+
+const ownChildren = (node: FakeElement, name: string) =>
+  node.children.filter((child) => child.name === name);
+
+// "compact" is 640px and below
+type Size = "compact" | "full";
+
+// The class of that family in effect at that size, without its variant
+function inEffect(node: FakeElement, size: Size, family: RegExp) {
+  const prefix = size === "compact" ? "max-[641px]:" : "min-[641px]:";
+  const names = classNames(node);
+  const override = names
+    .filter((name) => name.startsWith(prefix))
+    .map((name) => name.slice(prefix.length))
+    .find((name) => family.test(name));
+  return override ?? names.find((name) => family.test(name)) ?? "";
+}
+
+const textSize =
+  /^text-(xs|sm|base|lg|\d?xl|\[[\d.]+(px|rem)\])(\/[\w.[\]]+)?$/;
+const normalText = /^($|text-(base|\[16px\]|\[1rem\])(\/|$))/;
+
+const inheritedClass = (
+  node: FakeElement,
+  root: FakeElement,
+  size: Size,
+  family: RegExp,
+) =>
+  [...upTo(node, root), root]
+    .map((one) => inEffect(one, size, family))
+    .find(Boolean) ?? "";
+
+const card = /^(bg-(panel|raised)|rounded(-.+)?|border(-\[1px\])?|shadow(-.+)?)$/;
+
+async function modes(lang: string) {
+  const section = await mainSection(lang, "modes");
+  const tables = section.querySelectorAll("table");
+  expect(tables, "the section needs exactly one table").toHaveLength(1);
+  const table = tables[0];
+  const head = table.querySelector("thead");
+  const body = table.querySelector("tbody");
+  expect(head, "the table head is missing").not.toBeNull();
+  expect(body, "the table body is missing").not.toBeNull();
+  const headers = head!.querySelectorAll("th");
+  const rows = ownChildren(body!, "tr");
+  expect(headers).toHaveLength(3);
+  expect(rows).toHaveLength(5);
+  const cells = rows.flatMap((row) => row.children);
+  expect(cells).toHaveLength(15);
+  return { section, table, headers, rows, cells };
+}
+
+describe.each(modesPages)("modes section in $lang", (page) => {
+  it("has its title", async () => {
+    const section = await mainSection(page.lang, "modes");
+
+    expect(section.querySelectorAll("h2").map(textOf)).toEqual([page.title]);
+  });
+
+  it("is a table with column and row headers and five rows", async () => {
+    const { headers, rows } = await modes(page.lang);
+
+    expect(headers.map(textOf)).toEqual(page.headers);
+    expect(headers.map((header) => header.getAttribute("scope"))).toEqual(
+      Array(3).fill("col"),
+    );
+    rows.forEach((row, index) => {
+      expect(row.children.map((cell) => cell.name)).toEqual(["th", "td", "td"]);
+      expect(row.children[0].getAttribute("scope")).toBe("row");
+      expect(row.children.map(textOf)).toEqual(page.rows[index]);
+    });
+  });
+
+  it("scrolls sideways in a focusable region named after the title", async () => {
+    const { section, table } = await modes(page.lang);
+    const region = section.querySelector('[role="region"]');
+
+    expect(region, "the region is missing").not.toBeNull();
+    expect(region!.descendants).toContain(table);
+    expect(region!.getAttribute("tabindex")).toBe("0");
+    expect(region!.getAttribute("aria-label")).toBe(page.title);
+    expectClasses(classNames(region!), [/^overflow(-x)?-auto$/]);
+  });
+
+  it("draws a full width panel with separate borders and an 18px radius", async () => {
+    const { table } = await modes(page.lang);
+
+    expectClasses(classNames(table), [
+      /^w-full$/,
+      /^bg-panel$/,
+      /^border(-\[1px\])?$/,
+      /^border-line$/,
+      /^rounded-\[(18px|1\.125rem)\]$/,
+      /^border-separate$/,
+      /^border-spacing-0$/,
+    ]);
+  });
+
+  it("lines every row except the last one", async () => {
+    const { table, headers, rows } = await modes(page.lang);
+    const bottom = /^border-b(-\[?1(px)?\]?)?$/;
+
+    for (const cell of [
+      ...headers,
+      ...rows.slice(0, -1).flatMap((row) => row.children),
+    ]) {
+      expectClasses(classNames(cell), [bottom, /^border-line$/]);
+    }
+    for (const cell of rows.at(-1)!.children) {
+      const removed = [...upTo(cell, table), table].some((node) =>
+        classNames(node).some((name) => /last.*:border-b-0$/.test(name)),
+      );
+      const bordered = classNames(cell).some((name) => bottom.test(name));
+
+      expect(!bordered || removed, "the last row has a border").toBe(true);
+    }
+  });
+
+  it("pads the cells 18px by 24px, or 14px by 12px up to 640px", async () => {
+    const { headers, cells } = await modes(page.lang);
+
+    for (const cell of [...headers, ...cells]) {
+      expect(inEffect(cell, "full", /^py-/)).toMatch(
+        /^py-(4\.5|\[18px\]|\[1\.125rem\])$/,
+      );
+      expect(inEffect(cell, "full", /^px-/)).toMatch(
+        /^px-(6|\[24px\]|\[1\.5rem\])$/,
+      );
+      expect(inEffect(cell, "compact", /^py-/)).toMatch(
+        /^py-(3\.5|\[14px\]|\[0\.875rem\])$/,
+      );
+      expect(inEffect(cell, "compact", /^px-/)).toMatch(
+        /^px-(3|\[12px\]|\[0\.75rem\])$/,
+      );
+    }
+  });
+
+  it("sets the cells in 16px, or 15px up to 640px", async () => {
+    const { table, headers, cells } = await modes(page.lang);
+
+    for (const cell of cells) {
+      expect(inheritedClass(cell, table, "full", textSize)).toMatch(normalText);
+    }
+    for (const cell of [...headers, ...cells]) {
+      expect(inheritedClass(cell, table, "compact", textSize)).toMatch(
+        /^text-\[(15px|0\.9375rem)\]/,
+      );
+    }
+  });
+
+  it("styles the column and row headers, aligned to the left", async () => {
+    const { table, headers, rows } = await modes(page.lang);
+    const rowHeaders = rows.map((row) => row.children[0]);
+
+    for (const header of headers) {
+      expect(inEffect(header, "full", textSize)).toMatch(
+        /^text-(lg|\[18px\]|\[1\.125rem\])(\/|$)/,
+      );
+      expectClasses(classNames(header), [/^font-(medium|\[500\])$/]);
+    }
+    for (const header of rowHeaders) {
+      // Browsers draw th in bold unless told otherwise
+      expectClasses(classNames(header), [
+        /^text-subtle$/,
+        /^font-(normal|\[400\])$/,
+      ]);
+    }
+    for (const header of [...headers, ...rowHeaders]) {
+      expect(
+        inheritedClass(header, table, "full", /^text-(left|start|center)$/),
+      ).toMatch(/^text-(left|start)$/);
+    }
+  });
+
+  it("gives the columns 22, 42 and 36 percent", async () => {
+    const { headers } = await modes(page.lang);
+
+    expect(
+      headers.map((header) => inEffect(header, "full", /^w-/)),
+    ).toEqual(["w-[22%]", "w-[42%]", "w-[36%]"]);
+  });
+
+  it("keeps a minimum width only above 640px", async () => {
+    const { table } = await modes(page.lang);
+
+    expect(inEffect(table, "full", /^min-w-/)).toMatch(
+      /^min-w-(140|\[(560px|35rem)\])$/,
+    );
+    expect(inEffect(table, "compact", /^min-w-/)).toMatch(/^($|min-w-0$)/);
+  });
+
+  it("explains below when the automatic mode stops", async () => {
+    const { section, table } = await modes(page.lang);
+    const note = byText(section, page.note);
+    const order = section.descendants;
+
+    expect(note.name).toBe("p");
+    expect(order.indexOf(note)).toBeGreaterThan(order.indexOf(table));
+    expect(
+      note.ancestors.filter((node) => node.getAttribute("role") === "region"),
+    ).toEqual([]);
+    expectClasses(classNames(note), [
+      /^text-muted$/,
+      /^max-w-(180|\[(720px|45rem)\])$/,
+    ]);
+    expect(inEffect(note, "full", textSize)).toMatch(normalText);
+  });
+
+  it("keeps every text in its own message", () => {
+    expect(messagesOf(ui[page.lang])).toEqual(
+      expect.arrayContaining([
+        page.title,
+        ...page.headers,
+        ...page.rows.flat(),
+        page.note,
+      ]),
+    );
+  });
+});
+
+// The h3 and answer pairs shared by the privacy and FAQ lists
+async function plainList(lang: string, id: string, expected: string[][]) {
+  const section = await mainSection(lang, id);
+  const titles = section.querySelectorAll("h3");
+  expect(titles.map(textOf)).toEqual(expected.map(([title]) => title));
+
+  const entries = titles.map((title, index) => {
+    const item = title.parentElement!;
+    const content = byText(item, expected[index][1]);
+    expect(content.name).toBe("p");
+    return { item, title, content };
+  });
+  const list = entries[0].item.parentElement!;
+  expect(entries.map(({ item }) => item.parentElement === list)).toEqual(
+    expected.map(() => true),
+  );
+  expect(new Set(entries.map(({ item }) => item)).size).toBe(expected.length);
+
+  return { section, list, entries };
+}
+
+function expectPlainItems(
+  section: FakeElement,
+  entries: { item: FakeElement; title: FakeElement; content: FakeElement }[],
+) {
+  for (const { item, title, content } of entries) {
+    expectClasses(classNames(item), [/^border-t$/, /^border-line$/]);
+    expectClasses(classNames(title), [
+      /^text-(xl|\[20px\]|\[1\.25rem\])(\/.+)?$/,
+      /^font-(medium|\[500\])$/,
+    ]);
+    expectClasses(classNames(content), [/^text-muted$/]);
+    expect(inheritedClass(content, section, "full", textSize)).toMatch(
+      normalText,
+    );
+  }
+  expect(
+    section.descendants.flatMap(classNames).filter((name) => card.test(name)),
+    "there are cards",
+  ).toEqual([]);
+}
+
+describe.each(privacyPages)("privacy section in $lang", (page) => {
+  const privacy = () => plainList(page.lang, "privacy", page.items);
+
+  it("has its title and four headings with their text", async () => {
+    const { section } = await privacy();
+
+    expect(section.querySelectorAll("h2").map(textOf)).toEqual([page.title]);
+  });
+
+  it("draws plain items under a top line, without cards", async () => {
+    const { section, entries } = await privacy();
+
+    expectPlainItems(section, entries);
+    for (const { item } of entries) {
+      expectClasses(classNames(item), [/^py-(5\.5|\[22px\]|\[1\.375rem\])$/]);
+    }
+  });
+
+  it("puts the title left of the items on desktop, above them on mobile", async () => {
+    const { section, list } = await privacy();
+    const title = section.querySelector("h2")!;
+    const layout = commonParent([title, list]);
+    const columnOf = (node: FakeElement) =>
+      layout.children.findIndex(
+        (child) => child === node || child.descendants.includes(node),
+      );
+
+    expectColumns(layout, 2, [337, 540]);
+    expect(columnOf(title)).toBeLessThan(columnOf(list));
+    // The items stay stacked inside their column
+    expect(
+      classNames(list).filter((name) => /grid-cols-(?!1$)|flex-row/.test(name)),
+    ).toEqual([]);
+  });
+
+  it("keeps every text in its own message", () => {
+    expect(messagesOf(ui[page.lang])).toEqual(
+      expect.arrayContaining([page.title, ...page.items.flat()]),
+    );
+  });
+});
+
+describe.each(faqPages)("FAQ section in $lang", (page) => {
+  const faq = () => plainList(page.lang, "faq", page.items);
+
+  it("has its title and six questions with their answers", async () => {
+    const { section } = await faq();
+
+    expect(section.querySelectorAll("h2").map(textOf)).toEqual([page.title]);
+  });
+
+  it("always shows the answers, without accordions", async () => {
+    const { section, entries } = await faq();
+
+    expect(
+      section.querySelectorAll("details,summary,button,[aria-expanded]"),
+    ).toEqual([]);
+    for (const { content } of entries) {
+      const chain = [content, ...content.ancestors];
+
+      expect(chain.map((node) => node.name)).not.toContain("details");
+      expect(content.isShown).toBe(true);
+      expect(isShown(content, "narrow")).toBe(true);
+      expect(isShown(content, "wide")).toBe(true);
+    }
+  });
+
+  it("draws plain items under a top line, with short lines of text", async () => {
+    const { section, entries } = await faq();
+
+    expectPlainItems(section, entries);
+    for (const { content } of entries) {
+      expectClasses(classNames(content), [/^max-w-\[60ch\]$/]);
+    }
+  });
+
+  it("uses two columns 72px apart, one on mobile", async () => {
+    const { list } = await faq();
+
+    expectColumns(list, 2, [337, 540]);
+    expectClasses(classNames(list), [
+      /^gap(-x)?-(18|\[72px\]|\[4\.5rem\])$|^gap-\[[\w.]+_(72px|4\.5rem)\]$/,
+    ]);
+  });
+
+  it("keeps every text in its own message", () => {
+    expect(messagesOf(ui[page.lang])).toEqual(
+      expect.arrayContaining([page.title, ...page.items.flat()]),
+    );
+  });
+});
+
+describe.each(["es", "en"])("section layout in %s", (lang) => {
+  it.each(["modes", "privacy", "faq"])(
+    "spaces the %s section like the others, without style attributes",
+    async (id) => {
+      const section = await mainSection(lang, id);
+
+      expect(classNames(section)).toEqual(
+        expect.arrayContaining([
+          "max-w-324",
+          "scroll-mt-18",
+          "px-6",
+          "min-[641px]:px-18",
+          "pt-22",
+          "min-[641px]:pt-36",
+        ]),
+      );
+      expect(
+        [section, ...section.descendants].filter((node) =>
+          node.hasAttribute("style"),
+        ),
+      ).toEqual([]);
+    },
+  );
+
+  it.each(["video", "flow", "quality", "review", "download"])(
+    "keeps the title of the %s section above its content",
+    async (id) => {
+      const section = await mainSection(lang, id);
+
+      expect(classNames(section)).toEqual(
+        expect.arrayContaining(["flex", "flex-col", "gap-14"]),
+      );
+      expect(section.children[0].name).toBe("h2");
+      expect(classNames(section.children[0])).toContain("max-w-190");
+    },
+  );
+});
+
+describe("message files", () => {
+  const keys = (value: object, prefix = ""): string[] =>
+    Object.entries(value).flatMap(([key, item]) =>
+      typeof item === "string"
+        ? [`${prefix}${key}`]
+        : keys(item, `${prefix}${key}.`),
+    );
+
+  it("have the same keys in both languages", () => {
+    expect(keys(ui.es).sort()).toEqual(keys(ui.en).sort());
   });
 });

@@ -9,6 +9,12 @@ interface Card {
   text: string;
 }
 
+interface ModeRow {
+  name: string;
+  approval: string;
+  automatic: string;
+}
+
 export interface Messages {
   site: {
     name: string;
@@ -25,6 +31,8 @@ export interface Messages {
     home: string;
     flow: string;
     quality: string;
+    modes: string;
+    faq: string;
     download: string;
     menu: string;
     label: string;
@@ -91,6 +99,34 @@ export interface Messages {
       files: string;
       folded: string;
     };
+  };
+  modes: {
+    title: string;
+    step: string;
+    approval: string;
+    automatic: string;
+    plan: ModeRow;
+    checks: ModeRow;
+    commit: ModeRow;
+    pullRequest: ModeRow;
+    merge: ModeRow;
+    note: string;
+  };
+  privacy: {
+    title: string;
+    server: Card;
+    session: Card;
+    rules: Card;
+    authorship: Card;
+  };
+  faq: {
+    title: string;
+    account: Card;
+    code: Card;
+    plan: Card;
+    branch: Card;
+    tests: Card;
+    editor: Card;
   };
   download: {
     title: string;

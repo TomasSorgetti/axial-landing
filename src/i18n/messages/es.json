@@ -14,6 +14,8 @@
     "home": "Inicio",
     "flow": "Cómo funciona",
     "quality": "Calidad",
+    "modes": "Modos",
+    "faq": "Preguntas",
     "download": "Descargar",
     "menu": "Menú",
     "label": "Principal"
@@ -119,6 +121,84 @@
       "order": "Los archivos van ordenados por riesgo: alto, medio y bajo.",
       "files": "Cada uno dice qué cambia y qué podría romper.",
       "folded": "Lo menos importante va plegado, nunca escondido."
+    }
+  },
+  "modes": {
+    "title": "Elegís cuánto aprobar.",
+    "step": "Paso",
+    "approval": "Con aprobación",
+    "automatic": "Automático",
+    "plan": {
+      "name": "Plan",
+      "approval": "Lo aprobás si el cambio es mediano o grande",
+      "automatic": "Sigue solo"
+    },
+    "checks": {
+      "name": "Controles",
+      "approval": "Obligatorios",
+      "automatic": "Obligatorios"
+    },
+    "commit": {
+      "name": "Commit",
+      "approval": "Revisás y confirmás cada uno",
+      "automatic": "Lo crea solo"
+    },
+    "pullRequest": {
+      "name": "Pull request",
+      "approval": "Lo abrís con un botón",
+      "automatic": "Queda abierto"
+    },
+    "merge": {
+      "name": "Merge",
+      "approval": "Tuyo",
+      "automatic": "Tuyo"
+    },
+    "note": "El automático frena si los controles siguen en rojo, falta una decisión tuya o aparece un problema grave. También frena ante migraciones, permisos o borrado de datos, salvo que lo desactives en el proyecto."
+  },
+  "privacy": {
+    "title": "Tu máquina, tu cuenta, tus reglas.",
+    "server": {
+      "title": "Sin servidor propio ni telemetría.",
+      "text": "El historial y la memoria del proyecto se guardan en tu PC."
+    },
+    "session": {
+      "title": "Tu sesión de Claude Code.",
+      "text": "Axial usa la que ya tenés instalada. No ve ni guarda tus credenciales."
+    },
+    "rules": {
+      "title": "Tus reglas, como están.",
+      "text": "Lee las instrucciones y convenciones que ya escribiste en el repo."
+    },
+    "authorship": {
+      "title": "Tu nombre en cada commit.",
+      "text": "Con tu usuario de git y sin mencionar a ninguna IA."
+    }
+  },
+  "faq": {
+    "title": "Preguntas",
+    "account": {
+      "title": "¿Necesito una cuenta de Axial?",
+      "text": "No. Usás tu propia sesión de Claude Code."
+    },
+    "code": {
+      "title": "¿Mi código sale de mi PC?",
+      "text": "Axial no tiene servidor. Claude Code envía a Anthropic lo que necesita para trabajar, igual que cuando lo usás solo. Además, el agente puede consultar documentación de librerías en Context7; lo podés apagar en cada proyecto."
+    },
+    "plan": {
+      "title": "¿Consume mi plan de Claude?",
+      "text": "Sí. Cada etapa usa un modelo acorde a la tarea y podés fijar una reserva que Axial no gasta. Los controles y git no usan IA."
+    },
+    "branch": {
+      "title": "¿Puede tocar mi rama principal?",
+      "text": "No hace merge. Trabaja en una rama por tarea y nunca fuerza un push."
+    },
+    "tests": {
+      "title": "¿Sirve si mi proyecto no tiene tests?",
+      "text": "Sí, con los controles que tengas. Queda escrito por qué no se hicieron tests."
+    },
+    "editor": {
+      "title": "¿Reemplaza mi editor?",
+      "text": "No. Podés seguir usando tu carpeta y tu editor mientras Axial trabaja en su copia."
     }
   },
   "download": {

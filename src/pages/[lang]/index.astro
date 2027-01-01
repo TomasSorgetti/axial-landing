@@ -1,8 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Download from "../../components/Download.astro";
+import Faq from "../../components/Faq.astro";
 import Flow from "../../components/Flow.astro";
 import Hero from "../../components/Hero.astro";
+import Modes from "../../components/Modes.astro";
+import Privacy from "../../components/Privacy.astro";
 import Quality from "../../components/Quality.astro";
 import Review from "../../components/Review.astro";
 import Video from "../../components/Video.astro";
@@ -23,5 +26,8 @@ const t = useTranslations(lang);
   <Flow />
   <Quality />
   <Review />
+  <Modes />
+  <Privacy />
   <Download />
+  <Faq />
 </BaseLayout>
