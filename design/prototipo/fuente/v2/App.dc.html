@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Telar · App: revisión por riesgo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0A0A0B; color: #EDEDEF; font-family: Geist, Inter, system-ui, sans-serif; display: flex; overflow: hidden">
+
+<nav style="width: 248px; flex-shrink: 0; box-sizing: border-box; border-right: 1px solid #1C1C1F; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px">
+<svg viewBox="0 0 96 96" width="22" height="22" aria-hidden="true"><line x1="24" y1="16" x2="24" y2="50" stroke="#EDEDEF" stroke-width="9" stroke-linecap="round"/><line x1="72" y1="16" x2="72" y2="50" stroke="#EDEDEF" stroke-width="9" stroke-linecap="round"/><line x1="12" y1="32" x2="84" y2="32" stroke="#0A0A0B" stroke-width="19"/><line x1="12" y1="32" x2="84" y2="32" stroke="#D2F45C" stroke-width="9" stroke-linecap="round"/><line x1="48" y1="20" x2="48" y2="44" stroke="#0A0A0B" stroke-width="19"/><line x1="48" y1="16" x2="48" y2="82" stroke="#EDEDEF" stroke-width="9" stroke-linecap="round"/></svg>
+<span style="font-weight: 600; font-size: 18px; letter-spacing: -0.04em">telar</span>
+<span style="margin-left: auto; font-family: 'Geist Mono', monospace; font-size: 12px; color: #A1A1AA">portal</span>
+</div>
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #A1A1AA; padding: 0 8px 6px">Tareas</span>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+<a href="#" style="display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 10px; text-decoration: none; color: #EDEDEF; background: {{t.bg}}; border: 1px solid {{t.border}}">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{t.dot}}; flex-shrink: 0"></span>{{t.title}}</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #A1A1AA; padding-left: 14px">{{t.meta}}</span>
+</a>
+</sc-for>
+<span style="flex-grow: 1"></span>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #2E2E33; background: #111113; color: #EDEDEF; font: inherit; font-size: 14px; cursor: pointer">Nueva tarea</button>
+</nav>
+
+<main style="flex-grow: 1; min-width: 0; box-sizing: border-box; padding: 20px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A1A1AA"><span>portal</span><span>/</span><span style="color: #EDEDEF">noticias-sin-imagen</span><span style="margin-left: auto; font-family: 'Geist Mono', monospace; font-size: 12px">claude · codex conectados</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-weight: 500; font-size: 28px; letter-spacing: -0.03em">Noticias sin imagen obligatoria</h1>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A1A1AA">M · riesgo bajo · commit 1 de 2</span>
+</div>
+
+<div style="display: flex; align-items: center; padding: 14px 16px; border-radius: 14px; border: 1px solid #1F1F23; background-color: #0D0D0F; background-image: radial-gradient(#1F1F23 1px, transparent 1px); background-size: 16px 16px">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="6">
+<span style="flex-grow: {{s.grow}}; height: 1px; background: {{s.line}}; min-width: 0"></span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px">
+<span style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #111113; border: 1px solid {{s.border}}; box-shadow: {{s.glow}}; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{s.fg}}">{{s.mark}}</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{s.label}}">{{s.name}}</span>
+</span>
+</sc-for>
+</div>
+
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-weight: 500; font-size: 18px; letter-spacing: -0.02em">Revisá primero esto</h2>
+<span style="font-size: 13px; color: #A1A1AA">Ordenado por riesgo · 4 archivos</span>
+</div>
+
+<div style="border-radius: 14px; border: 1px solid #1F1F23; background: #0F0F11; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #1F1F23">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid #3A3220; background: #15130C; color: #F5C04A">medio</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px">api/src/domain/news/news.content.ts</span>
+<span style="margin-left: auto; font-size: 13px; color: #A1A1AA">cambia una regla de dominio</span>
+</div>
+<div style="padding: 10px 0; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.8">
+<div style="padding: 0 16px; color: #A1A1AA"><span style="display: inline-block; width: 28px; color: #8A8A94">41</span>  if (input.kind === NEWS_KIND.FLYER) {</div>
+<div style="padding: 0 16px; background: #1A0F0E; color: #FFB4A9"><span style="display: inline-block; width: 28px; color: #C98A80">42</span>-   if (input.images.length === 0) throw new NewsImagesRequiredError()</div>
+<div style="padding: 0 16px; color: #A1A1AA"><span style="display: inline-block; width: 28px; color: #8A8A94">43</span>  }</div>
+<div style="padding: 0 16px; background: #1A0F0E; color: #FFB4A9"><span style="display: inline-block; width: 28px; color: #C98A80">44</span>- if (input.kind === NEWS_KIND.NOTE &amp;&amp; !input.cover) throw new NewsCoverRequiredError()</div>
+</div>
+<div style="padding: 12px 16px; border-top: 1px solid #1F1F23; font-size: 13.5px; line-height: 1.5; color: #A1A1AA"><span style="color: #EDEDEF">Por qué importa:</span> se aceptan flyers y notas sin imágenes. La vista previa sigue pidiendo portada (queda anotado).</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{low}}" as="f" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 12px; border: 1px solid #1F1F23">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid #1E3A2E; background: #0C1612; color: #5EE0A8">bajo</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px">{{f.path}}</span>
+<span style="margin-left: auto; font-size: 13px; color: #A1A1AA">{{f.why}}</span>
+</div>
+</sc-for>
+<span style="font-size: 13px; color: #A1A1AA; padding: 2px 16px">Plegados: 1 cambio de formato y 1 import reordenado.</span>
+</div>
+</main>
+
+<aside style="width: 300px; flex-shrink: 0; box-sizing: border-box; border-left: 1px solid #1C1C1F; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #A1A1AA">Controles</span>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<span style="width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; border-radius: 50%; border: 1px solid {{c.color}}; display: flex; align-items: center; justify-content: center; font-size: 11px; color: {{c.color}}">{{c.mark}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">{{c.name}}</span><span style="font-size: 12px; line-height: 1.4; color: #A1A1AA">{{c.detail}}</span></span>
+</div>
+</sc-for>
+</div>
+<span style="flex-grow: 1"></span>
+<div style="display: flex; flex-direction: column; gap: 10px; border-radius: 14px; border: 1px solid #1F1F23; background: #0F0F11; padding: 14px">
+<label for="msg2" style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #A1A1AA">Commit</label>
+<textarea id="msg2" rows="2" style="box-sizing: border-box; border-radius: 10px; border: 1px solid #2E2E33; background: #0A0A0B; color: #EDEDEF; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.5; padding: 8px 10px; resize: none">feat(api): drop image requirement for news</textarea>
+<span style="font-size: 12px; color: #A1A1AA">Autor: tu usuario de git. Sin coautor de IA.</span>
+<button style="height: 42px; border: 0; border-radius: 10px; background: #D2F45C; color: #0A0A0B; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">Commitear</button>
+<button style="height: 38px; border: 1px solid #2E2E33; border-radius: 10px; background: transparent; color: #EDEDEF; font: inherit; font-size: 14px; cursor: pointer">Ver diff completo</button>
+</div>
+</aside>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = (name, state, first) => ({
+      name,
+      grow: first ? 0 : 1,
+      mark: state === 'done' ? '✓' : state === 'now' ? '●' : '○',
+      fg: state === 'todo' ? '#71717A' : state === 'now' ? '#D2F45C' : '#EDEDEF',
+      label: state === 'todo' ? '#71717A' : state === 'now' ? '#D2F45C' : '#A1A1AA',
+      border: state === 'now' ? '#D2F45C' : state === 'done' ? '#3F3F46' : '#26262B',
+      glow: state === 'now' ? '0 0 0 4px rgba(210,244,92,0.10)' : 'none',
+      line: state === 'done' || state === 'now' ? '#52525B' : '#26262B',
+    });
+    const ok = { color: '#5EE0A8', mark: '✓' };
+    return {
+      tasks: [
+        { title: 'Noticias sin imagen', meta: 'M · revisando', bg: '#141416', border: '#26262B', dot: '#D2F45C' },
+        { title: 'Detalle en informe de uso', meta: 'L · etapa 3 de 4', bg: 'transparent', border: 'transparent', dot: '#7DD3FC' },
+        { title: 'Editar fechas de ausencias', meta: 'L · riesgo alto · plan', bg: 'transparent', border: 'transparent', dot: '#FF7B6B' },
+      ],
+      stages: [st('clasificar', 'done', true), st('planificar', 'done'), st('ejecutar', 'done'), st('verificar', 'done'), st('revisar', 'now'), st('commit', 'todo')],
+      low: [
+        { path: 'client/src/lib/newsValidation.ts', why: 'quita la validación espejo' },
+        { path: 'client/…/NewsContentFields.tsx', why: 'sin asterisco' },
+      ],
+      checks: [
+        { ...ok, name: 'verify --full', detail: 'typecheck, build y lint sin errores' },
+        { ...ok, name: 'Tests unit', detail: '2 nuevos, en verde' },
+        { ...ok, name: 'Segunda mirada · Codex', detail: 'sin hallazgos' },
+        { color: '#F5C04A', mark: '!', name: 'Pendiente', detail: 'vista previa sin portada: otra tarea' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

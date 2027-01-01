@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Telar · Marca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#9AA2F5}a:hover{color:#C3C8FA}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1040px; box-sizing: border-box; padding: 72px 80px; background: #141318; color: #F3EFE6; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 56px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 28px; max-width: 720px">
+<div style="display: flex; align-items: center; gap: 24px">
+<svg viewBox="0 0 96 96" width="112" height="112" aria-hidden="true">
+<rect x="18" y="10" width="12" height="42" rx="6" fill="{{warp}}"/>
+<rect x="66" y="10" width="12" height="42" rx="6" fill="{{warp}}"/>
+<rect x="8" y="22" width="80" height="14" rx="7" fill="{{weft}}" stroke="#141318" stroke-width="5"/>
+<rect x="41" y="10" width="14" height="78" rx="7" fill="{{warp}}" stroke="#141318" stroke-width="5"/>
+</svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 120px; letter-spacing: -0.04em; line-height: 1">telar</span>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 48px; line-height: 1.1; letter-spacing: -0.02em">Tejé código con tus reglas.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #B9B4C2; max-width: 640px">Una fábrica de código para Windows que combina agentes (Claude, Codex) siguiendo tu flujo: clasifica, planifica, ejecuta, verifica, revisa por riesgo y te deja el commit listo, firmado por vos.</p>
+</div>
+
+<div style="width: 440px; flex-shrink: 0; background: #1E1D24; border: 1px solid #2E2C36; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{weft}}">De dónde viene el nombre</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4DFD6">En 1804 el telar de Jacquard tejía patrones leyendo tarjetas perforadas: fue una de las primeras máquinas programables y lo que inspiró a Babbage.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4DFD6">En Telar, los <strong style="color: #9AA2F5">agentes son la urdimbre</strong>, las <strong style="color: {{weft}}">etapas del flujo son la trama</strong> y <strong>tus reglas son el patrón</strong>.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 28px">El tejido: qué agente trabaja en cada etapa</h2>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8F8A99">urdimbre × trama</span>
+</div>
+<div style="display: grid; grid-template-columns: 180px repeat(6, minmax(0, 1fr)); gap: 8px; font-size: 15px">
+<span></span>
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="6">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{weft}}; padding: 0 4px 6px; border-bottom: 3px solid {{weft}}">{{s}}</span>
+</sc-for>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<span style="display: flex; align-items: center; gap: 10px; font-weight: 500; color: #E4DFD6"><span style="width: 6px; height: 28px; border-radius: 3px; background: {{warp}}"></span>{{r.name}}</span>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6">
+<span style="height: 52px; border-radius: 10px; display: flex; align-items: center; padding: 0 14px; font-size: 13px; line-height: 1.3; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.border}}">{{c.label}}</span>
+</sc-for>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #2E2C36; padding-top: 20px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Hilo por hilo</span>
+<span style="font-size: 16px; line-height: 1.55; color: #B9B4C2">Cambios chicos y revisables. Una etapa, un commit.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #2E2C36; padding-top: 20px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">El patrón manda</span>
+<span style="font-size: 16px; line-height: 1.55; color: #B9B4C2">Tus reglas, skills y tests deciden; el modelo ejecuta.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #2E2C36; padding-top: 20px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Vos firmás</span>
+<span style="font-size: 16px; line-height: 1.55; color: #B9B4C2">Ves primero lo que importa. El commit sale con tu nombre.</span>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"warp":{"editor":"color","default":"#5B67E0","options":["#5B67E0","#3FA796","#C2577A"]},"weft":{"editor":"color","default":"#E8A33D","options":["#E8A33D","#F07167","#E7D36F"]},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = (label) => ({ label, bg: '#262533', fg: '#F3EFE6', border: '#3A3850' });
+    const off = { label: '', bg: 'transparent', fg: '#8F8A99', border: '#24232B' };
+    const row = (name, cells) => ({ name, cells });
+    return {
+      warp: this.props.warp ?? '#5B67E0',
+      weft: this.props.weft ?? '#E8A33D',
+      stages: ['Clasificar', 'Planificar', 'Ejecutar', 'Verificar', 'Revisar', 'Commit'],
+      rows: [
+        row('Haiku', [on('S · M · L y riesgo'), off, off, off, off, on('Mensaje del commit')]),
+        row('Sonnet', [off, on('Plan breve (M)'), on('Escribe código y tests'), off, off, off]),
+        row('Opus', [off, on('Plan por etapas (L)'), off, off, on('Riesgo alto'), off]),
+        row('Codex', [off, off, off, off, on('Segunda mirada, otro modelo'), off]),
+        row('Tus scripts', [off, off, off, on('verify · tests'), off, on('git, con tu firma')]),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

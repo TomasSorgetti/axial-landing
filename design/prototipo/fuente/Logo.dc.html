@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Telar · Logo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 800px; box-sizing: border-box; padding: 64px 80px; background: #F3EFE6; color: #141318; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: -0.02em">Logo</h1>
+<span style="font-size: 16px; color: #5A5563">Tres hilos colgando de la barra del telar, cruzados por la trama: una T tejida.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="height: 300px; border-radius: 20px; background: #141318; display: flex; align-items: center; justify-content: center; gap: 22px; position: relative">
+<svg viewBox="0 0 96 96" width="104" height="104" aria-hidden="true">
+<rect x="18" y="10" width="12" height="42" rx="6" fill="#5B67E0"/>
+<rect x="66" y="10" width="12" height="42" rx="6" fill="#5B67E0"/>
+<rect x="8" y="22" width="80" height="14" rx="7" fill="#E8A33D" stroke="#141318" stroke-width="5"/>
+<rect x="41" y="10" width="14" height="78" rx="7" fill="#5B67E0" stroke="#141318" stroke-width="5"/>
+</svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 104px; letter-spacing: -0.04em; color: #F3EFE6; line-height: 1">telar</span>
+<span style="position: absolute; left: 24px; bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9A3B3">Principal · fondo Grafito</span>
+</div>
+<div style="height: 300px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DCD6CA; display: flex; align-items: center; justify-content: center; gap: 22px; position: relative">
+<svg viewBox="0 0 96 96" width="104" height="104" aria-hidden="true">
+<rect x="18" y="10" width="12" height="42" rx="6" fill="#3F4AC4"/>
+<rect x="66" y="10" width="12" height="42" rx="6" fill="#3F4AC4"/>
+<rect x="8" y="22" width="80" height="14" rx="7" fill="#D38B1F" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="41" y="10" width="14" height="78" rx="7" fill="#3F4AC4" stroke="#FFFFFF" stroke-width="5"/>
+</svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 104px; letter-spacing: -0.04em; color: #141318; line-height: 1">telar</span>
+<span style="position: absolute; left: 24px; bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5A5563">Sobre claro · índigo y azafrán más profundos</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px">
+<div style="border-radius: 20px; background: #FFFFFF; border: 1px solid #DCD6CA; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-weight: 700; font-size: 16px">Ícono de la app (Windows)</span>
+<div style="display: flex; align-items: flex-end; gap: 28px">
+<sc-for list="{{icons}}" as="i" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="width: {{i.box}}; height: {{i.box}}; border-radius: {{i.radius}}; background: #141318; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 96 96" width="{{i.mark}}" height="{{i.mark}}" aria-hidden="true">
+<rect x="18" y="10" width="12" height="42" rx="6" fill="#5B67E0"/>
+<rect x="66" y="10" width="12" height="42" rx="6" fill="#5B67E0"/>
+<rect x="8" y="22" width="80" height="14" rx="7" fill="#E8A33D" stroke="#141318" stroke-width="6"/>
+<rect x="41" y="10" width="14" height="78" rx="7" fill="#5B67E0" stroke="#141318" stroke-width="6"/>
+</svg>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A5563">{{i.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="border-radius: 20px; background: #FFFFFF; border: 1px solid #DCD6CA; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 700; font-size: 16px">Aire mínimo</span>
+<div style="flex-grow: 1; display: flex; align-items: center; justify-content: center">
+<div style="padding: 20px; border: 1.5px dashed #5B67E0; border-radius: 6px">
+<svg viewBox="0 0 96 96" width="72" height="72" aria-hidden="true">
+<rect x="18" y="10" width="12" height="42" rx="6" fill="#3F4AC4"/>
+<rect x="66" y="10" width="12" height="42" rx="6" fill="#3F4AC4"/>
+<rect x="8" y="22" width="80" height="14" rx="7" fill="#D38B1F" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="41" y="10" width="14" height="78" rx="7" fill="#3F4AC4" stroke="#FFFFFF" stroke-width="5"/>
+</svg>
+</div>
+</div>
+<span style="font-size: 14px; line-height: 1.5; color: #5A5563">Alrededor, como mínimo el ancho de un hilo y medio.</span>
+</div>
+<div style="border-radius: 20px; background: #FFFFFF; border: 1px solid #DCD6CA; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 700; font-size: 16px">No hacer</span>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: #3A3640">
+<li>Cambiar el orden de los colores: la trama siempre es azafrán.</li>
+<li>Quitar el corte entre hilos: es lo que muestra el tejido.</li>
+<li>Usar el logo junto al de Claude o Codex como si fuera una alianza.</li>
+<li>Escribir el nombre con mayúscula en el logo.</li>
+</ul>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      icons: [
+        { box: '128px', radius: '28px', mark: 88, label: '256 px' },
+        { box: '64px', radius: '14px', mark: 44, label: '64 px' },
+        { box: '32px', radius: '7px', mark: 24, label: '32 px' },
+        { box: '16px', radius: '4px', mark: 13, label: '16 px' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

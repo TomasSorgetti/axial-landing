@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Telar · Revisión por riesgo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #141318; color: #F3EFE6; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #2A2832">
+<svg viewBox="0 0 96 96" width="22" height="22" aria-hidden="true">
+<rect x="18" y="10" width="12" height="42" rx="6" fill="#5B67E0"/>
+<rect x="66" y="10" width="12" height="42" rx="6" fill="#5B67E0"/>
+<rect x="8" y="22" width="80" height="14" rx="7" fill="#E8A33D" stroke="#141318" stroke-width="6"/>
+<rect x="41" y="10" width="14" height="78" rx="7" fill="#5B67E0" stroke="#141318" stroke-width="6"/>
+</svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.02em">telar</span>
+<span style="font-size: 14px; color: #A9A3B3">/ portal</span>
+<span style="flex-grow: 1"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9A3B3">Claude · Codex conectados</span>
+</div>
+
+<div style="flex-grow: 1; display: flex; min-height: 0">
+
+<nav style="width: 260px; flex-shrink: 0; border-right: 1px solid #2A2832; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A9A3B3; padding: 0 10px 8px">Tareas</span>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+<a href="#" style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; text-decoration: none; color: #F3EFE6; background: {{t.bg}}; border: 1px solid {{t.border}}">
+<span style="font-size: 14px; font-weight: 500; line-height: 1.35">{{t.title}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9A3B3">{{t.meta}}</span>
+</a>
+</sc-for>
+<span style="flex-grow: 1"></span>
+<button style="height: 44px; border-radius: 12px; border: 1px dashed #3A3850; background: transparent; color: #CFC9D6; font: inherit; font-size: 14px; cursor: pointer">Nueva tarea</button>
+</nav>
+
+<main style="flex-grow: 1; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9A3B3">M · riesgo bajo · commit 1 de 2</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em">Noticias sin imagen obligatoria</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="height: 6px; border-radius: 3px; background: {{s.bar}}"></span>
+<span style="font-size: 13px; font-weight: {{s.weight}}; color: {{s.fg}}">{{s.name}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9A3B3">{{s.who}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px">Revisá primero esto</h2>
+<span style="font-size: 13px; color: #A9A3B3">Ordenado por riesgo · 4 archivos</span>
+</div>
+
+<div style="background: #1E1D24; border: 1px solid #34323D; border-radius: 14px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #2A2832">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #2B2A1C; color: #E7D36F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E7D36F"></span>Medio</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">api/src/domain/news/news.content.ts</span>
+<span style="flex-grow: 1"></span>
+<span style="font-size: 13px; color: #A9A3B3">Cambia una regla de dominio</span>
+</div>
+<div style="padding: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.75">
+<div style="padding: 0 16px; color: #A9A3B3">  if (input.kind === NEWS_KIND.FLYER) {</div>
+<div style="padding: 0 16px; background: #3A1F24; color: #F5B3AC">-   if (input.images.length === 0) throw new NewsImagesRequiredError()</div>
+<div style="padding: 0 16px; color: #A9A3B3">  }</div>
+<div style="padding: 0 16px; background: #3A1F24; color: #F5B3AC">- if (input.kind === NEWS_KIND.NOTE &amp;&amp; !input.cover) throw new NewsCoverRequiredError()</div>
+</div>
+<div style="padding: 12px 16px; border-top: 1px solid #2A2832; font-size: 14px; line-height: 1.5; color: #CFC9D6">Por qué importa: se aceptan flyers y notas sin imágenes. La vista previa sigue pidiendo portada (anotado como pendiente).</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{low}}" as="f" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid #2A2832">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #17302A; color: #6FD1B4"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3FA796"></span>Bajo</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{f.path}}</span>
+<span style="flex-grow: 1"></span>
+<span style="font-size: 13px; color: #A9A3B3">{{f.why}}</span>
+</div>
+</sc-for>
+<span style="font-size: 13px; color: #A9A3B3; padding: 4px 16px">Ocultos: 1 cambio de formato y 1 import reordenado.</span>
+</div>
+</main>
+
+<aside style="width: 300px; flex-shrink: 0; border-left: 1px solid #2A2832; padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A9A3B3">Controles</span>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="10" cy="10" r="9" fill="none" stroke="{{c.color}}" stroke-width="1.6"/><path d="{{c.icon}}" fill="none" stroke="{{c.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500">{{c.name}}</span>
+<span style="font-size: 12px; line-height: 1.4; color: #A9A3B3">{{c.detail}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<span style="flex-grow: 1"></span>
+<div style="display: flex; flex-direction: column; gap: 10px; background: #1E1D24; border: 1px solid #34323D; border-radius: 14px; padding: 16px">
+<label for="msg" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A9A3B3">Commit</label>
+<textarea id="msg" rows="2" style="box-sizing: border-box; border-radius: 10px; border: 1px solid #3A3850; background: #141318; color: #E8A33D; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; padding: 8px 10px; resize: none">feat(api): drop image requirement for news</textarea>
+<span style="font-size: 12px; color: #A9A3B3">Autor: tu usuario de git. Sin coautor de IA.</span>
+<button style="height: 44px; border: 0; border-radius: 12px; background: #5B67E0; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">Commitear</button>
+<button style="height: 40px; border: 1px solid #3A3850; border-radius: 12px; background: transparent; color: #CFC9D6; font: inherit; font-size: 14px; cursor: pointer">Ver diff completo</button>
+</div>
+</aside>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ok = 'M6 10.5l2.6 2.6L14 7.5';
+    const wait = 'M10 6v4.5l3 1.8';
+    const stage = (name, who, state) => ({
+      name, who,
+      bar: state === 'done' ? '#E8A33D' : state === 'now' ? '#5B67E0' : '#2E2C36',
+      fg: state === 'todo' ? '#A9A3B3' : '#F3EFE6',
+      weight: state === 'now' ? 700 : 500,
+    });
+    return {
+      tasks: [
+        { title: 'Noticias sin imagen obligatoria', meta: 'M · revisando', bg: '#232232', border: '#3A3850' },
+        { title: 'Detalle en informe de uso', meta: 'L · etapa 3 de 4', bg: 'transparent', border: 'transparent' },
+        { title: 'Editar fechas de ausencias', meta: 'L · riesgo alto · plan', bg: 'transparent', border: 'transparent' },
+      ],
+      stages: [
+        stage('Clasificar', 'Haiku', 'done'),
+        stage('Planificar', 'Sonnet', 'done'),
+        stage('Ejecutar', 'Sonnet', 'done'),
+        stage('Verificar', 'verify.cjs', 'done'),
+        stage('Revisar', 'vos', 'now'),
+        stage('Commit', 'git', 'todo'),
+      ],
+      low: [
+        { path: 'client/src/lib/newsValidation.ts', why: 'Quita la validación espejo' },
+        { path: 'client/src/components/admin/news/NewsContentFields.tsx', why: 'Sin asterisco' },
+      ],
+      checks: [
+        { name: 'verify --full', detail: 'Typecheck, build y lint sin errores', color: '#3FA796', icon: ok },
+        { name: 'Tests unit', detail: '2 nuevos, en verde', color: '#3FA796', icon: ok },
+        { name: 'Segunda mirada (Codex)', detail: 'Sin hallazgos', color: '#3FA796', icon: ok },
+        { name: 'Pendiente', detail: 'Vista previa sin portada: queda para otra tarea', color: '#E7D36F', icon: wait },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

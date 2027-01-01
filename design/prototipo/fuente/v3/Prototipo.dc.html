@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Axial · Prototipo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="height: 100vh; min-height: 720px; box-sizing: border-box; background: radial-gradient(800px 480px at 88% -8%, rgba(155,107,255,0.13), rgba(155,107,255,0) 70%), #07080D; color: #F3F4FB; font-family: Geist, Inter, system-ui, sans-serif; display: flex; overflow: hidden">
+<nav aria-label="Principal" style="width: 256px; flex-shrink: 0; box-sizing: border-box; padding: 22px 14px; border-right: 1px solid #171A26; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 0 10px 22px"><svg viewBox="0 0 96 96" width="28" height="28" aria-hidden="true" style="flex-shrink: 0"><defs><linearGradient id="ax" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="84" y2="0"><stop offset="0.1" stop-color="#9B6BFF"/><stop offset="0.85" stop-color="#4FE3D0"/></linearGradient></defs><path d="M13 20 C42 20 38 48 60 48 M13 48 H84 M13 76 C42 76 38 48 60 48" fill="none" stroke="url(#ax)" stroke-width="11" stroke-linecap="round"/></svg><span style="font-weight: 500; font-size: 21px; letter-spacing: -0.04em">axial</span></div>
+<button onClick="{{nav.inicio.go}}" style="height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border: 0; border-radius: 12px; background: {{nav.inicio.bg}}; color: {{nav.inicio.fg}}; font: inherit; font-size: 15px; text-align: left; cursor: pointer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</button>
+<button onClick="{{nav.proyecto.go}}" style="height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border: 0; border-radius: 12px; background: {{nav.proyecto.bg}}; color: {{nav.proyecto.fg}}; font: inherit; font-size: 15px; text-align: left; cursor: pointer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M3 6h6l2 2h10v11H3z"/></svg>Proyecto</button>
+<span style="padding: 26px 12px 8px; font-size: 13px; color: #9A9FB8">Tareas</span>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3"><button onClick="{{t.go}}" style="display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border: 0; border-radius: 12px; background: {{t.bg}}; color: #F3F4FB; font: inherit; text-align: left; cursor: pointer"><span style="font-size: 14px; line-height: 1.35">{{t.title}}</span><span style="display: flex; align-items: center; gap: 7px; font-size: 13px; color: #9A9FB8"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{t.dot}}"></span>{{t.state}}</span></button></sc-for>
+<span style="flex-grow: 1"></span>
+<div style="padding: 12px; border-radius: 12px; background: #0D0F17; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">portal</span><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 12px; color: #9A9FB8">rama base: main</span></div>
+</nav>
+<main style="flex-grow: 1; min-width: 0; height: 100%; overflow-y: auto">
+<sc-if value="{{isHome}}" hint-placeholder-val="{{false}}"><div style="min-height: 100%; box-sizing: border-box; padding: 72px 48px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px">
+<h1 style="margin: 0; font-weight: 300; font-size: 54px; letter-spacing: -0.045em; text-align: center">¿Qué hacemos hoy?</h1>
+<div style="width: 100%; max-width: 760px; padding: 1px; border-radius: 22px; background: linear-gradient(180deg, #2A2D3E 0%, #2A2D3E 72%, rgba(42,45,62,0) 100%), linear-gradient(90deg, #9B6BFF, #4FE3D0)">
+<div style="border-radius: 21px; background: #0D0F17; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<label for="pedido" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Pedido</label>
+<textarea id="pedido" rows="3" value="{{text}}" onChange="{{setText}}" placeholder="Contá qué querés cambiar en el portal" style="border: 0; outline-offset: 6px; background: transparent; color: #F3F4FB; font: inherit; font-size: 18px; line-height: 1.5; resize: none"></textarea>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap"><div role="group" aria-label="Modo de trabajo" style="display: flex; padding: 3px; border-radius: 999px; background: #07080D; border: 1px solid #2A2D3E">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: {{m.bg}}; color: {{m.fg}}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap">{{m.name}}</button></sc-for>
+</div><button onClick="{{start}}" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #F3F4FB; color: #0B0C14; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Empezar</button></div>
+</div></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 15px; line-height: 1.55; color: #B4B8CF">{{modeHelp}}</p>
+</div></sc-if>
+<sc-if value="{{isProject}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 48px; display: flex; flex-direction: column; gap: 28px"><div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -0.035em">portal</h1><span style="font-size: 16px; color: #B4B8CF">Axial usa las reglas que ya tenés en la carpeta <span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px">.claude</span>.</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start">
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em; margin-bottom: 14px">Reglas detectadas</h2><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">Instrucciones</span><span style="text-align: right"><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px">CLAUDE.md</span></span></div><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">Rules</span><span style="text-align: right">api, client, diseño, flujo, preguntas</span></div><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">Agentes</span><span style="text-align: right">ejecutor, revisor</span></div><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">Controles</span><span style="text-align: right"><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px">verify.cjs --full</span></span></div></div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em; margin-bottom: 14px">Commits y ramas</h2><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">Formato</span><span style="text-align: right"><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px">feat(api): …</span></span></div><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">API y client</span><span style="text-align: right">En commits separados</span></div><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">Autor</span><span style="text-align: right">Tu usuario de git</span></div><div style="display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #1E2130; font-size: 15px"><span style="color: #B4B8CF">Pull request</span><span style="text-align: right">Queda abierto para tu merge</span></div></div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em; margin-bottom: 14px">Modelo por etapa</h2><div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 9px 0; border-top: 1px solid #1E2130; font-size: 15px"><label for="m1" style="color: #B4B8CF">Clasificar el pedido</label><select id="m1" style="height: 44px; min-width: 130px; padding: 0 12px; border-radius: 12px; border: 1px solid #2A2D3E; background: #07080D; color: #F3F4FB; font: inherit; font-size: 15px"><option selected>Haiku</option><option>Sonnet</option><option>Opus</option></select></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 9px 0; border-top: 1px solid #1E2130; font-size: 15px"><label for="m2" style="color: #B4B8CF">Escribir código y tests</label><select id="m2" style="height: 44px; min-width: 130px; padding: 0 12px; border-radius: 12px; border: 1px solid #2A2D3E; background: #07080D; color: #F3F4FB; font: inherit; font-size: 15px"><option>Haiku</option><option selected>Sonnet</option><option>Opus</option></select></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 9px 0; border-top: 1px solid #1E2130; font-size: 15px"><label for="m3" style="color: #B4B8CF">Planificar lo grande</label><select id="m3" style="height: 44px; min-width: 130px; padding: 0 12px; border-radius: 12px; border: 1px solid #2A2D3E; background: #07080D; color: #F3F4FB; font: inherit; font-size: 15px"><option>Haiku</option><option>Sonnet</option><option selected>Opus</option></select></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 9px 0; border-top: 1px solid #1E2130; font-size: 15px"><label for="m4" style="color: #B4B8CF">Revisar riesgo alto</label><select id="m4" style="height: 44px; min-width: 130px; padding: 0 12px; border-radius: 12px; border: 1px solid #2A2D3E; background: #07080D; color: #F3F4FB; font: inherit; font-size: 15px"><option>Haiku</option><option>Sonnet</option><option selected>Opus</option></select></div></div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em; margin-bottom: 14px">Frenar el modo automático en</h2><label for="c1" style="min-height: 44px; display: flex; align-items: center; gap: 12px; border-top: 1px solid #1E2130; font-size: 15px"><input id="c1" type="checkbox" checked style="width: 18px; height: 18px; accent-color: #9B6BFF">Migraciones de base de datos</label><label for="c2" style="min-height: 44px; display: flex; align-items: center; gap: 12px; border-top: 1px solid #1E2130; font-size: 15px"><input id="c2" type="checkbox" checked style="width: 18px; height: 18px; accent-color: #9B6BFF">Permisos y sesiones</label><label for="c3" style="min-height: 44px; display: flex; align-items: center; gap: 12px; border-top: 1px solid #1E2130; font-size: 15px"><input id="c3" type="checkbox" checked style="width: 18px; height: 18px; accent-color: #9B6BFF">Borrado de datos</label><label for="c4" style="min-height: 44px; display: flex; align-items: center; gap: 12px; border-top: 1px solid #1E2130; font-size: 15px"><input id="c4" type="checkbox" checked style="width: 18px; height: 18px; accent-color: #9B6BFF">Consumo por encima del tope</label></div>
+</div></div></sc-if>
+<sc-if value="{{isTask}}" hint-placeholder-val="{{false}}"><div style="padding: 36px 48px 48px; display: flex; flex-direction: column; gap: 28px"><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px"><div style="display: flex; flex-direction: column; gap: 14px"><h1 style="margin: 0; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -0.035em">Noticias sin imagen obligatoria</h1><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><span style="height: 28px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; border: 1px solid #2A2D3E; font-size: 13px; color: #B4B8CF">{{c}}</span></sc-for></div></div><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 13px; color: #9A9FB8; padding-top: 10px; white-space: nowrap">feat/noticias-sin-imagen</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; gap: 9px"><span style="height: 4px; border-radius: 2px; background: {{s.bar}}; box-shadow: {{s.glow}}"></span><span style="font-size: 13px; color: {{s.fg}}">{{s.name}}</span></div></sc-for>
+</div><sc-if value="{{isPlan}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start">
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 26px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Plan propuesto</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B4B8CF">Hoy la API y el formulario rechazan una noticia sin imágenes. Se quitan las dos validaciones y se ajustan los textos, para que se pueda publicar solo con texto o video.</p>
+<sc-for list="{{planCommits}}" as="p" hint-placeholder-count="2"><div style="display: flex; gap: 16px; padding-top: 18px; border-top: 1px solid #1E2130"><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px; color: #9A9FB8; padding-top: 1px">{{p.n}}</span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px">{{p.msg}}</span><span style="font-size: 15px; line-height: 1.5; color: #B4B8CF">{{p.what}}</span></div></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Tests que se escriben primero</h2><span style="font-size: 15px; line-height: 1.5; color: #B4B8CF">Acepta un flyer sin imágenes.</span><span style="font-size: 15px; line-height: 1.5; color: #B4B8CF">Acepta una nota sin portada.</span></div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Queda afuera</h2><span style="font-size: 15px; line-height: 1.5; color: #B4B8CF">La vista previa sigue pidiendo una portada.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button onClick="{{approve}}" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #F3F4FB; color: #0B0C14; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Aprobar plan</button><button onClick="{{goHome}}" style="height: 44px; padding: 0 20px; border: 1px solid #33364A; border-radius: 999px; background: transparent; color: #F3F4FB; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Cambiar pedido</button></div>
+</div></div></sc-if><sc-if value="{{isRun}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start">
+<div aria-live="polite" style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 26px; display: flex; flex-direction: column; gap: 0"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em; margin-bottom: 14px">{{runTitle}}</h2>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="6"><div style="display: flex; gap: 16px; align-items: flex-start; padding: 13px 0; border-top: 1px solid #1E2130; opacity: {{l.op}}"><span style="width: 11px; height: 11px; box-sizing: border-box; margin-top: 6px; border-radius: 50%; background: {{l.dot}}; border: 1.5px solid {{l.ring}}; box-shadow: {{l.glow}}; flex-shrink: 0"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px">{{l.name}}</span><span style="font-size: 14px; line-height: 1.45; color: #B4B8CF">{{l.detail}}</span></span></div></sc-for></div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Quién hace qué</h2><sc-for list="{{agents}}" as="a" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="color: #B4B8CF">{{a.what}}</span><span>{{a.who}}</span></div></sc-for><p style="margin: 0; padding-top: 14px; border-top: 1px solid #1E2130; font-size: 14px; line-height: 1.5; color: #9A9FB8">{{runHelp}}</p><button onClick="{{stop}}" style="height: 44px; padding: 0 20px; border: 1px solid #33364A; border-radius: 999px; background: transparent; color: #F3F4FB; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Detener</button></div>
+</div></sc-if><sc-if value="{{isReview}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Qué se hizo</h2><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B4B8CF">{{r.summary}}</p></div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; flex-wrap: wrap"><span style="height: 26px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border-radius: 999px; background: {{r.riskBg}}; color: {{r.riskFg}}; font-size: 13px; font-weight: 500">{{r.risk}}</span><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px">{{r.path}}</span></div>
+<div style="padding: 0 20px 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; font-size: 15px; line-height: 1.5"><span style="color: #B4B8CF"><span style="color: #F3F4FB; font-weight: 500">Qué cambia</span><br>{{r.change}}</span><span style="color: #B4B8CF"><span style="color: #F3F4FB; font-weight: 500">Qué podría romper</span><br>{{r.breaks}}</span></div>
+<div style="padding: 14px 0; border-top: 1px solid #1E2130; background: #090A11; font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.85"><sc-for list="{{r.diff}}" as="d" hint-placeholder-count="4"><div style="padding: 0 20px; white-space: pre-wrap; background: {{d.bg}}; color: {{d.fg}}">{{d.t}}</div></sc-for></div>
+</div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17"><button onClick="{{toggleRest}}" aria-expanded="{{restOpen}}" style="width: 100%; min-height: 52px; padding: 0 20px; border: 0; background: transparent; color: #F3F4FB; font: inherit; font-size: 15px; display: flex; align-items: center; justify-content: space-between; cursor: pointer"><span>{{r.restTitle}}</span><span style="color: #B4B8CF">{{restLabel}}</span></button>
+<sc-if value="{{restOpen}}" hint-placeholder-val="{{false}}"><div style="padding: 0 20px 14px"><sc-for list="{{r.rest}}" as="f" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #1E2130; font-size: 14px"><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 13px">{{f.p}}</span><span style="color: #B4B8CF">{{f.w}}</span></div></sc-for></div></sc-if></div>
+</div>
+<aside style="display: flex; flex-direction: column; gap: 20px">
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 22px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Commit {{r.n}} de 2</h2>
+<label for="msg" style="font-size: 14px; color: #B4B8CF">Mensaje, con tus convenciones</label>
+<textarea id="msg" rows="3" value="{{msg}}" onChange="{{setMsg}}" style="box-sizing: border-box; width: 100%; margin-top: -6px; padding: 12px 14px; border-radius: 12px; border: 1px solid #2A2D3E; background: #07080D; color: #F3F4FB; font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; resize: none"></textarea>
+<button onClick="{{commit}}" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #F3F4FB; color: #0B0C14; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Crear commit</button><button onClick="{{toggleAsk}}" style="height: 44px; padding: 0 20px; border: 1px solid #33364A; border-radius: 999px; background: transparent; color: #F3F4FB; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Pedir cambios</button>
+<sc-if value="{{asking}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 10px"><label for="cambio" style="font-size: 14px; color: #B4B8CF">Qué tiene que corregir el agente</label><textarea id="cambio" rows="3" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #2A2D3E; background: #07080D; color: #F3F4FB; font: inherit; font-size: 15px; line-height: 1.45; resize: none"></textarea><button onClick="{{sendAsk}}" style="height: 44px; padding: 0 20px; border: 1px solid #33364A; border-radius: 999px; background: transparent; color: #F3F4FB; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Enviar al agente</button></div></sc-if>
+</div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 22px; display: flex; flex-direction: column; gap: 13px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Controles</h2><sc-for list="{{checks}}" as="c" hint-placeholder-count="3"><div style="display: flex; gap: 11px; font-size: 15px"><span style="color: #4FE3D0"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>{{c.n}}<br><span style="font-size: 14px; color: #B4B8CF">{{c.d}}</span></span></div></sc-for></div>
+</aside></div></sc-if><sc-if value="{{isDone}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start">
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 28px; display: flex; flex-direction: column; gap: 20px; background: radial-gradient(520px 260px at 0% 0%, rgba(79,227,208,0.12), rgba(79,227,208,0) 70%), #0D0F17">
+<span style="font-weight: 300; font-size: 38px; letter-spacing: -0.04em; line-height: 1.12">{{doneTitle}}</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B4B8CF">{{doneText}}</p>
+<div><sc-for list="{{planCommits}}" as="p" hint-placeholder-count="2"><div style="display: flex; gap: 14px; align-items: center; padding: 15px 0; border-top: 1px solid #1E2130"><span style="color: #4FE3D0; display: flex"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-family: 'Geist Mono', 'JetBrains Mono', monospace; font-size: 14px">{{p.msg}}</span></div></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button onClick="{{doneAction}}" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #F3F4FB; color: #0B0C14; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">{{doneBtn}}</button><button onClick="{{goHome}}" style="height: 44px; padding: 0 20px; border: 1px solid #33364A; border-radius: 999px; background: transparent; color: #F3F4FB; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap">Nueva tarea</button></div>
+</div>
+<div style="box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2130; background: #0D0F17; padding: 24px; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-weight: 500; font-size: 17px; letter-spacing: -0.015em">Consumo por etapa</h2><sc-for list="{{usage}}" as="u" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{u.n}}</span><span style="color: #B4B8CF">{{u.m}}</span></div><div style="height: 5px; border-radius: 3px; background: #1A1D2B"><div style="width: {{u.w}}; height: 5px; border-radius: 3px; background: #9B6BFF"></div></div></div></sc-for><span style="font-size: 14px; line-height: 1.5; color: #9A9FB8">Proporciones de ejemplo. Los tests, git y el orden de las etapas no consumen tokens.</span></div>
+</div></sc-if></div></sc-if>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":null,"default":""},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const s = props.start;
+    this.state = {
+      view: s ? 'tarea' : 'inicio', step: s === 'review' ? 'review' : s === 'done' ? 'done' : s === 'run' ? 'run' : 'plan',
+      mode: s === 'done' ? 'auto' : 'manual', run: s === 'run' ? 3 : 0, n: 0, pushed: s === 'done', rest: false, asking: false, msg: null,
+      text: 'Que se pueda publicar una noticia sin imágenes, solo con texto o video.',
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  tick() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      if (this.state.step !== 'run') return;
+      const last = this.state.mode === 'auto' ? 7 : 5;
+      if (this.state.run + 1 >= last) {
+        this.setState(this.state.mode === 'auto' ? { step: 'done', pushed: true } : { step: 'review', n: 0, msg: null, asking: false });
+      } else { this.setState({ run: this.state.run + 1 }); this.tick(); }
+    }, 1100);
+  }
+  launch(from) { this.setState({ view: 'tarea', step: 'run', run: from, asking: false, rest: false }); this.tick(); }
+  renderVals() {
+    const st = this.state, V = '#9B6BFF', A = '#4FE3D0', auto = st.mode === 'auto', set = (o) => () => this.setState(o);
+    const cur = st.step === 'plan' ? 1 : st.step === 'run' ? [2, 2, 2, 2, 3, 5, 6][st.run] : st.step === 'review' ? (st.n ? 5 : 4) : st.pushed ? 7 : 6;
+    const names = ['Pedido', 'Plan', 'Código', 'Controles', 'Revisión', 'Commit', 'Pull request'];
+    const steps = [
+      ['Rama creada', 'Copia aislada del proyecto, con tus reglas'],
+      ['Tests escritos primero', '2 fallan, como se esperaba'],
+      ['Código de la API', 'Se quitan las dos validaciones'],
+      ['Código del client', 'Formulario, etiquetas y texto de ayuda'],
+      ['Controles', 'verify --full y tests unitarios'],
+      ['Commits', 'Uno de API y uno de client'],
+      ['Push y pull request', 'La rama se sube y el PR queda abierto'],
+    ].slice(0, auto ? 7 : 5);
+    const planCommits = [
+      { n: '1', msg: 'feat(api): drop image requirement for news', what: 'Quita los chequeos de imágenes y portada en las reglas de noticias.' },
+      { n: '2', msg: 'feat(client): make news images optional', what: 'Quita la validación del formulario, el asterisco y corrige la ayuda del video.' },
+    ];
+    const del = (t) => ({ t: '- ' + t, bg: 'rgba(255,127,112,0.12)', fg: '#FFC2BA' }), add = (t) => ({ t: '+ ' + t, bg: 'rgba(79,227,208,0.10)', fg: '#B5F5EC' }), ctx = (t) => ({ t: '  ' + t, bg: 'transparent', fg: '#B4B8CF' });
+    const r = [{
+      n: 1, summary: 'La API ya acepta flyers sin imágenes y notas sin portada. Se quitaron dos chequeos y se sumó un test por cada regla.',
+      risk: 'Riesgo medio', riskBg: 'rgba(245,192,74,0.14)', riskFg: '#F5C04A', path: 'api/src/domain/news/news.content.ts',
+      change: 'Una regla de dominio: la imagen deja de ser obligatoria.', breaks: 'Pantallas que den por hecho que toda noticia tiene portada.',
+      diff: [ctx('if (input.kind === NEWS_KIND.FLYER) {'), del('  if (input.images.length === 0) throw new NewsImagesRequiredError();'), ctx('}'), del('if (input.kind === NEWS_KIND.NOTE && !input.cover) throw new NewsCoverRequiredError();')],
+      restTitle: 'Lo demás: 1 archivo de tests', rest: [{ p: 'api/tests/unit/news/news.content.test.ts', w: '2 tests nuevos' }],
+    }, {
+      n: 2, summary: 'El formulario de noticias deja de exigir imágenes y ya no las marca como obligatorias.',
+      risk: 'Riesgo bajo', riskBg: 'rgba(79,227,208,0.12)', riskFg: A, path: 'client/src/lib/newsValidation.ts',
+      change: 'Se elimina la validación de imágenes y su mensaje de error.', breaks: 'Nada detectado: la API ya acepta el caso.',
+      diff: [del('if (values.images.length === 0) errors.images = "Agregá al menos una imagen";'), ctx('return errors;')],
+      restTitle: 'Lo demás: 2 archivos con cambios de texto', rest: [{ p: 'NewsContentFields.tsx', w: 'Sin asterisco' }, { p: 'NewsVideoField.tsx', w: 'Nuevo texto de ayuda' }],
+    }][st.n] || {};
+    const navItem = (v) => ({ go: set({ view: v }), bg: st.view === v ? '#151826' : 'transparent', fg: st.view === v ? '#F3F4FB' : '#B4B8CF' });
+    const label = { plan: 'Espera tu aprobación', run: 'Trabajando', review: 'Lista para revisar', done: st.pushed ? 'PR abierto' : 'Falta subir la rama' }[st.step];
+    return {
+      isHome: st.view === 'inicio', isProject: st.view === 'proyecto', isTask: st.view === 'tarea',
+      isPlan: st.step === 'plan', isRun: st.step === 'run', isReview: st.step === 'review', isDone: st.step === 'done',
+      nav: { inicio: navItem('inicio'), proyecto: navItem('proyecto') },
+      tasks: [{ title: 'Noticias sin imagen obligatoria', state: label, dot: st.step === 'done' && st.pushed ? A : st.step === 'run' ? V : '#F5C04A', bg: st.view === 'tarea' ? '#151826' : 'transparent', go: set({ view: 'tarea' }) }],
+      modes: [['manual', 'Con aprobación'], ['auto', 'Automático']].map(([id, name]) => ({ name, on: st.mode === id, pick: set({ mode: id }), bg: st.mode === id ? '#262A3D' : 'transparent', fg: st.mode === id ? '#F3F4FB' : '#B4B8CF' })),
+      modeHelp: auto ? 'Crea la rama, escribe el código, commitea, sube los cambios y deja el PR abierto. Solo te llama si algo falla o necesita una decisión.' : 'Aprobás el plan y revisás lo importante antes de cada commit. El mensaje ya viene escrito.',
+      text: st.text, setText: (e) => this.setState({ text: e.target.value }),
+      start: () => (auto ? this.launch(0) : (clearTimeout(this.timer), this.setState({ view: 'tarea', step: 'plan', n: 0, pushed: false, msg: null }))),
+      goHome: set({ view: 'inicio' }), approve: () => this.launch(0), stop: () => { clearTimeout(this.timer); this.setState({ step: 'plan' }); },
+      chips: ['Cambio', 'Tamaño M', 'Riesgo medio', auto ? 'Automático' : 'Con aprobación'],
+      stages: names.map((name, i) => ({ name, bar: i < cur ? A : i === cur ? V : '#1E2130', glow: i === cur ? '0 0 16px rgba(155,107,255,0.75)' : 'none', fg: i <= cur ? '#F3F4FB' : '#9A9FB8' })),
+      planCommits, runTitle: auto ? 'Trabajando sin interrupciones' : 'Trabajando hasta tu revisión',
+      runHelp: auto ? 'Al terminar vas a encontrar el PR abierto.' : 'Al terminar vas a revisar cada commit.',
+      log: steps.map(([name, detail], i) => ({ name, detail, op: i > st.run ? 0.72 : 1, dot: i < st.run ? A : i === st.run ? V : 'transparent', ring: i < st.run ? A : i === st.run ? V : '#5A5F78', glow: i === st.run ? '0 0 14px rgba(155,107,255,0.9)' : 'none' })),
+      agents: [{ what: 'Clasificar', who: 'Haiku' }, { what: 'Código y tests', who: 'Sonnet' }, { what: 'Controles', who: 'Axial, sin IA' }, { what: 'Commits y push', who: 'Axial, sin IA' }],
+      r, msg: st.msg ?? planCommits[st.n].msg, setMsg: (e) => this.setState({ msg: e.target.value }),
+      restOpen: st.rest, restLabel: st.rest ? 'Ocultar' : 'Ver', toggleRest: set({ rest: !st.rest }),
+      asking: st.asking, toggleAsk: set({ asking: !st.asking }), sendAsk: () => this.launch(2),
+      commit: () => this.setState(st.n === 0 ? { n: 1, msg: null, rest: false, asking: false } : { step: 'done', pushed: false, n: 1 }),
+      checks: [{ n: 'Verify completo', d: 'Tipos, build y lint' }, { n: 'Tests', d: '2 nuevos, todos pasan' }, { n: 'Convenciones', d: 'Mensaje y alcance correctos' }],
+      doneTitle: st.pushed ? 'El PR quedó abierto.' : 'Los dos commits están listos.',
+      doneText: st.pushed ? 'La rama está en GitHub con el resumen y los controles en verde. El merge a main lo hacés vos.' : 'Están en tu PC, a tu nombre. Falta subir la rama para abrir el PR.',
+      doneBtn: st.pushed ? 'Ver PR en GitHub' : 'Subir y abrir PR', doneAction: set({ pushed: true }),
+      usage: [{ n: 'Clasificar', m: 'Haiku', w: '4%' }, { n: 'Plan', m: 'Sonnet', w: '18%' }, { n: 'Código y tests', m: 'Sonnet', w: '70%' }, { n: 'Resumen', m: 'Haiku', w: '8%' }],
+    };
+  }
+}
+</script>
+</body>
+</html>
