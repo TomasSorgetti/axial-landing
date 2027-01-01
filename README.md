@@ -25,6 +25,10 @@ Astro 7 needs Node 22.23.4 or later.
 
 `SITE_URL` is an optional environment variable, read at build time, with the public address of the site. It is used for the absolute URLs (canonical, hreflang, Open Graph, structured data) and the sitemap. Without it the build uses `https://axial.tomassorgetti.com.ar`. `.env` files are not read for it.
 
+## Analytics
+
+`BaseLayout.astro` loads [Vercel Web Analytics](https://vercel.com/docs/analytics). It counts visits only on a Vercel deployment, after enabling **Analytics** for the project in the dashboard.
+
 ## Security headers
 
 `public/_headers` defines the headers. Netlify and Cloudflare Pages read it; **other hosts ignore it**, so you have to configure them yourself.
