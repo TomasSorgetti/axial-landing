@@ -67,23 +67,26 @@ const stages = [
         {t("hero.subtitle")}
       </p>
 
-      {
-        windows.available && (
-          <Button href={windows.url} data-download="windows">
-            {t("download.windows.button")}
-          </Button>
-        )
-      }
-      {
-        linux.available && (
-          <Button href={linux.url} data-download="linux" hidden>
-            {t("download.linux.button")}
-          </Button>
-        )
-      }
-      <Button href="#download" data-download="browse" hidden>
-        {t("hero.browse")}
-      </Button>
+      <div class="flex w-full flex-wrap gap-3">
+        {
+          windows.available && (
+            <Button href={windows.url} data-download="windows">
+              {t("download.windows.button")}
+            </Button>
+          )
+        }
+        {
+          linux.available && (
+            <Button href={linux.url} data-download="linux" hidden>
+              {t("download.linux.button")}
+            </Button>
+          )
+        }
+        <Button href="#download" data-download="browse" hidden>
+          {t("hero.browse")}
+        </Button>
+        <Button href="#flow" variant="outline">{t("hero.flow")}</Button>
+      </div>
 
       <div class="text-[15px] text-subtle">
         <p data-note="default">{defaultNote}</p>

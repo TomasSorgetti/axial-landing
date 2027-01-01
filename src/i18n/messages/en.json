@@ -12,6 +12,7 @@
   },
   "nav": {
     "home": "Home",
+    "flow": "How it works",
     "download": "Download",
     "menu": "Menu",
     "label": "Main"
@@ -19,6 +20,51 @@
   "video": {
     "title": "Watch a task from start to finish.",
     "label": "App video"
+  },
+  "flow": {
+    "title": "Seven stages you don't have to steer.",
+    "description": "The Axial flow: three lines leave Request, cross Plan, Code and Checks, join at Review and carry on as one through Commit and Pull request.",
+    "request": {
+      "name": "Request",
+      "who": "You and the agent",
+      "text": "Say what you want to change. Axial sizes it up, rates the risk and asks only what affects the result."
+    },
+    "plan": {
+      "name": "Plan",
+      "who": "The agent",
+      "text": "A large change is split into commits. A small one goes straight to code."
+    },
+    "code": {
+      "name": "Code",
+      "who": "The agent",
+      "text": "The agent writes in a separate copy, so your folder stays free for your own work."
+    },
+    "checks": {
+      "name": "Checks",
+      "who": "Axial, no AI",
+      "text": "Your project's own commands run: types, lint, tests and build."
+    },
+    "review": {
+      "name": "Review",
+      "who": "You",
+      "text": "You see what could break first, explained."
+    },
+    "commit": {
+      "name": "Commit",
+      "who": "Axial, no AI",
+      "text": "The message is already written to your conventions."
+    },
+    "pullRequest": {
+      "name": "Pull request",
+      "who": "You",
+      "text": "It stays open. The merge is yours."
+    },
+    "smallChange": "small change, no plan",
+    "fixOnRed": "on red, it gets fixed",
+    "askChanges": "you ask for changes",
+    "backOnRed": "On red, it goes back to Code.",
+    "backOnChanges": "If you ask for changes, it goes back to Code.",
+    "closing": "The program decides the step. The model does the work."
   },
   "download": {
     "title": "Download Axial",
@@ -53,6 +99,7 @@
     "title": "From request to commit, in a straight line.",
     "subtitle": "Axial takes AI agents through tests, checks and review, following your rules. You see what matters, and the commit goes out under your name.",
     "browse": "See downloads",
+    "flow": "See how it works",
     "linuxSoon": "Linux: coming soon.",
     "requirements": "You need git and Claude Code.",
     "mac": "There is no macOS version yet.",

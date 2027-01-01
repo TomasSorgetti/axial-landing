@@ -1,3 +1,9 @@
+interface Stage {
+  name: string;
+  who: string;
+  text: string;
+}
+
 export interface Messages {
   site: {
     name: string;
@@ -12,6 +18,7 @@ export interface Messages {
   };
   nav: {
     home: string;
+    flow: string;
     download: string;
     menu: string;
     label: string;
@@ -19,6 +26,23 @@ export interface Messages {
   video: {
     title: string;
     label: string;
+  };
+  flow: {
+    title: string;
+    description: string;
+    request: Stage;
+    plan: Stage;
+    code: Stage;
+    checks: Stage;
+    review: Stage;
+    commit: Stage;
+    pullRequest: Stage;
+    smallChange: string;
+    fixOnRed: string;
+    askChanges: string;
+    backOnRed: string;
+    backOnChanges: string;
+    closing: string;
   };
   download: {
     title: string;
@@ -53,6 +77,7 @@ export interface Messages {
     title: string;
     subtitle: string;
     browse: string;
+    flow: string;
     linuxSoon: string;
     requirements: string;
     mac: string;
