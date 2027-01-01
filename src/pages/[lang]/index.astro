@@ -20,7 +20,11 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={t("home.title")} description={t("home.description")}>
+<BaseLayout
+  title={t("home.title")}
+  description={t("home.description")}
+  image={`/og-${lang}.png`}
+>
   <Hero />
   <Video />
   <Flow />
