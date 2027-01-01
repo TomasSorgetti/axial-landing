@@ -1,5 +1,6 @@
 ---
 import Logo from "../components/Logo.astro";
+import { releasesUrl } from "../config/downloads";
 import { languages, locales } from "../i18n/ui";
 import {
   getLangFromUrl,
@@ -21,6 +22,12 @@ const otherLang = locales.find((code) => code !== lang)!;
     <p class="text-sm text-subtle">
       © {new Date().getFullYear()} Axial. {t("footer.rights")}
     </p>
+    <a
+      href={releasesUrl}
+      class="inline-flex min-h-11 items-center text-muted underline hover:text-light"
+    >
+      {t("download.releases")}
+    </a>
     <a
       href={getPathInLang(Astro.url, otherLang)}
       hreflang={otherLang}

@@ -101,8 +101,11 @@ describe("Axial messages", () => {
     expect(t("site.description")).toBe(t("home.description"));
   });
 
-  it.each(["es", "en"] as const)("only keeps nav.home in %s", (lang) => {
-    expect(Object.keys(ui[lang].nav)).toEqual(["home"]);
+  it.each([
+    ["es", "Inicio", "Descargar"],
+    ["en", "Home", "Download"],
+  ] as const)("names the navigation links in %s", (lang, home, download) => {
+    expect(ui[lang].nav).toMatchObject({ home, download });
   });
 });
 

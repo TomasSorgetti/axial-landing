@@ -1,0 +1,87 @@
+---
+import Button from "./Button.astro";
+import Section from "./Section.astro";
+import { downloads, releasesUrl } from "../config/downloads";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const cards = [
+  {
+    name: "Windows",
+    download: downloads.windows,
+    version: t("download.windows.version"),
+    button: t("download.windows.button"),
+    note: t("download.windows.note"),
+    unavailableNote: "",
+    variant: "primary",
+    border: "border-line-strong",
+  },
+  {
+    name: "Linux",
+    download: downloads.linux,
+    version: "",
+    button: t("download.linux.button"),
+    note: "",
+    unavailableNote: t("download.linux.note"),
+    variant: "outline",
+    border: "border-line",
+  },
+] as const;
+
+// A text that is empty in a language is left out
+const requirements = [
+  t("download.requirements.git"),
+  t("download.requirements.claude"),
+  t("download.requirements.gh"),
+  t("download.requirements.appLanguage"),
+].filter(Boolean);
+---
+
+<Section id="download" title={t("download.title")}>
+  <div
+    class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6"
+  >
+    {
+      cards.map((card) => {
+        const { download } = card;
+        const details = download.available
+          ? [card.version, download.size].filter(Boolean).join(" · ")
+          : t("download.comingSoon");
+        const note = download.available ? card.note : card.unavailableNote;
+
+        return (
+          <div
+            class:list={[
+              "flex flex-col items-start gap-4 rounded-[18px] border bg-panel p-8",
+              card.border,
+            ]}
+          >
+            <h3 class="text-[28px] font-normal">{card.name}</h3>
+            {details && <p class="text-muted">{details}</p>}
+            {download.available && (
+              <Button href={download.url} variant={card.variant}>
+                {card.button}
+              </Button>
+            )}
+            {note && <p class="text-sm text-subtle">{note}</p>}
+          </div>
+        );
+      })
+    }
+
+    <div class="flex flex-col items-start gap-4 py-8">
+      <h3 class="text-xl font-normal">{t("download.requirements.title")}</h3>
+      <ul class="flex list-disc flex-col gap-3 pl-5 text-muted">
+        {requirements.map((requirement) => <li>{requirement}</li>)}
+      </ul>
+      <a
+        href={releasesUrl}
+        class="inline-flex min-h-11 items-center text-muted underline hover:text-light"
+      >
+        {t("download.releases")}
+      </a>
+    </div>
+  </div>
+</Section>

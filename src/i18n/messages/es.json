@@ -11,7 +11,31 @@
     "pages": "Páginas principales"
   },
   "nav": {
-    "home": "Inicio"
+    "home": "Inicio",
+    "download": "Descargar",
+    "menu": "Menú",
+    "label": "Principal"
+  },
+  "download": {
+    "title": "Descargá Axial",
+    "comingSoon": "Próximamente",
+    "releases": "Ver versiones y notas",
+    "windows": {
+      "version": "Windows 10 u 11",
+      "button": "Descargar para Windows",
+      "note": "Se instala solo para tu usuario, sin permisos de administrador. Todavía no está firmado: Windows va a avisar que el editor es desconocido. Bajalo solo de acá."
+    },
+    "linux": {
+      "button": "Descargar para Linux",
+      "note": "Todavía no hay una versión para Linux."
+    },
+    "requirements": {
+      "title": "Qué necesitás",
+      "git": "git 2.40 o posterior",
+      "claude": "Claude Code 2.1.241 o posterior, con tu sesión iniciada",
+      "gh": "Opcional: la herramienta de GitHub (gh), para crear el pull request y limpiar las ramas mergeadas",
+      "appLanguage": ""
+    }
   },
   "footer": {
     "disclaimer": "Axial es un proyecto independiente. No está afiliado a Anthropic ni cuenta con su respaldo.",

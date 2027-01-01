@@ -12,6 +12,30 @@ export interface Messages {
   };
   nav: {
     home: string;
+    download: string;
+    menu: string;
+    label: string;
+  };
+  download: {
+    title: string;
+    comingSoon: string;
+    releases: string;
+    windows: {
+      version: string;
+      button: string;
+      note: string;
+    };
+    linux: {
+      button: string;
+      note: string;
+    };
+    requirements: {
+      title: string;
+      git: string;
+      claude: string;
+      gh: string;
+      appLanguage: string;
+    };
   };
   footer: {
     disclaimer: string;

@@ -1,6 +1,18 @@
+import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { downloads, releasesUrl } from "../src/config/downloads";
 import Home from "../src/pages/[lang]/index.astro";
-import { attr, classes, element, render, tags, text } from "./helpers";
+import LocalizedNotFound from "../src/pages/[lang]/[notFound].astro";
+import {
+  attr,
+  classes,
+  element,
+  filePath,
+  readText,
+  render,
+  tags,
+  text,
+} from "./helpers";
 
 const pages = [
   {
@@ -97,5 +109,306 @@ describe.each(pages)("home page in $lang", (page) => {
         "flex-col",
       ]),
     );
+  });
+});
+
+const releases = "https://github.com/TomasSorgetti/axial-releases/releases";
+const windowsUrl = `${releases}/latest/download/Axial-Setup.exe`;
+
+const downloadPages = [
+  {
+    lang: "es",
+    nav: "Descargar",
+    menu: "Menú",
+    navLabel: "Principal",
+    title: "Descargá Axial",
+    windowsVersion: "Windows 10 u 11",
+    windowsButton: "Descargar para Windows",
+    windowsNote:
+      "Se instala solo para tu usuario, sin permisos de administrador. Todavía no está firmado: Windows va a avisar que el editor es desconocido. Bajalo solo de acá.",
+    comingSoon: "Próximamente",
+    linuxNote: "Todavía no hay una versión para Linux.",
+    linuxButton: "Descargar para Linux",
+    requirementsTitle: "Qué necesitás",
+    requirements: [
+      "git 2.40 o posterior",
+      "Claude Code 2.1.241 o posterior, con tu sesión iniciada",
+      "Opcional: la herramienta de GitHub (gh), para crear el pull request y limpiar las ramas mergeadas",
+    ],
+    releasesLink: "Ver versiones y notas",
+  },
+  {
+    lang: "en",
+    nav: "Download",
+    menu: "Menu",
+    navLabel: "Main",
+    title: "Download Axial",
+    windowsVersion: "Windows 10 or 11",
+    windowsButton: "Download for Windows",
+    windowsNote:
+      "Installs for your user only, no administrator rights needed. It isn't signed yet, so Windows will warn about an unknown publisher. Only download it from here.",
+    comingSoon: "Coming soon",
+    linuxNote: "There is no Linux version yet.",
+    linuxButton: "Download for Linux",
+    requirementsTitle: "What you need",
+    requirements: [
+      "git 2.40 or later",
+      "Claude Code 2.1.241 or later, signed in",
+      "Optional: the GitHub CLI (gh), to create the pull request and clean up merged branches",
+    ],
+    releasesLink: "See versions and notes",
+  },
+];
+
+const appLanguageNote = "The app is in Spanish for now.";
+
+// Astro escapes apostrophes in text
+const plain = (html: string) => text(html).replace(/&#39;/g, "'");
+
+function downloadSection(html: string) {
+  const found = html.match(
+    /<section(?=[^>]*\sid="download")[^>]*>[\s\S]*?<\/section>/,
+  );
+  expect(found, "the download section is missing").not.toBeNull();
+  return found![0];
+}
+
+const anchors = (html: string) =>
+  (html.match(/<a(?=[\s>])[^>]*>[\s\S]*?<\/a>/g) ?? []).map((link) => {
+    const tag = tags(link, "a")[0];
+    return { tag, href: attr(tag, "href"), label: plain(link) };
+  });
+
+async function renderWithDownload(
+  system: "windows" | "linux",
+  value: { available: boolean; url?: string; size?: string },
+  lang: string,
+) {
+  const original = downloads[system];
+  downloads[system] = value as typeof original;
+  try {
+    return await renderHome(lang);
+  } finally {
+    downloads[system] = original;
+  }
+}
+
+describe("downloads config", () => {
+  it("points to the releases page", () => {
+    expect(releasesUrl).toBe(releases);
+  });
+
+  it("offers Windows with its size and not Linux yet", () => {
+    expect(downloads).toStrictEqual({
+      windows: { available: true, url: windowsUrl, size: "123 MB" },
+      linux: { available: false },
+    });
+  });
+
+  it("types both systems explicitly, so Linux can be enabled in one line", () => {
+    const source = readText("src/config/downloads.ts");
+
+    expect(source).toMatch(
+      /downloads\s*:\s*Record<\s*"windows"\s*\|\s*"linux"\s*,\s*Download\s*>/,
+    );
+    expect(source).not.toContain("as const");
+  });
+
+  it("is the only file that knows where the installers are", () => {
+    const files = readdirSync(filePath("src"), {
+      recursive: true,
+      encoding: "utf8",
+    })
+      .map((file) => file.replaceAll("\\", "/"))
+      .filter((file) => /\.(astro|ts|mjs|json)$/.test(file))
+      .filter((file) =>
+        /axial-releases|Axial-Setup/.test(readText(`src/${file}`)),
+      );
+
+    expect(files).toEqual(["config/downloads.ts"]);
+  });
+});
+
+describe.each(downloadPages)("download section in $lang", (page) => {
+  const section = async () => downloadSection(await renderHome(page.lang));
+
+  it("is the last section of the home page", async () => {
+    const main = element(await renderHome(page.lang), "main");
+
+    expect(attr(tags(main, "section").at(-1) ?? "", "id")).toBe("download");
+  });
+
+  it("has its title and both systems, without style attributes", async () => {
+    const html = await section();
+    const titles = (html.match(/<h3[\s>][\s\S]*?<\/h3>/g) ?? []).map(plain);
+
+    expect((html.match(/<h2[\s>][\s\S]*?<\/h2>/g) ?? []).map(plain)).toEqual([
+      page.title,
+    ]);
+    expect(titles).toEqual(expect.arrayContaining(["Windows", "Linux"]));
+    expect(html).not.toMatch(/\sstyle=|define:vars/);
+  });
+
+  it("links the Windows button to the installer", async () => {
+    const link = anchors(await section()).find(
+      ({ label }) => label === page.windowsButton,
+    );
+
+    expect(link, "Windows button is missing").toBeDefined();
+    expect(link!.href).toBe(windowsUrl);
+  });
+
+  it("takes the Windows link from the config", async () => {
+    const url = "https://example.test/other-installer.exe";
+    const html = await renderWithDownload(
+      "windows",
+      { available: true, url },
+      page.lang,
+    );
+    const link = anchors(downloadSection(html)).find(
+      ({ label }) => label === page.windowsButton,
+    );
+
+    expect(link?.href).toBe(url);
+  });
+
+  it("shows the Windows version with the size from the config", async () => {
+    expect(plain(await section())).toContain(
+      `${page.windowsVersion} · 123 MB`,
+    );
+
+    const resized = await renderWithDownload(
+      "windows",
+      { available: true, url: windowsUrl, size: "456 MB" },
+      page.lang,
+    );
+    expect(plain(downloadSection(resized))).toContain(
+      `${page.windowsVersion} · 456 MB`,
+    );
+  });
+
+  it("shows no separator without a size", async () => {
+    const html = await renderWithDownload(
+      "windows",
+      { available: true, url: windowsUrl },
+      page.lang,
+    );
+    const content = plain(downloadSection(html));
+
+    expect(content).toContain(page.windowsVersion);
+    expect(content).not.toContain("·");
+    expect(content).not.toContain("undefined");
+  });
+
+  it("warns that the installer is not signed", async () => {
+    expect(plain(await section())).toContain(page.windowsNote);
+  });
+
+  it("announces Linux as coming soon, without a link or a button", async () => {
+    const html = await section();
+
+    expect(plain(html)).toContain(page.comingSoon);
+    expect(plain(html)).toContain(page.linuxNote);
+    expect(anchors(html).map(({ label }) => label)).not.toContain(
+      page.linuxButton,
+    );
+    expect(
+      anchors(html).filter(({ href }) => /linux|appimage|\.deb/i.test(href!)),
+    ).toEqual([]);
+    expect(html).not.toMatch(/<button[\s>]|\s(aria-)?disabled[\s=>]/);
+  });
+
+  it("shows the Linux button once the config enables it", async () => {
+    const url = "https://example.test/axial.AppImage";
+    const html = await renderWithDownload(
+      "linux",
+      { available: true, url },
+      page.lang,
+    );
+    const found = downloadSection(html);
+    const link = anchors(found).find(
+      ({ label }) => label === page.linuxButton,
+    );
+
+    expect(link?.href).toBe(url);
+    expect(plain(found)).not.toContain(page.comingSoon);
+    expect(plain(found)).not.toContain(page.linuxNote);
+  });
+
+  it("lists the requirements, without empty items", async () => {
+    const html = await section();
+    const content = plain(html);
+    const items = html.match(/<(li|p)[\s>][\s\S]*?<\/\1>/g) ?? [];
+
+    for (const expected of [page.requirementsTitle, ...page.requirements]) {
+      expect(content).toContain(expected);
+    }
+    expect(items.map(plain)).not.toContain("");
+  });
+
+  it("says the app is in Spanish only in English", async () => {
+    const content = plain(await section());
+
+    expect(content.includes(appLanguageNote)).toBe(page.lang === "en");
+  });
+
+  it("links to the releases below the requirements", async () => {
+    const html = await section();
+    const link = anchors(html).find(({ href }) => href === releases);
+
+    expect(link?.label).toBe(page.releasesLink);
+    expect(plain(html).indexOf(page.releasesLink)).toBeGreaterThan(
+      plain(html).indexOf(page.requirements.at(-1)!),
+    );
+  });
+
+  it("links to the releases from the footer", async () => {
+    const footer = element(await renderHome(page.lang), "footer");
+
+    expect(anchors(footer).map(({ href }) => href)).toContain(releases);
+  });
+});
+
+describe.each(downloadPages)("menu in $lang", (page) => {
+  const anchor = `/${page.lang}/#download`;
+  const header = async () => element(await renderHome(page.lang), "header");
+
+  it("has a collapsed menu that links to the download section", async () => {
+    const menu = element(await header(), "details");
+
+    expect(tags(menu, "details")[0]).not.toMatch(/\sopen[\s=>]/);
+    expect(plain(element(menu, "summary"))).toBe(page.menu);
+    expect(
+      anchors(menu).map(({ href, label }) => ({ href, label })),
+    ).toEqual([{ href: anchor, label: page.nav }]);
+  });
+
+  it("also links to it once outside the menu, for wide screens", async () => {
+    const html = (await header()).replace(/<details[\s\S]*?<\/details>/g, "");
+    const inPage = anchors(html).filter(({ href }) => href?.includes("#"));
+
+    expect(inPage.map(({ href, label }) => ({ href, label }))).toEqual([
+      { href: anchor, label: page.nav },
+    ]);
+  });
+
+  it("names its navigation", async () => {
+    const navs = tags(await header(), "nav");
+
+    expect(navs.map((tag) => attr(tag, "aria-label"))).toContain(page.navLabel);
+    for (const tag of navs) {
+      expect(tag).toMatch(/\saria-label(ledby)?="[^"]+"/);
+    }
+  });
+
+  it("links to the home sections from the not-found page", async () => {
+    const notFound = page.lang === "es" ? "no-encontrado" : "not-found";
+    const html = await render(LocalizedNotFound, `/${page.lang}/${notFound}/`, {
+      lang: page.lang,
+      notFound,
+    });
+    const menu = element(element(html, "header"), "details");
+
+    expect(anchors(menu).map(({ href }) => href)).toContain(anchor);
   });
 });

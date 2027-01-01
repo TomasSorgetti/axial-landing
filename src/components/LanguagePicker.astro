@@ -14,14 +14,15 @@ const t = useTranslations(lang);
 <div class="relative inline-block text-left" id="language-picker">
   <button
     type="button"
-    class="inline-flex min-h-11 cursor-pointer items-center justify-between w-full rounded-xl border border-line-strong px-4 bg-panel text-sm font-semibold text-light hover:bg-raised transition-colors duration-200 motion-reduce:transition-none"
+    class="inline-flex min-h-11 cursor-pointer items-center justify-between w-full rounded-xl border border-line-strong px-3 min-[361px]:px-4 bg-panel text-sm font-semibold text-light hover:bg-raised transition-colors duration-200 motion-reduce:transition-none"
     id="lang-button"
     aria-label={t("language.picker")}
     aria-expanded="false"
     aria-haspopup="true"
   >
     <div class="flex items-center gap-2">
-      <span class="flex h-2 w-2 rounded-full bg-progress"></span>
+      <span class="flex h-2 w-2 rounded-full bg-progress max-[361px]:hidden"
+      ></span>
       <span>{currentLanguageLabel}</span>
     </div>
     <svg
