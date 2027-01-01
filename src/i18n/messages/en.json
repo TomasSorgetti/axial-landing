@@ -16,6 +16,10 @@
     "menu": "Menu",
     "label": "Main"
   },
+  "video": {
+    "title": "Watch a task from start to finish.",
+    "label": "App video"
+  },
   "download": {
     "title": "Download Axial",
     "comingSoon": "Coming soon",

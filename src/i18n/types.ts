@@ -16,6 +16,10 @@ export interface Messages {
     menu: string;
     label: string;
   };
+  video: {
+    title: string;
+    label: string;
+  };
   download: {
     title: string;
     comingSoon: string;

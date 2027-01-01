@@ -16,6 +16,10 @@
     "menu": "Menú",
     "label": "Principal"
   },
+  "video": {
+    "title": "Mirá una tarea de principio a fin.",
+    "label": "Video de la app"
+  },
   "download": {
     "title": "Descargá Axial",
     "comingSoon": "Próximamente",

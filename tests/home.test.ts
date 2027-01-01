@@ -1,4 +1,5 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { downloads, releasesUrl } from "../src/config/downloads";
 import { ui } from "../src/i18n/ui";
@@ -583,5 +584,203 @@ describe.each(downloadPages)("menu in $lang", (page) => {
     const menu = element(element(html, "header"), "details");
 
     expect(anchors(menu).map(({ href }) => href)).toContain(anchor);
+  });
+});
+
+const videoPages = [
+  {
+    lang: "es",
+    other: "en",
+    title: "Mirá una tarea de principio a fin.",
+    label: "Video de la app",
+  },
+  {
+    lang: "en",
+    other: "es",
+    title: "Watch a task from start to finish.",
+    label: "App video",
+  },
+];
+
+function videoSection(html: string) {
+  const found = html.match(
+    /<section(?=[^>]*\sid="video")[^>]*>[\s\S]*?<\/section>/,
+  );
+  expect(found, "the video section is missing").not.toBeNull();
+  return found![0];
+}
+
+async function demoVideo(lang: string) {
+  const videos = parse(videoSection(await renderHome(lang))).querySelectorAll(
+    "video",
+  );
+  expect(videos, "the section needs exactly one video").toHaveLength(1);
+  return videos[0];
+}
+
+const posterFile = (url: string) => {
+  const file = decodeURIComponent(url).match(/src\/assets\/[^?&]+\.webp/)?.[0];
+  expect(file, `${url} is not a WebP from src/assets`).toBeDefined();
+  return file!;
+};
+
+describe.each(videoPages)("demo video in $lang", (page) => {
+  const section = async () => videoSection(await renderHome(page.lang));
+
+  it("comes right below the hero", async () => {
+    const main = element(await renderHome(page.lang), "main");
+    const sections = parse(main).querySelectorAll("section");
+
+    expect(sections[0].querySelector("h1")).not.toBeNull();
+    expect(sections.slice(1).map((found) => found.getAttribute("id"))).toEqual([
+      "video",
+      "download",
+    ]);
+  });
+
+  it("has its title and an accessible name", async () => {
+    const titles = parse(await section())
+      .querySelectorAll("h2")
+      .map((title) => title.textContent.trim());
+
+    expect(titles).toEqual([page.title]);
+    expect((await demoVideo(page.lang)).getAttribute("aria-label")).toBe(
+      page.label,
+    );
+  });
+
+  it("is a native player that does not start by itself", async () => {
+    const video = await demoVideo(page.lang);
+
+    expect(video.hasAttribute("controls")).toBe(true);
+    expect(video.hasAttribute("playsinline")).toBe(true);
+    expect(video.hasAttribute("autoplay")).toBe(false);
+    expect(video.getAttribute("width")).toBe("1920");
+    expect(video.getAttribute("height")).toBe("1080");
+    expect(await renderHome(page.lang)).not.toMatch(/<[^>]*\sautoplay[\s=/>]/i);
+  });
+
+  it("plays the MP4 of its language, imported from src/assets", async () => {
+    const sources = (await demoVideo(page.lang)).querySelectorAll("source");
+
+    // The MP4 files are added by hand, so there may be no source yet
+    expect(sources.length).toBeLessThanOrEqual(1);
+    for (const source of sources) {
+      expect(source.getAttribute("type")).toBe("video/mp4");
+      expect(source.getAttribute("src")).toMatch(
+        new RegExp(`^/(?!/).*src/assets/axial-demo-${page.lang}\\.mp4`),
+      );
+    }
+    expect(await renderHome(page.lang)).not.toContain(
+      `axial-demo-${page.other}`,
+    );
+  });
+
+  it("keeps the MP4 unmodified in src/assets", () => {
+    const name = `axial-demo-${page.lang}.mp4`;
+    const copy = filePath(`src/assets/${name}`);
+    if (!existsSync(copy)) return;
+
+    const content = readFileSync(copy);
+    expect(content.subarray(4, 8).toString("latin1")).toBe("ftyp");
+
+    // design/ is untracked, so the original is not in every copy
+    const original = filePath(`design/${name}`);
+    if (existsSync(original)) {
+      expect(content.equals(readFileSync(original))).toBe(true);
+    }
+  });
+
+  it("shows a light WebP frame before playing", async () => {
+    const video = await demoVideo(page.lang);
+    const poster = video.getAttribute("poster");
+
+    // Without a poster, the browser needs the metadata to show the first frame
+    if (poster === null) {
+      expect(video.getAttribute("preload")).toBe("metadata");
+      return;
+    }
+
+    expect(video.getAttribute("preload")).toBe("none");
+    const content = readFileSync(filePath(posterFile(poster)));
+    const { format, width, height } = await sharp(content).metadata();
+    const { channels } = await sharp(content).stats();
+
+    expect(format).toBe("webp");
+    expect(width).toBeGreaterThanOrEqual(1200);
+    expect(width).toBeLessThanOrEqual(1360);
+    expect(width! / height!).toBeCloseTo(16 / 9, 1);
+    expect(content.length).toBeLessThan(100 * 1024);
+    // A black or empty frame has almost no contrast
+    expect(Math.max(...channels.map(({ stdev }) => stdev))).toBeGreaterThan(5);
+  });
+
+  it("frames the video across the container, without style attributes", async () => {
+    const video = await demoVideo(page.lang);
+    const classNames = (node: typeof video) =>
+      (node.getAttribute("class") ?? "").split(/\s+/).filter(Boolean);
+    const frame = [video, ...video.ancestors]
+      .filter((node) => !["section", "#root"].includes(node.name))
+      .flatMap(classNames)
+      .join(" ");
+    const token = readText("src/styles/global.css").match(
+      /--color-([\w-]+):\s*#090a11\b/i,
+    )?.[1];
+
+    expect(classNames(video)).toContain("w-full");
+    for (const rule of [
+      /(?<![\w-])aspect-(video|16\/9|\[16\/9\])(?![\w-])/,
+      /(?<![\w:-])border(-\[1px\])?(?![\w-])/,
+      /(?<![\w-])border-line-strong(?![\w-])/,
+      /(?<![\w-])rounded-\[(18px|1\.125rem)\]/,
+      /(?<![\w-])overflow-hidden(?![\w-])/,
+      new RegExp(
+        `(?<![\\w-])bg-(\\[#090a11\\]${token ? `|${token}(?![\\w-])` : ""})`,
+        "i",
+      ),
+    ]) {
+      expect(frame).toMatch(rule);
+    }
+    expect(await section()).not.toMatch(/\sstyle=|define:vars/);
+  });
+
+  it("has 72px of top padding on desktop, unlike the download section", async () => {
+    const html = await renderHome(page.lang);
+    const padding = (found: string) =>
+      classes(tags(found, "section")[0]).filter((name) =>
+        /(^|:)!?pt-/.test(name),
+      );
+    const video = padding(videoSection(html));
+
+    expect(video).toHaveLength(2);
+    expect(video).toContain("pt-22");
+    expect(video.join(" ")).toMatch(
+      /min-\[641px\]:pt-(18|\[72px\]|\[4\.5rem\])(?![\w.])/,
+    );
+    expect(padding(downloadSection(html))).toEqual([
+      "pt-22",
+      "min-[641px]:pt-36",
+    ]);
+  });
+
+  it("has no fake start screen or in preparation label", async () => {
+    const html = await renderHome(page.lang);
+    videoSection(html);
+
+    expect(plain(html)).not.toMatch(/En preparación|In the works/i);
+    expect(videoSection(html)).not.toMatch(/<button[\s>]/);
+  });
+});
+
+describe("demo video posters", () => {
+  it("has its own poster in each language, or none in both", async () => {
+    const [es, en] = [await demoVideo("es"), await demoVideo("en")].map(
+      (video) => video.getAttribute("poster"),
+    );
+
+    expect(es === null).toBe(en === null);
+    if (es !== null && en !== null) {
+      expect(posterFile(es)).not.toBe(posterFile(en));
+    }
   });
 });

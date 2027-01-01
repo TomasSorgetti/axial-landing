@@ -2,14 +2,18 @@
 interface Props {
   id: string;
   title: string;
+  compact?: boolean;
 }
 
-const { id, title } = Astro.props;
+const { id, title, compact } = Astro.props;
 ---
 
 <section
   id={id}
-  class="mx-auto flex w-full max-w-324 scroll-mt-18 flex-col gap-14 px-6 pt-22 min-[641px]:px-18 min-[641px]:pt-36"
+  class:list={[
+    "mx-auto flex w-full max-w-324 scroll-mt-18 flex-col gap-14 px-6 pt-22 min-[641px]:px-18",
+    compact ? "min-[641px]:pt-18" : "min-[641px]:pt-36",
+  ]}
 >
   <h2
     class="max-w-190 text-[32px] leading-[1.1] font-light tracking-[-0.035em] text-balance min-[641px]:text-5xl"
