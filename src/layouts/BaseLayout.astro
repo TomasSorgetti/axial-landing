@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 import {
   getLangFromUrl,
   getPathInLang,
@@ -29,7 +30,11 @@ const pathname = Astro.url.pathname;
 
 const { site } = Astro;
 const canonicalURL = site && new URL(pathname, site);
-const imageURL = site && image ? new URL(image, site) : undefined;
+// Skipped while the file is not in public/, so the tags never point to a 404
+const imageURL =
+  site && image && existsSync(`public${image}`)
+    ? new URL(image, site)
+    : undefined;
 
 const alternates = site
   ? locales.map((code) => ({
@@ -110,7 +115,7 @@ const alternates = site
     }
   </head>
   <body
-    class="min-h-screen bg-gray-50 flex flex-col font-system text-gray-900 antialiased"
+    class="min-h-screen bg-night flex flex-col font-sans text-light antialiased"
   >
     <Navbar />
 

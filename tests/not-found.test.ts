@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import NotFound from "../src/pages/404.astro";
 import LocalizedNotFound from "../src/pages/[lang]/[notFound].astro";
+import { classes, element, render, tags, text } from "./helpers";
 
 describe("404 page", () => {
   it("only shows the notice for visitors without JavaScript", async () => {
@@ -11,6 +12,15 @@ describe("404 page", () => {
     expect(html).toContain("Page not found.");
     expect(html).toMatch(/href="\/en\/"/);
     expect(html).not.toContain("Página no encontrada");
+  });
+
+  it("has the Axial title and colors", async () => {
+    const html = await render(NotFound);
+    const body = classes(tags(html, "body")[0]);
+
+    expect(text(element(html, "title"))).toBe("404 | Axial");
+    expect(body).toEqual(expect.arrayContaining(["bg-night", "text-light"]));
+    expect(html).not.toMatch(/-(gray|indigo)-\d/);
   });
 });
 
@@ -60,5 +70,16 @@ describe("localized not-found page", () => {
     });
 
     expect(html).toContain(`href="${other}"`);
+  });
+
+  it.each([
+    ["/es/no-encontrado/", "Axial | Página no encontrada"],
+    ["/en/not-found/", "Axial | Page not found"],
+  ])("titles %s with Axial", async (path, title) => {
+    const [, lang, notFound] = path.split("/");
+    const html = await render(LocalizedNotFound, path, { lang, notFound });
+
+    expect(text(element(html, "title"))).toBe(title);
+    expect(element(html, "main")).not.toMatch(/-(gray|indigo)-\d/);
   });
 });

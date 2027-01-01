@@ -1,10 +1,10 @@
 {
   "site": {
-    "name": "Astro Lang",
-    "description": "Internationalization of websites with Astro."
+    "name": "Axial",
+    "description": "Desktop app that takes AI agents through tests, checks and review. You approve, and the commit goes out under your name."
   },
   "organization": {
-    "name": "Astro Lang"
+    "name": "Axial"
   },
   "llms": {
     "languages": "Available languages",
@@ -12,21 +12,241 @@
   },
   "nav": {
     "home": "Home",
-    "about": "About",
-    "blog": "Blog",
-    "services": "Services",
-    "contact": "Contact"
+    "flow": "How it works",
+    "quality": "Quality",
+    "modes": "Modes",
+    "faq": "FAQ",
+    "download": "Download",
+    "menu": "Menu",
+    "label": "Main"
+  },
+  "video": {
+    "title": "Watch a task from start to finish.",
+    "label": "App video"
+  },
+  "flow": {
+    "title": "Seven stages you don't have to steer.",
+    "description": "The Axial flow: three lines leave Request, cross Plan, Code and Checks, join at Review and carry on as one through Commit and Pull request.",
+    "request": {
+      "name": "Request",
+      "who": "You and the agent",
+      "text": "Say what you want to change. Axial sizes it up, rates the risk and asks only what affects the result."
+    },
+    "plan": {
+      "name": "Plan",
+      "who": "The agent",
+      "text": "A large change is split into commits. A small one goes straight to code."
+    },
+    "code": {
+      "name": "Code",
+      "who": "The agent",
+      "text": "The agent writes in a separate copy, so your folder stays free for your own work."
+    },
+    "checks": {
+      "name": "Checks",
+      "who": "Axial, no AI",
+      "text": "Your project's own commands run: types, lint, tests and build."
+    },
+    "review": {
+      "name": "Review",
+      "who": "You",
+      "text": "You see what could break first, explained."
+    },
+    "commit": {
+      "name": "Commit",
+      "who": "Axial, no AI",
+      "text": "The message is already written to your conventions."
+    },
+    "pullRequest": {
+      "name": "Pull request",
+      "who": "You",
+      "text": "It stays open. The merge is yours."
+    },
+    "smallChange": "small change, no plan",
+    "fixOnRed": "on red, it gets fixed",
+    "askChanges": "you ask for changes",
+    "backOnRed": "On red, it goes back to Code.",
+    "backOnChanges": "If you ask for changes, it goes back to Code.",
+    "closing": "The program decides the step. The model does the work."
+  },
+  "quality": {
+    "title": "Quality doesn't depend on the agent remembering.",
+    "tests": {
+      "title": "Tests first.",
+      "text": "When a change touches logic and your project has tests, they are written before the code. They must fail first, then pass."
+    },
+    "checks": {
+      "title": "Nothing moves on red.",
+      "text": "Axial runs the checks and hands back only what failed. If the agent can't fix it, Axial stops and tells you."
+    },
+    "agent": {
+      "title": "A second agent reviews.",
+      "text": "For medium or high risk, a fresh session reads the change against a security list based on OWASP."
+    },
+    "commit": {
+      "title": "What you reviewed is what gets committed.",
+      "text": "If a single byte changes after the review, it is reviewed again."
+    },
+    "before": "Before the code",
+    "after": "After the code",
+    "testName": "rejects an expired coupon",
+    "fails": "Fails",
+    "passes": "Passes",
+    "types": "Types",
+    "backToAgent": "Fails, back to the agent",
+    "waiting": "Waiting",
+    "risk": "Medium risk",
+    "finding": "A coupon can expire while the purchase is being paid.",
+    "reviewed": "Reviewed",
+    "committed": "In the commit",
+    "same": "Same content"
+  },
+  "review": {
+    "title": "Start with what could break something.",
+    "screen": "Coupons with an expiry date",
+    "doneTitle": "What was done",
+    "done": "The API now rejects expired coupons. They still work on the expiry date itself. One test was added for each rule.",
+    "changesTitle": "What changes",
+    "changes": "A domain rule: an expired coupon no longer applies.",
+    "breaksTitle": "What it could break",
+    "breaks": "Purchases with a coupon that expires during payment.",
+    "rest": "The rest: 1 test file",
+    "show": "Show",
+    "commit": "Commit 1 of 2",
+    "message": "Message, in your conventions",
+    "create": "Create commit",
+    "request": "Request changes",
+    "caption": "Translated recreation of the review screen with a sample project. The app itself is in Spanish for now.",
+    "notes": {
+      "order": "Files are sorted by risk: high, medium and low.",
+      "files": "Each one says what changes and what it could break.",
+      "folded": "The rest is folded, never hidden."
+    }
+  },
+  "modes": {
+    "title": "Choose how much you approve.",
+    "step": "Step",
+    "approval": "With approval",
+    "automatic": "Automatic",
+    "plan": {
+      "name": "Plan",
+      "approval": "You approve it for medium and large changes",
+      "automatic": "Continues on its own"
+    },
+    "checks": {
+      "name": "Checks",
+      "approval": "Required",
+      "automatic": "Required"
+    },
+    "commit": {
+      "name": "Commit",
+      "approval": "You review and confirm each one",
+      "automatic": "Created for you"
+    },
+    "pullRequest": {
+      "name": "Pull request",
+      "approval": "You open it with one click",
+      "automatic": "Left open"
+    },
+    "merge": {
+      "name": "Merge",
+      "approval": "Yours",
+      "automatic": "Yours"
+    },
+    "note": "Automatic mode stops if checks stay red, a decision is yours to make or a serious problem turns up. It also stops for migrations, permissions or data deletion, unless you turn that off for the project."
+  },
+  "privacy": {
+    "title": "Your machine, your account, your rules.",
+    "server": {
+      "title": "No Axial server, no telemetry.",
+      "text": "Project history and memory are stored on your PC."
+    },
+    "session": {
+      "title": "Your Claude Code session.",
+      "text": "Axial uses the one you already have. It never sees or stores your credentials."
+    },
+    "rules": {
+      "title": "Your rules, as they are.",
+      "text": "It reads the instructions and conventions already in your repo."
+    },
+    "authorship": {
+      "title": "Your name on every commit.",
+      "text": "With your git user and no mention of AI."
+    }
+  },
+  "faq": {
+    "title": "Questions",
+    "account": {
+      "title": "Do I need an Axial account?",
+      "text": "No. You use your own Claude Code session."
+    },
+    "code": {
+      "title": "Does my code leave my PC?",
+      "text": "Axial has no server. Claude Code sends Anthropic what it needs to work, just as it does on its own. The agent can also look up library docs in Context7, which you can turn off per project."
+    },
+    "plan": {
+      "title": "Does it use my Claude plan?",
+      "text": "Yes. Each stage uses a model suited to the task, and you can set a reserve Axial won't spend. Checks and git use no AI."
+    },
+    "branch": {
+      "title": "Can it touch my main branch?",
+      "text": "It never merges. It works on one branch per task and never force-pushes."
+    },
+    "tests": {
+      "title": "Does it work if my project has no tests?",
+      "text": "Yes, with whatever checks you have. It notes why no tests were written."
+    },
+    "editor": {
+      "title": "Does it replace my editor?",
+      "text": "No. Keep using your folder and editor while Axial works in its own copy."
+    }
+  },
+  "download": {
+    "title": "Download Axial",
+    "comingSoon": "Coming soon",
+    "releases": "See versions and notes",
+    "windows": {
+      "version": "Windows 10 or 11",
+      "button": "Download for Windows",
+      "note": "Installs for your user only, no administrator rights needed. It isn't signed yet, so Windows will warn about an unknown publisher. Only download it from here."
+    },
+    "linux": {
+      "button": "Download for Linux",
+      "note": "There is no Linux version yet."
+    },
+    "requirements": {
+      "title": "What you need",
+      "git": "git 2.40 or later",
+      "claude": "Claude Code 2.1.241 or later, signed in",
+      "gh": "Optional: the GitHub CLI (gh), to create the pull request and clean up merged branches",
+      "appLanguage": "The app is in Spanish for now."
+    }
   },
   "footer": {
+    "disclaimer": "Axial is an independent project. It is not affiliated with or endorsed by Anthropic.",
     "rights": "All rights reserved."
   },
   "home": {
-    "title": "Multilingual websites with Astro",
-    "description": "An example website internationalized with Astro: pages in English and Spanish, each with its own URL, and a language switcher."
+    "title": "Axial: from request to commit, tested and reviewed",
+    "description": "Desktop app that takes AI agents through tests, checks and review. You approve, and the commit goes out under your name."
   },
   "hero": {
-    "title": "Internationalization of websites with Astro",
-    "subtitle": "Internationalization of websites with Astro."
+    "title": "From request to commit, in a straight line.",
+    "subtitle": "Axial takes AI agents through tests, checks and review, following your rules. You see what matters, and the commit goes out under your name.",
+    "browse": "See downloads",
+    "flow": "See how it works",
+    "linuxSoon": "Linux: coming soon.",
+    "requirements": "You need git and Claude Code.",
+    "mac": "There is no macOS version yet.",
+    "mobile": "Axial runs on a computer. Open this page on yours to download it.",
+    "alt": "Scattered threads that line up across five stages and come out as one",
+    "stages": {
+      "plan": "plan",
+      "code": "code",
+      "tests": "tests",
+      "review": "review",
+      "commit": "commit"
+    }
   },
   "language": {
     "picker": "Switch language"

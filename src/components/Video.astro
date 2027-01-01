@@ -1,0 +1,29 @@
+---
+import Section from "./Section.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// A glob, unlike an import, does not break the build while a file is missing
+const videos = import.meta.glob<string>("../assets/axial-demo-*.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const video = videos[`../assets/axial-demo-${lang}.mp4`];
+---
+
+<Section id="video" title={t("video.title")} compact>
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    width="1920"
+    height="1080"
+    aria-label={t("video.label")}
+    class="aspect-video w-full overflow-hidden rounded-[18px] border border-line-strong bg-[#090A11]"
+  >
+    {video && <source src={video} type="video/mp4" />}
+  </video>
+</Section>

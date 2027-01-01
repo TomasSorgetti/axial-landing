@@ -8,7 +8,7 @@ export const languages = {
 };
 
 export const ogLocales: Record<keyof typeof languages, string> = {
-  es: "es_ES",
+  es: "es_AR",
   en: "en_US",
 };
 

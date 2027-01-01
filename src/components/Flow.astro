@@ -1,0 +1,314 @@
+---
+import Section from "./Section.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Horizontal graphic: the lines run past the 1296px viewBox on purpose
+const top =
+  "M-150.0 50.0C-69.3 74.4 -28.9 95.8 51.8 111.0C125.9 125.0 162.9 116.6 237.0 123.0C311.0 129.4 348.1 133.8 422.1 143.0C496.2 152.2 533.2 154.6 607.3 169.0C681.3 183.4 718.4 215.0 792.4 215.0";
+const bottom =
+  "M-150.0 380.0C-69.3 355.6 -28.9 334.2 51.8 319.0C125.9 305.0 162.9 313.4 237.0 307.0C311.0 300.6 348.1 296.2 422.1 287.0C496.2 277.8 533.2 275.4 607.3 261.0C681.3 246.6 718.4 215.0 792.4 215.0";
+const middle = "M-150 215H1500";
+const horizontalLines = [top, bottom, middle];
+
+const verticalLines = [
+  "M1.0 0.0C1.4 16.0 1.8 24.0 2.0 40.0C3.0 104.0 2.8 136.0 4.0 200.0C5.2 264.0 5.6 296.0 8.0 360.0C10.4 424.0 10.4 456.0 16.0 520.0C21.6 584.0 36.0 616.0 36.0 680.0",
+  "M71.0 0.0C70.6 16.0 70.2 24.0 70.0 40.0C69.0 104.0 69.2 136.0 68.0 200.0C66.8 264.0 66.4 296.0 64.0 360.0C61.6 424.0 61.6 456.0 56.0 520.0C50.4 584.0 36.0 616.0 36.0 680.0",
+  "M36 0V1000",
+];
+
+// Halos first, so that every line is drawn over them
+const strokes = [
+  { width: "16", opacity: "0.13" },
+  { width: "4", opacity: "1" },
+];
+
+const detours = [
+  {
+    color: "stroke-[#C9CCE0]",
+    line: "M52 92V48Q52 34 66 34H398Q412 34 412 48V89",
+    head: "M407 84L412 92L417 84",
+  },
+  {
+    color: "stroke-caution",
+    line: "M792 92V48Q792 34 778 34H446Q432 34 432 48V89",
+    head: "M427 84L432 92L437 84",
+  },
+  {
+    color: "stroke-danger",
+    line: "M607 338V386Q607 400 593 400H436Q422 400 422 386V341",
+    head: "M417 346L422 338L427 346",
+  },
+];
+
+const labels = [
+  {
+    text: t("flow.smallChange"),
+    position: "top-2 left-[18.2857%] text-[#C9CCE0]",
+  },
+  {
+    text: t("flow.fixOnRed"),
+    position: "top-[414px] left-[39.7143%] text-danger",
+  },
+  {
+    text: t("flow.askChanges"),
+    position: "top-2 left-[46.8571%] text-caution",
+  },
+];
+
+const stages = [
+  {
+    key: "request",
+    panel: "border-progress bg-progress/8",
+    disc: "border-progress",
+    icon: "M4.5 5.5h15v10h-8.5l-4 3.5v-3.5h-2.500z",
+  },
+  {
+    key: "plan",
+    panel: "border-[#8E7FF7] bg-[#8E7FF7]/8",
+    disc: "border-[#8E7FF7]",
+    icon: "M9 6.500h10M9 12h10M9 17.500h10M5 6.500h.01M5 12h.01M5 17.500h.01",
+  },
+  {
+    key: "code",
+    panel: "border-[#8293EF] bg-[#8293EF]/8",
+    disc: "border-[#8293EF]",
+    icon: "M8.500 7.500 4 12l4.500 4.500M15.500 7.500 20 12l-4.500 4.500",
+  },
+  {
+    key: "checks",
+    panel: "border-[#75A7E8] bg-[#75A7E8]/8",
+    disc: "border-[#75A7E8]",
+    icon: "M4 7l1.500 1.500L8 5.500M4 15l1.500 1.500 2.500-3M12 7h8M12 15.500h8",
+    back: "flow.backOnRed",
+    backColor: "text-danger",
+  },
+  {
+    key: "review",
+    panel: "border-[#68BBE0] bg-[#68BBE0]/8",
+    disc: "border-[#68BBE0]",
+    icon: "M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z",
+    back: "flow.backOnChanges",
+    backColor: "text-caution",
+  },
+  {
+    key: "commit",
+    panel: "border-[#5CCFD8] bg-[#5CCFD8]/8",
+    disc: "border-[#5CCFD8]",
+    icon: "M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM2.500 12h6M15.500 12h6",
+  },
+  {
+    key: "pullRequest",
+    panel: "border-verified bg-verified/8",
+    disc: "border-verified",
+    icon: "M7 8.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 19.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 14.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 8.500v7M7 8.500c0 3 3 4 8 4",
+  },
+] as const;
+---
+
+<div class="overflow-hidden">
+  <Section id="flow" title={t("flow.title")}>
+    <div class="relative">
+      <svg
+        role="img"
+        aria-label={t("flow.description")}
+        viewBox="0 0 1296 440"
+        preserveAspectRatio="none"
+        class="absolute top-0 left-0 h-110 w-full overflow-visible max-[1100px]:hidden"
+      >
+        <defs>
+          <linearGradient
+            id="flow-line"
+            gradientUnits="userSpaceOnUse"
+            x1="-150"
+            y1="0"
+            x2="1296"
+            y2="0"
+          >
+            <stop offset="0" stop-color="#9B6BFF" stop-opacity="0"></stop>
+            <stop offset="0.16" stop-color="#9B6BFF"></stop>
+            <stop offset="0.82" stop-color="#4FE3D0"></stop>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#flow-line)" stroke-linecap="round">
+          {
+            strokes.map(({ width, opacity }) =>
+              horizontalLines.map((d) => (
+                <path
+                  d={d}
+                  stroke-width={width}
+                  stroke-opacity={opacity}
+                  vector-effect="non-scaling-stroke"
+                />
+              )),
+            )
+          }
+        </g>
+        <g
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-dasharray="44 2400"
+        >
+          <path class="flow-pulse" d={middle} stroke-dashoffset="-520"></path>
+          <path
+            class="flow-pulse flow-pulse-late"
+            d={top}
+            stroke-dashoffset="-270"></path>
+        </g>
+        <g fill="none" stroke-width="1.5">
+          {
+            detours.map(({ color, line, head }) => (
+              <>
+                <path class={color} d={line} stroke-dasharray="5 5" />
+                <path
+                  class={color}
+                  d={head}
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </>
+            ))
+          }
+        </g>
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 72 1000"
+        preserveAspectRatio="none"
+        class="absolute top-0 left-0 h-[calc(100%-60px)] w-18 min-[1100px]:hidden"
+      >
+        <defs>
+          <linearGradient
+            id="flow-line-vertical"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="1000"
+          >
+            <stop offset="0" stop-color="#9B6BFF"></stop>
+            <stop offset="0.95" stop-color="#4FE3D0"></stop>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#flow-line-vertical)" stroke-linecap="round">
+          {
+            strokes.map(({ width, opacity }) =>
+              verticalLines.map((d) => (
+                <path
+                  d={d}
+                  stroke-width={width}
+                  stroke-opacity={opacity}
+                  vector-effect="non-scaling-stroke"
+                />
+              )),
+            )
+          }
+        </g>
+      </svg>
+
+      {
+        labels.map(({ text, position }) => (
+          <span
+            aria-hidden="true"
+            class:list={[
+              "absolute -translate-x-1/2 font-mono text-[13px] leading-4 whitespace-nowrap max-[1100px]:hidden",
+              position,
+            ]}
+          >
+            {text}
+          </span>
+        ))
+      }
+
+      <ol class="relative grid grid-cols-7 max-[1100px]:grid-cols-1 max-[1100px]:gap-9">
+        {
+          stages.map((stage) => (
+            <li class="flex flex-col max-[1100px]:grid max-[1100px]:grid-cols-[72px_1fr] max-[1100px]:gap-x-6">
+              <div aria-hidden="true" class="relative h-110 max-[1100px]:h-18">
+                <span
+                  class:list={[
+                    "absolute top-[215px] left-[28%] h-55 w-22 -translate-x-1/2 -translate-y-1/2 skew-y-30 rounded-2xl border-[1.3px] max-[1100px]:hidden",
+                    stage.panel,
+                  ]}
+                />
+                <span
+                  class:list={[
+                    "absolute top-[215px] left-[28%] flex size-15 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] bg-ink max-[1100px]:top-9 max-[1100px]:left-9",
+                    stage.disc,
+                  ]}
+                >
+                  <svg viewBox="0 0 24 24" width="25" height="25">
+                    <path
+                      d={stage.icon}
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <div class="flex flex-col gap-2 pr-4.5">
+                <h3 class="text-lg leading-[1.35] font-medium">
+                  {t(`flow.${stage.key}.name`)}
+                </h3>
+                <span class="text-sm text-subtle">
+                  {t(`flow.${stage.key}.who`)}
+                </span>
+                <p class="text-[15px] leading-[1.6] text-pretty text-muted">
+                  {t(`flow.${stage.key}.text`)}
+                </p>
+                {"back" in stage && (
+                  <span
+                    class:list={[
+                      "text-sm min-[1100px]:hidden",
+                      stage.backColor,
+                    ]}
+                  >
+                    {t(stage.back)}
+                  </span>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <p class="text-[22px] leading-[1.4] tracking-[-0.015em] text-pretty">
+      {t("flow.closing")}
+    </p>
+  </Section>
+</div>
+
+<style>
+  .flow-pulse {
+    animation: flow-pulse 7s linear infinite;
+  }
+
+  /* After .flow-pulse: its shorthand resets the delay */
+  .flow-pulse-late {
+    animation-delay: -3s;
+  }
+
+  @keyframes flow-pulse {
+    from {
+      stroke-dashoffset: 44;
+    }
+    to {
+      stroke-dashoffset: -1700;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-pulse {
+      animation: none;
+    }
+  }
+</style>

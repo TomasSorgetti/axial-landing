@@ -1,0 +1,148 @@
+---
+import RiskBadge from "./RiskBadge.astro";
+import Section from "./Section.astro";
+import StatusIcon from "./StatusIcon.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const runs = [
+  {
+    state: "fail",
+    when: t("quality.before"),
+    result: t("quality.fails"),
+    color: "text-danger",
+  },
+  {
+    state: "pass",
+    when: t("quality.after"),
+    result: t("quality.passes"),
+    color: "text-verified",
+  },
+] as const;
+
+const checks = [
+  {
+    name: t("quality.types"),
+    state: "pass",
+    result: t("quality.passes"),
+    color: "text-verified",
+  },
+  {
+    name: "Lint",
+    state: "pass",
+    result: t("quality.passes"),
+    color: "text-verified",
+  },
+  {
+    name: "Tests",
+    state: "fail",
+    result: t("quality.backToAgent"),
+    color: "text-danger",
+  },
+  {
+    name: "Build",
+    state: "waiting",
+    result: t("quality.waiting"),
+    color: "text-subtle",
+  },
+] as const;
+
+const card =
+  "flex flex-col gap-6 rounded-[18px] border border-line bg-panel p-7";
+const sample = "flex min-h-44 grow flex-col justify-center";
+const row = "flex flex-wrap items-center gap-x-3 gap-y-1.5 py-[11px]";
+const heading = "text-xl leading-[1.35] font-medium tracking-[-0.01em]";
+const body = "text-base leading-[1.6] text-pretty text-muted";
+---
+
+<Section id="quality" title={t("quality.title")}>
+  <div
+    class="grid grid-cols-[repeat(auto-fit,minmax(min(425px,100%),1fr))] gap-5"
+  >
+    <article class={card}>
+      <div class:list={[sample, "divide-y divide-line"]}>
+        {
+          runs.map((run) => (
+            <div class={row}>
+              <span class="flex items-center gap-2.5">
+                <StatusIcon state={run.state} />
+                <span class="flex flex-col gap-0.5">
+                  <span class="text-sm text-subtle">{run.when}</span>
+                  <span class="font-mono text-sm">{t("quality.testName")}</span>
+                </span>
+              </span>
+              <span class:list={["ml-auto text-sm", run.color]}>
+                {run.result}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class={heading}>{t("quality.tests.title")}</h3>
+        <p class={body}>{t("quality.tests.text")}</p>
+      </div>
+    </article>
+
+    <article class={card}>
+      <div class:list={[sample, "divide-y divide-line"]}>
+        {
+          checks.map((check) => (
+            <div class={row}>
+              <span class="flex items-center gap-2.5 text-[15px]">
+                <StatusIcon state={check.state} />
+                {check.name}
+              </span>
+              <span class:list={["ml-auto text-sm", check.color]}>
+                {check.result}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class={heading}>{t("quality.checks.title")}</h3>
+        <p class={body}>{t("quality.checks.text")}</p>
+      </div>
+    </article>
+
+    <article class={card}>
+      <div class:list={[sample, "items-start gap-3.5"]}>
+        <RiskBadge>{t("quality.risk")}</RiskBadge>
+        <span class="font-mono text-sm wrap-anywhere">
+          api/src/domain/coupon/coupon.rules.ts
+        </span>
+        <span class="leading-normal">{t("quality.finding")}</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class={heading}>{t("quality.agent.title")}</h3>
+        <p class={body}>{t("quality.agent.text")}</p>
+      </div>
+    </article>
+
+    <article class={card}>
+      <div class={sample}>
+        <div class="flex flex-wrap items-center gap-x-9 gap-y-5">
+          {
+            [t("quality.reviewed"), t("quality.committed")].map((label) => (
+              <span class="flex flex-col gap-1">
+                <span class="text-sm text-subtle">{label}</span>
+                <span class="font-mono text-xl">9f2c41e</span>
+              </span>
+            ))
+          }
+          <span class="flex items-center gap-2 text-[15px] text-verified">
+            <StatusIcon state="pass" />
+            {t("quality.same")}
+          </span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class={heading}>{t("quality.commit.title")}</h3>
+        <p class={body}>{t("quality.commit.text")}</p>
+      </div>
+    </article>
+  </div>
+</Section>

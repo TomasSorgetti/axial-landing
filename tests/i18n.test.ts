@@ -10,6 +10,7 @@ import {
   useTranslations,
   type UIKeys,
 } from "../src/i18n/utils";
+import { ui } from "../src/i18n/ui";
 
 const url = (path: string) => new URL(path, "http://localhost");
 
@@ -88,6 +89,23 @@ describe("useTranslations", () => {
     const t = useTranslations("es");
     expect(t("nav.missing" as UIKeys)).toBe("nav.missing");
     expect(t("nav" as UIKeys)).toBe("nav");
+  });
+});
+
+describe("Axial messages", () => {
+  it.each(["es", "en"] as const)("names the site in %s", (lang) => {
+    const t = useTranslations(lang);
+
+    expect(t("site.name")).toBe("Axial");
+    expect(t("organization.name")).toBe("Axial");
+    expect(t("site.description")).toBe(t("home.description"));
+  });
+
+  it.each([
+    ["es", "Inicio", "Descargar"],
+    ["en", "Home", "Download"],
+  ] as const)("names the navigation links in %s", (lang, home, download) => {
+    expect(ui[lang].nav).toMatchObject({ home, download });
   });
 });
 

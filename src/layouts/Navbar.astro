@@ -1,43 +1,90 @@
 ---
 import LanguagePicker from "../components/LanguagePicker.astro";
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import Logo from "../components/Logo.astro";
+import {
+  getLangFromUrl,
+  useTranslations,
+  type UIKeys,
+} from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+// Download stays last: on wide screens it is drawn as a button
+const links: { label: UIKeys; anchor: string }[] = [
+  { label: "nav.flow", anchor: "flow" },
+  { label: "nav.quality", anchor: "quality" },
+  { label: "nav.modes", anchor: "modes" },
+  { label: "nav.faq", anchor: "faq" },
+  { label: "nav.download", anchor: "download" },
+];
 ---
 
-<header class="bg-white border-b border-gray-100 sticky top-0 z-40">
-  <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+<header class="sticky top-0 z-40 border-b border-line bg-night">
+  <nav
+    aria-label={t("nav.label")}
+    class="mx-auto flex min-h-17 w-full max-w-324 items-center justify-between gap-2 px-6 min-[641px]:px-18"
+  >
     <a
       href={`/${lang}/`}
-      class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent"
+      aria-label={`Axial, ${t("nav.home").toLowerCase()}`}
+      class="inline-flex min-h-11 items-center"
     >
-      AstroLang
+      <Logo />
     </a>
 
-    <ul class="hidden md:flex items-center space-x-8">
-      <li>
-        <a href="#" class="hover:text-indigo-600 transition-colors font-medium"
-          >{t("nav.services")}</a
-        >
-      </li>
-      <li>
-        <a href="#" class="hover:text-indigo-600 transition-colors font-medium"
-          >{t("nav.about")}</a
-        >
-      </li>
-      <li>
-        <a href="#" class="hover:text-indigo-600 transition-colors font-medium"
-          >{t("nav.blog")}</a
-        >
-      </li>
-      <li>
-        <LanguagePicker />
-      </li>
-    </ul>
+    <div class="flex items-center gap-1 min-[361px]:gap-2">
+      <div
+        class="mr-2 flex items-center gap-4 whitespace-nowrap min-[961px]:mr-4 min-[961px]:gap-6 max-[861px]:hidden"
+      >
+        {
+          links.map(({ label, anchor }) => (
+            <a
+              href={`/${lang}/#${anchor}`}
+              class:list={[
+                "inline-flex min-h-11 items-center text-[15px] transition-colors motion-reduce:transition-none",
+                anchor === "download"
+                  ? "rounded-full border border-line-strong px-5 text-light hover:bg-raised"
+                  : "text-muted hover:text-light",
+              ]}
+            >
+              {t(label)}
+            </a>
+          ))
+        }
+      </div>
 
-    <div class="md:hidden">
       <LanguagePicker />
+
+      <details id="nav-menu" class="relative min-[861px]:hidden">
+        <summary
+          class="flex min-h-11 cursor-pointer list-none items-center rounded-xl border border-line-strong px-2.5 text-sm font-semibold text-light hover:bg-raised [&::-webkit-details-marker]:hidden"
+        >
+          {t("nav.menu")}
+        </summary>
+        <div
+          class="absolute top-full right-0 z-50 mt-2 flex w-55 flex-col rounded-[18px] border border-line bg-panel p-2"
+        >
+          {
+            links.map(({ label, anchor }) => (
+              <a
+                href={`/${lang}/#${anchor}`}
+                class="flex min-h-11 items-center rounded-lg px-3 text-[15px] text-muted hover:bg-raised hover:text-light"
+              >
+                {t(label)}
+              </a>
+            ))
+          }
+        </div>
+      </details>
     </div>
   </nav>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("#nav-menu");
+
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) menu.open = false;
+  });
+</script>

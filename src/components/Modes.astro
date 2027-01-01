@@ -1,0 +1,69 @@
+---
+import Section from "./Section.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const rows = (
+  ["plan", "checks", "commit", "pullRequest", "merge"] as const
+).map((key) => ({
+  name: t(`modes.${key}.name`),
+  approval: t(`modes.${key}.approval`),
+  automatic: t(`modes.${key}.automatic`),
+}));
+
+const cell =
+  "px-6 py-4.5 text-left max-[641px]:px-3 max-[641px]:py-3.5";
+const columnHeader = `${cell} border-b border-line text-lg font-medium max-[641px]:text-[15px]`;
+---
+
+<Section id="modes" title={t("modes.title")}>
+  <div
+    tabindex="0"
+    role="region"
+    aria-label={t("modes.title")}
+    class="overflow-x-auto"
+  >
+    <table
+      class="w-full border-separate border-spacing-0 rounded-[18px] border border-line bg-panel text-base leading-[1.45] min-[641px]:min-w-140 max-[641px]:text-[15px]"
+    >
+      <thead>
+        <tr>
+          <th scope="col" class:list={[columnHeader, "w-[22%]"]}>
+            {t("modes.step")}
+          </th>
+          <th scope="col" class:list={[columnHeader, "w-[42%]"]}>
+            {t("modes.approval")}
+          </th>
+          <th scope="col" class:list={[columnHeader, "w-[36%]"]}>
+            {t("modes.automatic")}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(({ name, approval, automatic }, index) => {
+            const line = index < rows.length - 1 && "border-b border-line";
+
+            return (
+              <tr>
+                <th
+                  scope="row"
+                  class:list={[cell, line, "font-normal text-subtle"]}
+                >
+                  {name}
+                </th>
+                <td class:list={[cell, line]}>{approval}</td>
+                <td class:list={[cell, line]}>{automatic}</td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="max-w-180 leading-[1.6] text-pretty text-muted">
+    {t("modes.note")}
+  </p>
+</Section>

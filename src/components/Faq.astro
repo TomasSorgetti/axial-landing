@@ -1,0 +1,33 @@
+---
+import Section from "./Section.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const questions = (
+  ["account", "code", "plan", "branch", "tests", "editor"] as const
+).map((key) => ({
+  title: t(`faq.${key}.title`),
+  text: t(`faq.${key}.text`),
+}));
+---
+
+<Section id="faq" title={t("faq.title")}>
+  <div
+    class="grid grid-cols-[repeat(auto-fit,minmax(min(425px,100%),1fr))] gap-x-18"
+  >
+    {
+      questions.map(({ title, text }) => (
+        <div class="flex flex-col gap-2 border-t border-line pt-6 pb-9">
+          <h3 class="text-xl leading-[1.35] font-medium tracking-[-0.01em]">
+            {title}
+          </h3>
+          <p class="max-w-[60ch] leading-[1.6] text-pretty text-muted">
+            {text}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</Section>

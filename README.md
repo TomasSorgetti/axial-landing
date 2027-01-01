@@ -1,43 +1,23 @@
-# Astro Starter Kit: Minimal
+# Axial website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Landing page of Axial, a desktop app that takes AI agents through tests, checks and review. It is a static site built with Astro and Tailwind CSS, in Spanish (`/es/`) and English (`/en/`).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+Run them from the root of the project.
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command           | Action                                      |
+| :---------------- | :------------------------------------------ |
+| `npm install`     | Installs dependencies                       |
+| `npm run dev`     | Starts local dev server at `localhost:4321` |
+| `npm run build`   | Builds the production site to `./dist/`     |
+| `npm run preview` | Previews the build locally                  |
+| `npm run check`   | Checks types with `astro check`             |
+| `npm test`        | Runs the tests with Vitest                  |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## SITE_URL
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm test`                | Run the tests with Vitest                        |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+`SITE_URL` is an optional environment variable, read at build time, with the public address of the site. It is used for the absolute URLs (canonical, hreflang, Open Graph, structured data) and the sitemap. Without it the build uses `https://axial.tomassorgetti.com.ar`. `.env` files are not read for it.
 
 ## Security headers
 
@@ -81,7 +61,3 @@ add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment
 add_header X-Frame-Options "DENY" always;
 add_header Cross-Origin-Opener-Policy "same-origin" always;
 ```
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

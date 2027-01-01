@@ -1,0 +1,29 @@
+---
+import Section from "./Section.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const items = (["server", "session", "rules", "authorship"] as const).map(
+  (key) => ({
+    title: t(`privacy.${key}.title`),
+    text: t(`privacy.${key}.text`),
+  }),
+);
+---
+
+<Section id="privacy" title={t("privacy.title")} split>
+  <div class="flex flex-col">
+    {
+      items.map(({ title, text }) => (
+        <div class="flex flex-col gap-1.5 border-t border-line py-5.5">
+          <h3 class="text-xl leading-[1.35] font-medium tracking-[-0.01em]">
+            {title}
+          </h3>
+          <p class="leading-[1.6] text-pretty text-muted">{text}</p>
+        </div>
+      ))
+    }
+  </div>
+</Section>
